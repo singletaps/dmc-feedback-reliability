@@ -3,6 +3,7 @@ message: "If you use or reference this Lean 4 formalization, please cite it as b
 type: software
 title: "Fixed-Length Causal Noiseless-Feedback Reliability Function of General Finite Discrete Memoryless Channels (Lean 4 Formalization)"
 version: "1.0.0"
+doi: "10.5281/zenodo.25298406"
 date-released: "2026-12-16"
 license: MIT
 repository-code: "https://github.com/singletaps/dmc-feedback-reliability"

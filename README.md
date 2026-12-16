@@ -1,5 +1,7 @@
 # Fixed-length feedback reliability of finite discrete memoryless channels
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25298406.svg)](https://doi.org/10.5281/zenodo.25298406)
+
 **Independent review revision R1 · 16 December 2026 · Lean 4.36.0 and Mathlib v4.36.0**
 
 [Chinese referee report](review/REPORT.zh-CN.md) · [Paper and code map](PAPER_MAP.md) · [Main theorems](Lean/FeedbackDMC/Main.lean) · [Independent checks](Lean/IndependentReview.lean) · [Verification log](review/verify-final.log)
