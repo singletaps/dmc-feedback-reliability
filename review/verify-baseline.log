@@ -1,0 +1,499 @@
+BEGIN 2026-12-16T22:47:53+08:00 LEAN_NUM_THREADS=3
+=== 1. Build RateChecks + FeedbackDMC (--wfail) ===
+✔ [3987/4138] Built RateChecks.Support (8.4s)
+✔ [3988/4138] Built RateChecks.Comparison (8.5s)
+✔ [3989/4138] Built RateChecks.LeaderTree (8.8s)
+✔ [3990/4138] Built RateChecks.Partition (2.9s)
+✔ [3992/4138] Built RateChecks.Switch (3.1s)
+✔ [3996/4138] Built RateChecks.Projection (2.0s)
+✔ [3997/4138] Built RateChecks.Cutoff (2.1s)
+✔ [4001/4138] Built RateChecks.Horizon (2.3s)
+✔ [4003/4138] Built RateChecks.Triple (2.3s)
+✔ [4004/4138] Built RateChecks.PolarBound (4.1s)
+✔ [4005/4138] Built RateChecks.Envelope (3.4s)
+✔ [4006/4138] Built RateChecks.Records (1.6s)
+✔ [4007/4138] Built RateChecks.Correction (1.8s)
+✔ [4011/4138] Built RateChecks.CapGame (1.9s)
+✔ [4015/4138] Built RateChecks.Curvature (2.3s)
+✔ [4016/4138] Built RateChecks.Regroup (2.2s)
+✔ [4017/4138] Built RateChecks.Band (2.6s)
+✔ [4019/4138] Built RateChecks.Marked (1.9s)
+✔ [4023/4138] Built RateChecks.Pools (2.4s)
+✔ [4024/4138] Built RateChecks.Moments (2.4s)
+✔ [4025/4138] Built RateChecks.MultiStage (2.5s)
+✔ [4026/4138] Built RateChecks.ImplicitRoot (2.6s)
+✔ [4028/4138] Built RateChecks.Bridge (2.1s)
+✔ [4029/4138] Built RateChecks.Pool (1.7s)
+✔ [4034/4138] Built RateChecks.Many (2.4s)
+✔ [4035/4138] Built RateChecks.FirstSingleton (2.1s)
+✔ [4038/4138] Built RateChecks.Delay (1.6s)
+✔ [4041/4138] Built RateChecks.FiveScalar (4.0s)
+✔ [4042/4138] Built RateChecks.Large (5.3s)
+✔ [4045/4138] Built RateChecks.TwoCaps (1.6s)
+✔ [4047/4138] Built RateChecks.Layered (1.7s)
+✔ [4049/4138] Built RateChecks.EntropyTilt (2.5s)
+✔ [4050/4138] Built RateChecks.GapGeometry (3.8s)
+✔ [4053/4138] Built RateChecks.FiveMoment (3.8s)
+✔ [4055/4138] Built RateChecks.RightExpansion (1.5s)
+✔ [4057/4138] Built RateChecks.GapPrice (2.1s)
+✔ [4059/4138] Built RateChecks.Main (2.5s)
+✔ [4061/4138] Built RateChecks.Cubic (2.3s)
+✔ [4062/4138] Built RateChecks.ClipEntropy (1.7s)
+✔ [4065/4138] Built RateChecks.Reference (1.7s)
+✔ [4067/4138] Built RateChecks.LocalCurve (1.0s)
+✔ [4069/4138] Built RateChecks.SwitchCert (3.2s)
+✔ [4071/4138] Built RateChecks.LocalHorizon (2.9s)
+✔ [4073/4138] Built RateChecks.Small (7.7s)
+✔ [4075/4140] Built RateChecks.Operational (3.0s)
+✔ [4077/4140] Built RateChecks.RankKernel (2.9s)
+✔ [4081/4140] Built RateChecks.ReferenceSmall (8.6s)
+✔ [4083/4142] Built RateChecks.BlockDual (2.3s)
+✔ [4085/4142] Built RateChecks.PriceIntegral (2.7s)
+✔ [4089/4230] Built RateChecks.Complete (2.4s)
+✔ [4233/4312] Built RateChecks.Doubling (1.8s)
+✔ [4241/4312] Built RateChecks.Joint (4.6s)
+✔ [4248/4312] Built RateChecks.ScaleBudget (3.0s)
+✔ [4257/4314] Built FeedbackDMC.RatLP (5.1s)
+✔ [4267/4318] Built RateChecks.Adaptive (2.5s)
+✔ [4272/4318] Built RateChecks.Transfer (1.9s)
+✔ [4275/4320] Built RateChecks.EndpointJump (4.4s)
+✔ [4277/4320] Built RateChecks.BandCurve (5.1s)
+✔ [4279/4328] Built FeedbackDMC.FeedbackCode (7.2s)
+✔ [4283/4352] Built RateChecks.RecordScalar (1.7s)
+✔ [4515/4650] Built RateChecks.RecordLimit (1.6s)
+✔ [4707/4748] Built RateChecks.Relative (2.7s)
+✔ [4710/4752] Built RateChecks.RecordDepth (2.2s)
+✔ [4714/4780] Built Mathlib.Analysis.Convex.SpecificFunctions.Pow (2.0s)
+✔ [4781/4876] Built RateChecks.RecordMatch (2.7s)
+✔ [4786/4876] Built FeedbackDMC.Analytic (5.5s)
+✔ [4794/4876] Built Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv (1.9s)
+✔ [4801/4878] Built RateChecks.RecordLayers (1.7s)
+✔ [4803/4878] Built RateChecks.ClockBudget (2.6s)
+✔ [4804/4884] Built RateChecks.HiddenRow (4.6s)
+✔ [4809/4884] Built Mathlib.Analysis.SpecialFunctions.Pow.Deriv (9.1s)
+✔ [4810/4886] Built RateChecks.CriticalMix (2.3s)
+✔ [4815/4886] Built RateChecks.BoundaryLimit (1.0s)
+✔ [4817/4888] Built FeedbackDMC.TrackA.ScalarGame (12s)
+✔ [4825/4888] Built RateChecks.TwoCliques (2.5s)
+✔ [4826/4888] Built RateChecks.PriceBlocks (3.9s)
+✔ [4829/4890] Built FeedbackDMC.TrackB.Smoothing (6.7s)
+✔ [4833/4890] Built FeedbackDMC.SupportGeom (9.0s)
+✔ [4837/4890] Built RateChecks.EndpointEnergy (2.1s)
+✔ [4839/4890] Built FeedbackDMC.TrackC.ZeroError (6.7s)
+✔ [4841/4890] Built RateChecks.EndpointSplit (2.6s)
+✔ [4842/4890] Built RateChecks.EndpointLimit (2.5s)
+✔ [4843/4890] Built FeedbackDMC.TrackC.ConverseR (18s)
+✔ [4846/4894] Built FeedbackDMC.TrackC.ListCoding (12s)
+✔ [4849/4894] Built RateChecks.EndpointGain (3.2s)
+✔ [4850/4894] Built FeedbackDMC.TrackC.SuperCritical (3.5s)
+✔ [4855/4894] Built RateChecks.EndpointCopies (3.0s)
+✔ [4856/4894] Built FeedbackDMC.TrackC.OddCycleJump (36s)
+✔ [4858/4894] Built FeedbackDMC.TrackC.DelayStability (10s)
+✔ [4863/4962] Built RateChecks (1.5s)
+✔ [5355/5407] Built FeedbackDMC.TrackC.Smoothing (29s)
+✔ [5357/5407] Built FeedbackDMC.TrackA.RecordGame (76s)
+✔ [5359/5407] Built FeedbackDMC.TrackD.LimitPricesCS (25s)
+✔ [5360/5407] Built FeedbackDMC.TrackA.GridApproxCX (122s)
+✔ [5361/5407] Built FeedbackDMC.TrackA.ConverseCW (161s)
+✔ [5365/5407] Built FeedbackDMC.TrackD.PackingDJ (9.0s)
+✔ [5366/5407] Built FeedbackDMC.TrackA.AchievabilityCV (187s)
+✔ [5369/5407] Built FeedbackDMC.TrackB.PricePotential (80s)
+✔ [5371/5407] Built FeedbackDMC.TrackA.LayersCY (40s)
+✔ [5373/5407] Built FeedbackDMC.TrackA.MainFormulaCT (9.5s)
+✔ [5375/5407] Built FeedbackDMC.TrackD.PlanLP (27s)
+✔ [5377/5407] Built FeedbackDMC.TrackB.RealRefStep (42s)
+✔ [5378/5407] Built FeedbackDMC.TrackA.BinaryDepthCZ (60s)
+✔ [5379/5407] Built FeedbackDMC.TrackD.ExtractDR (57s)
+✔ [5382/5407] Built FeedbackDMC.TrackD.RemoveLookaheadDT (19s)
+✔ [5385/5407] Built FeedbackDMC.TrackD.IntegerBlockDS (60s)
+✔ [5387/5407] Built FeedbackDMC.TrackD.MultiConverseDM (64s)
+✔ [5389/5407] Built FeedbackDMC.TrackD.RestoreCodeDU (75s)
+✔ [5391/5407] Built FeedbackDMC.TrackD.CriticalMainDP (4.1s)
+✔ [5393/5407] Built FeedbackDMC.TrackB.CoupledProcess (178s)
+ℹ [5395/5407] Built FeedbackDMC.TrackD.UniversalComparisonDY (137s)
+info: FeedbackDMC/TrackD/UniversalComparisonDY.lean:6345:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+info: FeedbackDMC/TrackD/UniversalComparisonDY.lean:6594:20: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5397/5407] Built FeedbackDMC.TrackB.PauseBudget (59s)
+✔ [5399/5407] Built FeedbackDMC.TrackB.SegmentComparison (19s)
+✔ [5401/5407] Built FeedbackDMC.TrackB.MainTheoremDD (17s)
+✔ [5403/5407] Built FeedbackDMC.Main (2.8s)
+✔ [5405/5407] Built FeedbackDMC (1.2s)
+Build completed successfully (5407 jobs).
+=== 2. Forbidden-token scan in FeedbackDMC ===
+=== 3. Axiom audit: FeedbackDMC flagship theorems (62 targets) ===
+'FeedbackDMC.general_finite_dmc_exact_reliability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.general_finite_dmc_exact_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.general_finite_dmc_rateLimit_DI2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.general_finite_dmc_smoothing_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.theorem_CT_strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.theorem_CZ_binary_arbitrary_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.theorem_CR_odd_cycle_five_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.theorem_DI5_channel_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.theorem_DZ_asymmetric_16x13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.achievability_CV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.converse_CW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.main_formula_CT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.main_formula_CT_exactMsgCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.E_layer_truncation_CT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.E_game_V_KD_approx_CT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.E_game_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.grid_approx_error_CX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.E_layer_one_eq_spherePacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.E_layer_two_eq_spherePacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.E_layer_zero_eq_B_msg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.reverse_order_collapses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackA.binary_arbitrary_depth_CZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackB.dh_dual_clock_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackB.main_theorem_DD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackB.main_theorem_DD_exactMsgCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackB.E_smooth_quantitative_DD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackB.E_smooth_eq_E_game_of_strictlyPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackB.dd_rate_liminf_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackB.E_smooth_continuous_in_channel_DI5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.zero_error_of_lt_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.zero_error_of_disjoint_eq_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.exists_zero_error_seq_at_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.exists_zero_error_seq_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.converse_lemma_R_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.superCritical_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.superCritical_exactMsgCount_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.disjoint_smoothing_eq_spherePacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.delayed_superCritical_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.delayed_zero_error_of_lt_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.channel_perturbation_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.oddCycleDMC_critical_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackC.oddCycleFive_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.DM_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.exists_DQParams_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.DM_superconstant_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.ds_integer_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.dt_pathwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.extract_DR_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.restore_DU_achievability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.critical_sandwich_DP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.critical_exact_limit_DP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.criticalExp_approx_any_DQParams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.criticalExp_tendsto_P_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.criticalExp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.critical_full_classification_DP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.commonCopyDMC_criticalExp_eq_universalF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.universalF_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.commonCopyDMC_strict_gain_DY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.asymmetric47DMC_spherePackingReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.asymmetric47DMC_criticalExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.beta4_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackDMC.TrackD.asymmetric47DMC_exact_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== 4. Full kernel replay: FeedbackDMC (38 modules, full dependency closure) ===
+FeedbackDMC   0 entries
+FeedbackDMC.FeedbackCode   310 entries
+FeedbackDMC.RatLP   74 entries
+FeedbackDMC.Analytic   56 entries
+FeedbackDMC.SupportGeom   217 entries
+FeedbackDMC.TrackA.ScalarGame   197 entries
+FeedbackDMC.TrackA.RecordGame   605 entries
+FeedbackDMC.TrackA.AchievabilityCV   551 entries
+FeedbackDMC.TrackA.ConverseCW   464 entries
+FeedbackDMC.TrackA.GridApproxCX   331 entries
+FeedbackDMC.TrackA.LayersCY   201 entries
+FeedbackDMC.TrackA.BinaryDepthCZ   130 entries
+FeedbackDMC.TrackA.MainFormulaCT   82 entries
+FeedbackDMC.TrackB.Smoothing   93 entries
+FeedbackDMC.TrackB.PricePotential   666 entries
+FeedbackDMC.TrackB.RealRefStep   240 entries
+FeedbackDMC.TrackB.CoupledProcess   1280 entries
+FeedbackDMC.TrackB.PauseBudget   240 entries
+FeedbackDMC.TrackB.SegmentComparison   102 entries
+FeedbackDMC.TrackB.MainTheoremDD   78 entries
+FeedbackDMC.TrackC.ZeroError   84 entries
+FeedbackDMC.TrackC.ListCoding   85 entries
+FeedbackDMC.TrackC.ConverseR   213 entries
+FeedbackDMC.TrackC.OddCycleJump   288 entries
+FeedbackDMC.TrackC.SuperCritical   4 entries
+FeedbackDMC.TrackC.Smoothing   66 entries
+FeedbackDMC.TrackC.DelayStability   125 entries
+FeedbackDMC.TrackD.LimitPricesCS   87 entries
+FeedbackDMC.TrackD.PackingDJ   103 entries
+FeedbackDMC.TrackD.PlanLP   390 entries
+FeedbackDMC.TrackD.MultiConverseDM   448 entries
+FeedbackDMC.TrackD.RemoveLookaheadDT   424 entries
+FeedbackDMC.TrackD.IntegerBlockDS   349 entries
+FeedbackDMC.TrackD.ExtractDR   377 entries
+FeedbackDMC.TrackD.RestoreCodeDU   744 entries
+FeedbackDMC.TrackD.CriticalMainDP   22 entries
+FeedbackDMC.TrackD.UniversalComparisonDY   553 entries
+FeedbackDMC.Main   28 entries
+Excluded 22 compiler-generated _unsafe_rec helpers
+Dependency closure: 45718 declarations, axioms: [Quot.sound, Classical.choice, propext]
+PASS  38 modules, 10267 declarations, 7701 theorem entries
+=== 5. Axiom audit & kernel replay: RateChecks (75 modules, untouched G20 base) ===
+RateChecks   0 entries
+RateChecks.Main   16 entries
+RateChecks.Partition   6 entries
+RateChecks.Triple   4 entries
+RateChecks.Small   8 entries
+RateChecks.Reference   9 entries
+RateChecks.Complete   3 entries
+RateChecks.Switch   4 entries
+RateChecks.Envelope   4 entries
+RateChecks.Comparison   7 entries
+RateChecks.Support   6 entries
+RateChecks.Bridge   7 entries
+RateChecks.TwoCaps   4 entries
+RateChecks.Cutoff   8 entries
+RateChecks.CapGame   5 entries
+RateChecks.Pool   6 entries
+RateChecks.Delay   6 entries
+RateChecks.Operational   22 entries
+RateChecks.PriceIntegral   10 entries
+RateChecks.Joint   19 entries
+RateChecks.Adaptive   19 entries
+RateChecks.BandCurve   30 entries
+RateChecks.Relative   25 entries
+RateChecks.LeaderTree   23 entries
+RateChecks.PolarBound   25 entries
+RateChecks.Pools   9 entries
+RateChecks.Horizon   23 entries
+RateChecks.Regroup   10 entries
+RateChecks.ImplicitRoot   9 entries
+RateChecks.Curvature   15 entries
+RateChecks.MultiStage   9 entries
+RateChecks.FirstSingleton   22 entries
+RateChecks.Layered   12 entries
+RateChecks.RightExpansion   6 entries
+RateChecks.EntropyTilt   12 entries
+RateChecks.Cubic   9 entries
+RateChecks.LocalCurve   12 entries
+RateChecks.LocalHorizon   7 entries
+RateChecks.RankKernel   14 entries
+RateChecks.BlockDual   14 entries
+RateChecks.Doubling   16 entries
+RateChecks.ScaleBudget   14 entries
+RateChecks.Transfer   11 entries
+RateChecks.EndpointJump   29 entries
+RateChecks.RecordLimit   4 entries
+RateChecks.RecordScalar   11 entries
+RateChecks.RecordDepth   16 entries
+RateChecks.RecordMatch   12 entries
+RateChecks.RecordLayers   13 entries
+RateChecks.HiddenRow   4 entries
+RateChecks.ClockBudget   15 entries
+RateChecks.BoundaryLimit   7 entries
+RateChecks.CriticalMix   13 entries
+RateChecks.PriceBlocks   10 entries
+RateChecks.TwoCliques   28 entries
+RateChecks.EndpointEnergy   10 entries
+RateChecks.EndpointLimit   7 entries
+RateChecks.EndpointSplit   9 entries
+RateChecks.EndpointGain   20 entries
+RateChecks.EndpointCopies   11 entries
+RateChecks.FiveMoment   9 entries
+RateChecks.Large   6 entries
+RateChecks.ReferenceSmall   6 entries
+RateChecks.Band   5 entries
+RateChecks.Many   3 entries
+RateChecks.Marked   6 entries
+RateChecks.SwitchCert   26 entries
+RateChecks.FiveScalar   5 entries
+RateChecks.Moments   12 entries
+RateChecks.Records   12 entries
+RateChecks.ClipEntropy   12 entries
+RateChecks.Correction   18 entries
+RateChecks.GapPrice   6 entries
+RateChecks.Projection   33 entries
+RateChecks.GapGeometry   9 entries
+Excluded 2 compiler-generated recursion helpers
+Dependency closure  18976 declarations, axioms [Quot.sound, Classical.choice, propext]
+PASS  75 modules, 885 declarations, 795 theorem entries
+=== 6. External independent checkers (leanexport + nanoda_bin + leanchecker) ===
+nanoda_bin 0.4.17
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+Export SHA-256: c5ea6a66c8e30a67ce80a8cd472b0f1bceacd4c4f9d06bc749230c736aa5468f
+Exported declarations: 40667 (31351 theorems)
+All 62 named flagship roots found. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+theorem FeedbackDMC.general_finite_dmc_exact_reliability.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.3777276214._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.3777276214._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.3777276214._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  And
+    (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expAv W n (FeedbackDMC.exactMsgCount n R))
+      Filter.atTop (nhds (FeedbackDMC.feedbackReliabilityExact W R _)))
+    (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expMax W n (FeedbackDMC.exactMsgCount n R))
+      Filter.atTop (nhds (FeedbackDMC.feedbackReliabilityExact W R _))) :=
+  _
+
+theorem FeedbackDMC.general_finite_dmc_exact_classification.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.3303877841._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.3303877841._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.3303877841._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  And
+    (Eq (FeedbackDMC.disjointSupportCount W) (OfNat.ofNat 1) → And
+      (Eq (FeedbackDMC.feedbackReliabilityExact W R _)
+        (ENNReal.ofReal (FeedbackDMC.TrackB.E_smooth W R _)))
+      (FeedbackDMC.DMC.IsStrictlyPositive W → Eq (FeedbackDMC.TrackB.E_smooth W R _)
+        (FeedbackDMC.TrackA.E_game W R _)))
+    (And
+      (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → LT.lt R (FeedbackDMC.R0 W) →
+      And (Eq (FeedbackDMC.feedbackReliabilityExact W R _) Top.top)
+        (Filter.Eventually
+          (fun (n : Nat) =>
+          Eq (FeedbackDMC.optMaxErr W n (FeedbackDMC.exactMsgCount n R)) (OfNat.ofNat 0))
+          Filter.atTop))
+      (And
+        (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → LT.lt (FeedbackDMC.R0 W)
+            R →
+        And (Eq (FeedbackDMC.feedbackReliabilityExact W R _) (FeedbackDMC.spherePackingExp W R))
+          (Eq (FeedbackDMC.spherePackingExp W R)
+            (ENNReal.ofReal (FeedbackDMC.spherePackingReal W R))))
+        (And
+          (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → Eq
+              (Nat.cast (FeedbackDMC.disjointSupportCount W)) (FeedbackDMC.kappa W) →
+          Eq R (FeedbackDMC.R0 W) → And (Eq (FeedbackDMC.feedbackReliabilityExact W R _) Top.top)
+            (forall (n : Nat),
+            Eq (FeedbackDMC.optMaxErr W n (FeedbackDMC.exactMsgCount n R)) (OfNat.ofNat 0)))
+          (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → LT.lt
+              (Nat.cast (FeedbackDMC.disjointSupportCount W)) (FeedbackDMC.kappa W) →
+          Eq R (FeedbackDMC.R0 W) → And
+            (Eq (FeedbackDMC.feedbackReliabilityExact W R _)
+              (ENNReal.ofReal (FeedbackDMC.TrackD.criticalExp W)))
+            (And
+              (forall (e : Rat),
+              LT.lt (OfNat.ofNat 0) e → LT.lt e (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)) →
+              Nonempty (FeedbackDMC.TrackD.DQParams W e))
+              (And
+                (forall (e : Rat) (P : FeedbackDMC.TrackD.DQParams W e),
+                LE.le
+                  (abs (HSub.hSub (FeedbackDMC.TrackD.P_e P) (FeedbackDMC.TrackD.criticalExp W)))
+                  (HMul.hMul (OfNat.ofNat 10) (Rat.cast e)))
+                (And
+                  (LE.le (FeedbackDMC.spherePackingReal W (FeedbackDMC.R0 W))
+                    (FeedbackDMC.TrackD.criticalExp W))
+                  (LE.le (FeedbackDMC.TrackD.criticalExp W)
+                    (Max.max (FeedbackDMC.spherePackingReal W (FeedbackDMC.R0 W))
+                      (FeedbackDMC.TrackD.B_star W)))))))))) :=
+  _
+
+theorem FeedbackDMC.general_finite_dmc_rateLimit_DI2.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.483123230._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.483123230._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.483123230._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LE.le (OfNat.ofNat 0) R),
+  And
+    (Exists
+      (fun (M : Nat → Nat) =>
+      And (forall (n : Nat), LE.le (OfNat.ofNat 1) (M n))
+        (And (Filter.Tendsto M Filter.atTop Filter.atTop)
+          (And
+            (Filter.Tendsto (fun (n : Nat) => HDiv.hDiv (Real.log (Nat.cast (M n))) (Nat.cast n))
+              Filter.atTop (nhds R))
+            (And
+              (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expAv W n (M n)) Filter.atTop
+                (nhds (FeedbackDMC.feedbackReliabilityRateLimit W R _)))
+              (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expMax W n (M n)) Filter.atTop
+                (nhds (FeedbackDMC.feedbackReliabilityRateLimit W R _))))))))
+    (forall (M : Nat → Nat),
+    Filter.Tendsto M Filter.atTop Filter.atTop → (forall (δ : Real),
+      GT.gt δ (OfNat.ofNat 0) → Filter.Eventually
+        (fun (n : Nat) =>
+        LE.le (HSub.hSub R δ) (HDiv.hDiv (Real.log (Nat.cast (M n))) (Nat.cast n)))
+        Filter.atTop) →
+    And
+      (LE.le (Filter.limsup (fun (n : Nat) => FeedbackDMC.expAv W n (M n)) Filter.atTop)
+        (FeedbackDMC.feedbackReliabilityRateLimit W R _))
+      (LE.le (Filter.limsup (fun (n : Nat) => FeedbackDMC.expMax W n (M n)) Filter.atTop)
+        (FeedbackDMC.feedbackReliabilityRateLimit W R _))) :=
+  _
+
+theorem FeedbackDMC.general_finite_dmc_smoothing_limit.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.428916580._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.428916580._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.428916580._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LE.le (OfNat.ofNat 0) R),
+  Filter.Tendsto
+    (fun (A : Real) =>
+    ENNReal.ofReal (FeedbackDMC.TrackB.E_smooth_A W (Max.max A (OfNat.ofNat 0)) _ R _)) Filter.atTop
+    (nhds (FeedbackDMC.feedbackReliabilitySmoothLimit W R _)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 43402 declarations with no errors
+nanoda_bin: PASS
+Lean default kernel accepts the solution
+leanchecker --from-export: PASS
+EXTERNAL CHECK PASS
+nanoda_bin 0.4.17
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+Export SHA-256 e571937279e1e9c50674bf2453208da8da7c1099fda1c10cbebf752675a60d49
+All 513 named roots found. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+theorem RateChecks.variance_lower :
+  forall {I : Type 0} [inst._@.RateChecks.Main.1724995282._hygCtx._hyg.3 : Fintype I]
+    {p : I → Real} {M : I → I → Real},
+  LE.le (OfNat.ofNat 5) (Fintype.card I) → (forall (i : I), LE.le (OfNat.ofNat 0) (p i)) → Eq
+      (Finset.sum Finset.univ (fun (a : I) => p a)) (OfNat.ofNat 1) →
+  RateChecks.Gap M → Or
+      (forall (i : I), LE.le (p i) (HMul.hMul (OfNat.ofNat 2) (RateChecks.target (Fintype.card I))))
+      (Exists
+        (fun (i : I) =>
+        Eq (p i) (HMul.hMul (OfNat.ofNat 2) (RateChecks.target (Fintype.card I))))) →
+  Exists (fun (j : I) => LE.le (RateChecks.target (Fintype.card I)) (RateChecks.column p M j)) :=
+  _
+
+theorem RateChecks.binary_assignment :
+  forall {I : Type 0} [inst._@.RateChecks.Partition.1236943263._hygCtx._hyg.3 : DecidableEq I]
+    {a : Real} {p : I → Real} {S : Finset I},
+  LT.lt (OfNat.ofNat 0) a → LE.le a (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → (forall (i :
+        I),
+    Membership.mem S i → And (LE.le (OfNat.ofNat 0) (p i)) (LE.le (p i) a)) →
+  Eq (Finset.sum S (fun (x : I) => p x)) (OfNat.ofNat 1) → (forall (c : Real → Real),
+  MonotoneOn c (Set.Icc (OfNat.ofNat 0) a) → AntitoneOn c (Set.Icc a (OfNat.ofNat 1)) → Exists
+    (fun (m : Nat) =>
+    Exists
+      (fun (U : Finset I) =>
+      And (LE.le U S)
+        (And (LE.le (OfNat.ofNat 2) m)
+          (And (LE.le m (Finset.card S))
+            (And (LE.le (OfNat.ofNat 1) (HMul.hMul (Nat.cast m) a))
+              (And (LT.lt (HMul.hMul (Nat.cast m) a) (OfNat.ofNat 2))
+                (LE.le
+                  (Max.max (c (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast m)))
+                    (c (HDiv.hDiv (OfNat.ofNat 2) (Nat.cast m))))
+                  (c (Finset.sum U (fun (i : I) => p i))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 19343 declarations with no errors
+Lean default kernel accepts the solution
+PASS
+=== ALL CHECKS PASSED ===
+
+real	20m31.648s
+user	50m12.407s
+sys	2m55.197s
+END 2026-12-16T23:08:25+08:00 exit=0

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use or reference this Lean 4 formalization, please cite it as below."
+type: software
+title: "Fixed-Length Causal Noiseless-Feedback Reliability Function of General Finite Discrete Memoryless Channels (Lean 4 Formalization)"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: MIT
+repository-code: "https://github.com/singletaps/dmc-feedback-reliability"
+authors:
+  - name: "singletaps"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "information theory"
+  - "discrete memoryless channel"
+  - "noiseless feedback"
+  - "reliability function"
+  - "error exponent"
+  - "sphere packing"
+abstract: >-
+  End-to-end Lean 4 (v4.36.0 / Mathlib v4.36.0) formalization of the exact
+  fixed-length causal noiseless-feedback reliability function for every finite
+  discrete memoryless channel (allowing arbitrary asymmetry, zero transitions,
+  and all-zero columns) across all positive rates R > 0 and all five structural
+  regimes, directly from literal operational feedback code definitions. Verified
+  with zero sorry, zero warnings (--wfail), standard axioms only
+  [propext, Classical.choice, Quot.sound], full Lean kernel replay (40
+  FeedbackDMC modules / 94,649 lines + 75 RateChecks base modules), 21
+  independent literal-model regression checks, and independent external checking
+  by both NanoDa (Rust, 43,458 checked objects) and leanchecker (C++).

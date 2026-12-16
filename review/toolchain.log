@@ -1,0 +1,16 @@
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 True tracked changes: ''
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72 True tracked changes: ''
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 True tracked changes: ''
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 True tracked changes: ''
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 True tracked changes: ''
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a True tracked changes: ''
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b True tracked changes: ''
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458 True tracked changes: ''
+Cli 50810f72af7618bee62fe9800dc26e806c188703 True tracked changes: ''
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean
+42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2  /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lake
+8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5  /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanexport
+8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8  /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798  /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker

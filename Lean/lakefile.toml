@@ -1,0 +1,17 @@
+name = "RateChecks"
+version = "0.15.0"
+defaultTargets = ["RateChecks", "FeedbackDMC"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "RateChecks"
+
+[[lean_lib]]
+name = "FeedbackDMC"

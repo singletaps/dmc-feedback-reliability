@@ -1,0 +1,935 @@
+BEGIN 2026-12-16T23:12:43+08:00 LEAN_NUM_THREADS=3
+=== 1. Build RateChecks + FeedbackDMC (--wfail) ===
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [5403/5411] Built FeedbackDMC.TrackA.FixedMessages (9.3s)
+✔ [5405/5411] Built FeedbackDMC.TrackB.MainTheoremDD (21s)
+✔ [5407/5411] Built FeedbackDMC.Main (2.9s)
+✔ [5409/5411] Built FeedbackDMC (1.3s)
+Build completed successfully (5411 jobs).
+=== 2. Scan sources, check 79 library roots, 21 review results and 513 RateChecks roots ===
+FeedbackDMC 40 modules, 94649 lines
+RateChecks 75 modules, 7080 lines
+Source scan passed for 118 files. Kernel checks follow.
+FeedbackDMC.general_finite_dmc_exact_reliability Classical.choice,Quot.sound,propext
+FeedbackDMC.general_finite_dmc_exact_classification Classical.choice,Quot.sound,propext
+FeedbackDMC.general_finite_dmc_rateLimit_DI2 Classical.choice,Quot.sound,propext
+FeedbackDMC.general_finite_dmc_smoothing_limit Classical.choice,Quot.sound,propext
+FeedbackDMC.theorem_CT_strictly_positive Classical.choice,Quot.sound,propext
+FeedbackDMC.theorem_CZ_binary_arbitrary_depth Classical.choice,Quot.sound,propext
+FeedbackDMC.theorem_CR_odd_cycle_five_jump Classical.choice,Quot.sound,propext
+FeedbackDMC.theorem_DI5_channel_continuity Classical.choice,Quot.sound,propext
+FeedbackDMC.theorem_DZ_asymmetric_16x13 Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.achievability_CV Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.converse_CW Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.main_formula_CT Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.main_formula_CT_exactMsgCount Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.E_layer_truncation_CT Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.E_game_V_KD_approx_CT Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.E_game_continuous Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.grid_approx_error_CX Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.E_layer_one_eq_spherePacking Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.E_layer_two_eq_spherePacking Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.E_layer_zero_eq_B_msg Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.reverse_order_collapses Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.binary_arbitrary_depth_CZ Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackB.dh_dual_clock_comparison Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackB.main_theorem_DD Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackB.main_theorem_DD_exactMsgCount Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackB.E_smooth_quantitative_DD Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackB.E_smooth_eq_E_game_of_strictlyPositive Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackB.dd_rate_liminf_upper Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackB.E_smooth_continuous_in_channel_DI5 Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.zero_error_of_lt_R0 Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.zero_error_of_disjoint_eq_kappa Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.exists_zero_error_seq_at_R0 Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.exists_zero_error_seq_at_zero Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.converse_lemma_R_part2 Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.superCritical_tendsto Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.superCritical_exactMsgCount_tendsto Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.disjoint_smoothing_eq_spherePacking Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.delayed_superCritical_tendsto Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.delayed_zero_error_of_lt_R0 Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.channel_perturbation_upper Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.oddCycleDMC_critical_jump Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.oddCycleFive_jump Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.DM_converse Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.exists_DQParams_unconditional Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.DM_superconstant_tendsto Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.ds_integer_block Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.dt_pathwise_bound Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.extract_DR_converse Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.restore_DU_achievability Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.critical_sandwich_DP Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.critical_exact_limit_DP Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.criticalExp_approx_any_DQParams Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.criticalExp_tendsto_P_e Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.criticalExp_bounds Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.critical_full_classification_DP Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.commonCopyDMC_criticalExp_eq_universalF Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.universalF_eq_one_iff Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.commonCopyDMC_strict_gain_DY Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.asymmetric47DMC_spherePackingReal Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.asymmetric47DMC_criticalExp Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.beta4_bounds Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.asymmetric47DMC_exact_limits Classical.choice,Quot.sound,propext
+FeedbackDMC.exact_zero_rate Classical.choice,Quot.sound,propext
+FeedbackDMC.general_finite_dmc_exact_reliability_nonneg Classical.choice,Quot.sound,propext
+FeedbackDMC.critical_rational_limit Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackC.delayed_zero_error_rate_limit Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.DM_superconstant_upper Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.commonCopyDMC_criticalExp_eq_sp_of_ge_one Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.universalF_at_one Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.universalF_lipschitz Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.commonCopyDMC_strict_gain_DX Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.doubleK4DMC_exact_limits Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.P_e_eq_cast_P_eQ Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.DQFeasible_rat_iff_real Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackD.criticalExp_approx_any_DQParams_sharp Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.second_terminal Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.prob_msg_rate Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.fixed_message_error_bound Classical.choice,Quot.sound,propext
+FeedbackDMC.TrackA.fixed_message_operational_CY Classical.choice,Quot.sound,propext
+PASS FeedbackDMC | 79 distinct reports | axioms ['Classical.choice', 'Quot.sound', 'propext']
+IndependentReview.eq_avg Classical.choice,Quot.sound,propext
+IndependentReview.eq_max Classical.choice,Quot.sound,propext
+IndependentReview.exponent_eq Classical.choice,Quot.sound,propext
+IndependentReview.threshold_count Classical.choice,Quot.sound,propext
+IndependentReview.minimax Classical.choice,Quot.sound,propext
+IndependentReview.packing Classical.choice,Quot.sound,propext
+IndependentReview.zero_rate Classical.choice,Quot.sound,propext
+IndependentReview.high_rate_lower Classical.choice,Quot.sound,propext
+IndependentReview.high_rate_zero Classical.choice,Quot.sound,propext
+IndependentReview.dm_rate_is_essential Classical.choice,Quot.sound,propext
+IndependentReview.noiseless_params Classical.choice,Quot.sound,propext
+IndependentReview.padded_params Classical.choice,Quot.sound,propext
+IndependentReview.gallager_min Classical.choice,Quot.sound,propext
+IndependentReview.trim_invariance Classical.choice,Quot.sound,propext
+IndependentReview.raw_avg_eq Classical.choice,Quot.sound,propext
+IndependentReview.raw_max_eq Classical.choice,Quot.sound,propext
+IndependentReview.literal_model Classical.choice,Quot.sound,propext
+IndependentReview.actual_witness Classical.choice,Quot.sound,propext
+IndependentReview.five_cycle_conventions Classical.choice,Quot.sound,propext
+IndependentReview.all_entries Classical.choice,Quot.sound,propext
+IndependentReview.dz_as_supplied Classical.choice,Quot.sound,propext
+PASS IndependentReview | 21 distinct reports | axioms ['Classical.choice', 'Quot.sound', 'propext']
+RateChecks.sq_weight Classical.choice,Quot.sound,propext
+RateChecks.q_le Classical.choice,Quot.sound,propext
+RateChecks.bad_max Classical.choice,Quot.sound,propext
+RateChecks.correction Classical.choice,Quot.sound,propext
+RateChecks.projection_bound Classical.choice,Quot.sound,propext
+RateChecks.two_columns Classical.choice,Quot.sound,propext
+RateChecks.five_cap Classical.choice,Quot.sound,propext
+RateChecks.five_sq Classical.choice,Quot.sound,propext
+RateChecks.five_third Classical.choice,Quot.sound,propext
+RateChecks.off_diagonal Classical.choice,Quot.sound,propext
+RateChecks.five_scalar Classical.choice,Quot.sound,propext
+RateChecks.scalar_large Classical.choice,Quot.sound,propext
+RateChecks.large Classical.choice,Quot.sound,propext
+RateChecks.five_loss Classical.choice,Quot.sound,propext
+RateChecks.five Classical.choice,Quot.sound,propext
+RateChecks.reach Classical.choice,Quot.sound,propext
+RateChecks.variance_lower Classical.choice,Quot.sound,propext
+RateChecks.square_sum Classical.choice,Quot.sound,propext
+RateChecks.square_center Classical.choice,Quot.sound,propext
+RateChecks.moment_ge Classical.choice,Quot.sound,propext
+RateChecks.moment_id Classical.choice,Quot.sound,propext
+RateChecks.third_le Classical.choice,Quot.sound,propext
+RateChecks.cost_bound Classical.choice,Quot.sound,propext
+RateChecks.two_intervals Classical.choice,Quot.sound,propext
+RateChecks.binary_assignment Classical.choice,Quot.sound,propext
+RateChecks.symmH Classical.choice,Quot.sound,propext
+RateChecks.symmF Classical.choice,Quot.sound,propext
+RateChecks.rowH Classical.choice,Quot.sound,propext
+RateChecks.rowF Classical.choice,Quot.sound,propext
+RateChecks.flow_sign Classical.choice,Quot.sound,propext
+RateChecks.vanish Classical.choice,Quot.sound,propext
+RateChecks.dual Classical.choice,Quot.sound,propext
+RateChecks.centered_energy Classical.choice,Quot.sound,propext
+RateChecks.third_half Classical.choice,Quot.sound,propext
+RateChecks.ternary_assignment Classical.choice,Quot.sound,propext
+RateChecks.shifted_gap Classical.choice,Quot.sound,propext
+RateChecks.no_fixed_cutoff_three Classical.choice,Quot.sound,propext
+RateChecks.no_fixed_cutoff_four Classical.choice,Quot.sound,propext
+RateChecks.reference_variance Classical.choice,Quot.sound,propext
+RateChecks.reference_three Classical.choice,Quot.sound,propext
+RateChecks.reference_four Classical.choice,Quot.sound,propext
+RateChecks.variance_with_reference Classical.choice,Quot.sound,propext
+RateChecks.dynamic_pair Classical.choice,Quot.sound,propext
+RateChecks.reflected_chord Classical.choice,Quot.sound,propext
+RateChecks.separated_support Classical.choice,Quot.sound,propext
+RateChecks.mixed_assignment Classical.choice,Quot.sound,propext
+RateChecks.pressure_bound Classical.choice,Quot.sound,propext
+RateChecks.contact_obstruction Classical.choice,Quot.sound,propext
+RateChecks.tilted_average Classical.choice,Quot.sound,propext
+RateChecks.many_to_pair Classical.choice,Quot.sound,propext
+RateChecks.compare_step Classical.choice,Quot.sound,propext
+RateChecks.compare_blocks Classical.choice,Quot.sound,propext
+RateChecks.compare_equal_start Classical.choice,Quot.sound,propext
+RateChecks.singular_mass Classical.choice,Quot.sound,propext
+RateChecks.surviving_count Classical.choice,Quot.sound,propext
+RateChecks.retained_mass Classical.choice,Quot.sound,propext
+RateChecks.small_population Classical.choice,Quot.sound,propext
+RateChecks.large_population Classical.choice,Quot.sound,propext
+RateChecks.deletion_cost Classical.choice,Quot.sound,propext
+RateChecks.tiny_band Classical.choice,Quot.sound,propext
+RateChecks.band_assignment Classical.choice,Quot.sound,propext
+RateChecks.bridge_separation Classical.choice,Quot.sound,propext
+RateChecks.bridge_near Classical.choice,Quot.sound,propext
+RateChecks.four_table_margins Classical.choice,Quot.sound,propext
+RateChecks.residual_band Classical.choice,Quot.sound,propext
+RateChecks.many_band_assignment Classical.choice,Quot.sound,propext
+RateChecks.transfer_caps Classical.choice,Quot.sound,propext
+RateChecks.cap_separation Classical.choice,Quot.sound,propext
+RateChecks.runner_up_mass Classical.choice,Quot.sound,propext
+RateChecks.adjacent_costs Classical.choice,Quot.sound,propext
+RateChecks.tail_direction Classical.choice,Quot.sound,propext
+RateChecks.round_tail Classical.choice,Quot.sound,propext
+RateChecks.tail_cost Classical.choice,Quot.sound,propext
+RateChecks.deletion_budget Quot.sound,propext
+RateChecks.compare_dimensions Classical.choice,Quot.sound,propext
+RateChecks.cutoff_series Classical.choice,Quot.sound,propext
+RateChecks.virtual_average Classical.choice,Quot.sound,propext
+RateChecks.cap_ceiling Classical.choice,Quot.sound,propext
+RateChecks.capped_support Classical.choice,Quot.sound,propext
+RateChecks.cap_grid Classical.choice,Quot.sound,propext
+RateChecks.rate_loss Classical.choice,Quot.sound,propext
+RateChecks.first_record Classical.choice,Quot.sound,propext
+RateChecks.fresh_record_score Classical.choice,Quot.sound,propext
+RateChecks.preserve_match Classical.choice,Quot.sound,propext
+RateChecks.growth_budget Classical.choice,Quot.sound,propext
+RateChecks.record_budget Classical.choice,Quot.sound,propext
+RateChecks.exception_budget Classical.choice,Quot.sound,propext
+RateChecks.heavy_slots Classical.choice,Quot.sound,propext
+RateChecks.marked_crossing Classical.choice,Quot.sound,propext
+RateChecks.total_boundary_loss Classical.choice,Quot.sound,propext
+RateChecks.discount_identity Classical.choice,Quot.sound,propext
+RateChecks.extension_grid Classical.choice,Quot.sound,propext
+RateChecks.all_inputs_interval Classical.choice,Quot.sound,propext
+RateChecks.passive_representatives Quot.sound,propext
+RateChecks.second_record_bound Classical.choice,Quot.sound,propext
+RateChecks.slot_upper Classical.choice,Quot.sound,propext
+RateChecks.common_tail Classical.choice,Quot.sound,propext
+RateChecks.absorb_marked Classical.choice,Quot.sound,propext
+RateChecks.delay_log_moment Classical.choice,Quot.sound,propext
+RateChecks.sparse_shift Classical.choice,Quot.sound,propext
+RateChecks.delay_remainder Classical.choice,Quot.sound,propext
+RateChecks.harmonic_charge Classical.choice,Quot.sound,propext
+RateChecks.gram_polar Classical.choice,Quot.sound,propext
+RateChecks.polar_threshold Classical.choice,Quot.sound,propext
+RateChecks.triangle_threshold Classical.choice,Quot.sound,propext
+RateChecks.polar_support Classical.choice,Quot.sound,propext
+RateChecks.marked_polar_bound Classical.choice,Quot.sound,propext
+RateChecks.marked_simplex_bound Classical.choice,Quot.sound,propext
+RateChecks.marked_uniform_margin Classical.choice,Quot.sound,propext
+RateChecks.small_tail_share Classical.choice,Quot.sound,propext
+RateChecks.curvature_gap Classical.choice,Quot.sound,propext
+RateChecks.gap_weak_error Classical.choice,Quot.sound,propext
+RateChecks.gap_true_floor Classical.choice,Quot.sound,propext
+RateChecks.gap_near_price Classical.choice,Quot.sound,propext
+RateChecks.gap_far_price Classical.choice,Quot.sound,propext
+RateChecks.gap_all_prices Classical.choice,Quot.sound,propext
+RateChecks.gap_certificate Classical.choice,Quot.sound,propext
+RateChecks.relLoss_nonneg Classical.choice,Quot.sound,propext
+RateChecks.clip_upper Classical.choice,Quot.sound,propext
+RateChecks.clip_exact Classical.choice,Quot.sound,propext
+RateChecks.clip_tangent Classical.choice,Quot.sound,propext
+RateChecks.active_threshold Classical.choice,Quot.sound,propext
+RateChecks.price_activation Classical.choice,Quot.sound,propext
+RateChecks.price_at_root Classical.choice,Quot.sound,propext
+RateChecks.switch_poly_polar Classical.choice,Quot.sound,propext
+RateChecks.switch_poly_simplex Classical.choice,Quot.sound,propext
+RateChecks.switch_mass_range Classical.choice,Quot.sound,propext
+RateChecks.polar_price_bound Classical.choice,Quot.sound,propext
+RateChecks.simplex_price_bound Classical.choice,Quot.sound,propext
+RateChecks.pair_price_bound Classical.choice,Quot.sound,propext
+RateChecks.lower_first Classical.choice,Quot.sound,propext
+RateChecks.lower_middle Classical.choice,Quot.sound,propext
+RateChecks.lower_last Classical.choice,Quot.sound,propext
+RateChecks.mixed_one_leader Classical.choice,Quot.sound,propext
+RateChecks.price_left Classical.choice,Quot.sound,propext
+RateChecks.price_right Classical.choice,Quot.sound,propext
+RateChecks.price_middle Classical.choice,Quot.sound,propext
+RateChecks.operational_separation Classical.choice,Quot.sound,propext
+RateChecks.activation_cost Classical.choice,Quot.sound,propext
+RateChecks.integral_two_parts Classical.choice,Quot.sound,propext
+RateChecks.intersection_bounds Classical.choice,Quot.sound,propext
+RateChecks.one_polar_two_ordinary Classical.choice,Quot.sound,propext
+RateChecks.step_price_cost Classical.choice,Quot.sound,propext
+RateChecks.step_small_initial Classical.choice,Quot.sound,propext
+RateChecks.step_envelope_upper Classical.choice,Quot.sound,propext
+RateChecks.original_curve_floor Classical.choice,Quot.sound,propext
+RateChecks.tail_identity Classical.choice,Quot.sound,propext
+RateChecks.prefix_tail_identity Classical.choice,Quot.sound,propext
+RateChecks.four_joint_intervals Classical.choice,Quot.sound,propext
+RateChecks.joint_rate Classical.choice,Quot.sound,propext
+RateChecks.all_step_windows Classical.choice,Quot.sound,propext
+RateChecks.joint_strict_gain Classical.choice,Quot.sound,propext
+RateChecks.boundary_endpoints Classical.choice,Quot.sound,propext
+RateChecks.boundary_pair_slack Classical.choice,Quot.sound,propext
+RateChecks.adaptive_variation Classical.choice,Quot.sound,propext
+RateChecks.adaptive_root Classical.choice,Quot.sound,propext
+RateChecks.adaptive_tail Classical.choice,Quot.sound,propext
+RateChecks.adaptive_center Classical.choice,Quot.sound,propext
+RateChecks.adaptive_variance Classical.choice,Quot.sound,propext
+RateChecks.adaptive_heavy_gain Classical.choice,Quot.sound,propext
+RateChecks.adaptive_light_gain Classical.choice,Quot.sound,propext
+RateChecks.AllRates.offset_eq Classical.choice,Quot.sound,propext
+RateChecks.AllRates.low_range Classical.choice,Quot.sound,propext
+RateChecks.AllRates.coefficient_bounds Classical.choice,Quot.sound,propext
+RateChecks.AllRates.worst_mix Classical.choice,Quot.sound,propext
+RateChecks.AllRates.raise_price Classical.choice,Quot.sound,propext
+RateChecks.AllRates.ordinary_normal Classical.choice,Quot.sound,propext
+RateChecks.AllRates.polar_normal Classical.choice,Quot.sound,propext
+RateChecks.AllRates.polar_worst Classical.choice,Quot.sound,propext
+RateChecks.AllRates.ordinary_interval Classical.choice,Quot.sound,propext
+RateChecks.AllRates.polar_first Classical.choice,Quot.sound,propext
+RateChecks.AllRates.polar_second Classical.choice,Quot.sound,propext
+RateChecks.AllRates.polar_last Classical.choice,Quot.sound,propext
+RateChecks.AllRates.all_four Classical.choice,Quot.sound,propext
+RateChecks.AllRates.original_two Classical.choice,Quot.sound,propext
+RateChecks.AllRates.contrast_center Classical.choice,Quot.sound,propext
+RateChecks.AllRates.contrast_variance Classical.choice,Quot.sound,propext
+RateChecks.AllRates.gain_expand Classical.choice,Quot.sound,propext
+RateChecks.AllRates.gain_lower Classical.choice,Quot.sound,propext
+RateChecks.AllRates.cauchy_residual Classical.choice,Quot.sound,propext
+RateChecks.AllRates.gain_after_error Classical.choice,Quot.sound,propext
+RateChecks.AllRates.uniform_price_slack Classical.choice,Quot.sound,propext
+RateChecks.AllRates.triangle_costs Classical.choice,Quot.sound,propext
+RateChecks.AllRates.derivative_sign Classical.choice,Quot.sound,propext
+RateChecks.AllRates.ceiling_endpoints Classical.choice,Quot.sound,propext
+RateChecks.AllRates.obstruction Classical.choice,Quot.sound,propext
+RateChecks.Leader.carry_budget Classical.choice,Quot.sound,propext
+RateChecks.Leader.tree_bound Classical.choice,Quot.sound,propext
+RateChecks.Leader.switch_no_loss Classical.choice,Quot.sound,propext
+RateChecks.Leader.switch_stop Classical.choice,Quot.sound,propext
+RateChecks.Leader.entry_cost Classical.choice,Quot.sound,propext
+RateChecks.Leader.endpoint_charge Classical.choice,Quot.sound,propext
+RateChecks.Leader.clipped_increment Classical.choice,Quot.sound,propext
+RateChecks.Leader.pre_edges Classical.choice,Quot.sound,propext
+RateChecks.Leader.pre_diagonal Classical.choice,Quot.sound,propext
+RateChecks.Leader.along_diagonal Classical.choice,Quot.sound,propext
+RateChecks.Leader.pre_bound Classical.choice,Quot.sound,propext
+RateChecks.Leader.plain_anchor Classical.choice,Quot.sound,propext
+RateChecks.Leader.opposite_anchor Classical.choice,Quot.sound,propext
+RateChecks.Leader.same_anchor Classical.choice,Quot.sound,propext
+RateChecks.Leader.crossed_anchor Classical.choice,Quot.sound,propext
+RateChecks.Leader.bf_parameters Classical.choice,Quot.sound,propext
+RateChecks.Leader.strict_actual_gap Classical.choice,Quot.sound,propext
+RateChecks.Leader.stationary_means Classical.choice,Quot.sound,propext
+RateChecks.Leader.two_sizes Classical.choice,Quot.sound,propext
+RateChecks.Leader.grid_difference Classical.choice,Quot.sound,propext
+RateChecks.Leader.grid_separation Classical.choice,Quot.sound,propext
+RateChecks.Leader.chord_inverse Classical.choice,Quot.sound,propext
+RateChecks.Leader.effective_price Classical.choice,Quot.sound,propext
+RateChecks.Leader.endpoint_numbers Classical.choice,Quot.sound,propext
+RateChecks.Leader.endpoint_interval Classical.choice,Quot.sound,propext
+RateChecks.Leader.slope_interval Classical.choice,Quot.sound,propext
+RateChecks.Horizon.mix_competitors Classical.choice,Quot.sound,propext
+RateChecks.Horizon.entry Classical.choice,Quot.sound,propext
+RateChecks.Horizon.no_loss Classical.choice,Quot.sound,propext
+RateChecks.Horizon.horizon_overshoot Classical.choice,Quot.sound,propext
+RateChecks.Horizon.unequal_pair Classical.choice,Quot.sound,propext
+RateChecks.Horizon.dual_interior Classical.choice,Quot.sound,propext
+RateChecks.Horizon.horizon_tree_bound Classical.choice,Quot.sound,propext
+RateChecks.Horizon.line_upper Classical.choice,Quot.sound,propext
+RateChecks.Horizon.slope_squeeze Classical.choice,Quot.sound,propext
+RateChecks.Horizon.quadratic_loss Classical.choice,Quot.sound,propext
+RateChecks.Horizon.control_affine Classical.choice,Quot.sound,propext
+RateChecks.Horizon.bin_count Classical.choice,Quot.sound,propext
+RateChecks.Horizon.minimize_again Classical.choice,Quot.sound,propext
+RateChecks.Horizon.select_new_leader Classical.choice,Quot.sound,propext
+RateChecks.Horizon.last_competitor Classical.choice,Quot.sound,propext
+RateChecks.Horizon.profile_entry Classical.choice,Quot.sound,propext
+RateChecks.Horizon.segment_sum Classical.choice,Quot.sound,propext
+RateChecks.Horizon.late_charge Classical.choice,Quot.sound,propext
+RateChecks.Horizon.rate_merge Classical.choice,Quot.sound,propext
+RateChecks.Horizon.exponent_correction Classical.choice,Quot.sound,propext
+RateChecks.Horizon.implicit_step Classical.choice,Quot.sound,propext
+RateChecks.Horizon.root_entry Classical.choice,Quot.sound,propext
+RateChecks.Horizon.terminal_root Classical.choice,Quot.sound,propext
+RateChecks.Horizon.square_moment Classical.choice,Quot.sound,propext
+RateChecks.Horizon.reserve_average Classical.choice,Quot.sound,propext
+RateChecks.Horizon.slope_calibration Classical.choice,Quot.sound,propext
+RateChecks.Horizon.remainder_control Classical.choice,Quot.sound,propext
+RateChecks.Horizon.equality_law Classical.choice,Quot.sound,propext
+RateChecks.Horizon.price_gain Classical.choice,Quot.sound,propext
+RateChecks.Horizon.departure Classical.choice,Quot.sound,propext
+RateChecks.Horizon.critical_power Classical.choice,Quot.sound,propext
+RateChecks.Horizon.calibrated_box Classical.choice,Quot.sound,propext
+RateChecks.Horizon.crossing_budget Classical.choice,Quot.sound,propext
+RateChecks.Horizon.tangent_order Classical.choice,Quot.sound,propext
+RateChecks.Horizon.open_lower Classical.choice,Quot.sound,propext
+RateChecks.Horizon.open_upper Classical.choice,Quot.sound,propext
+RateChecks.Horizon.lost_peer Classical.choice,Quot.sound,propext
+RateChecks.Horizon.profile_drop Classical.choice,Quot.sound,propext
+RateChecks.Horizon.early_payment Classical.choice,Quot.sound,propext
+RateChecks.Horizon.mid_payment Classical.choice,Quot.sound,propext
+RateChecks.Horizon.late_payment Classical.choice,Quot.sound,propext
+RateChecks.Horizon.pre_quadratic Classical.choice,Quot.sound,propext
+RateChecks.Horizon.pre_linear Classical.choice,Quot.sound,propext
+RateChecks.Horizon.suffix_linear Classical.choice,Quot.sound,propext
+RateChecks.Horizon.common_line Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.two_options Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.sharp_trial Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.pay_first Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.other_first Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.mean_pay Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.derivative_test Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.slope_crossing Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.coefficient Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.mid_affine Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.coordinate_gap Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.threshold_gradient Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.mean_identity Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.effective_range Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.charge_positive Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.spread_square Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.pure_recovery Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.coefficient_room Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.anchor_charge Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.lower_adjusted Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.upper_adjusted Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.common_expansion Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.strict_factor Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.tangent_remainder Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.fenchel_coordinate Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.exact_coordinate Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.tilt_cancels Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.moment_loss Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.epigraph_pay Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.trial_contact Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.third_remainder Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.third_moment Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.cover_variance Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.residual_identity Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.residual_positive Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.cubic_root Classical.choice,Quot.sound,propext
+RateChecks.SecondOrder.envelope_gap Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.value_contact Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.time_contact Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.slope_contact Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.charge_contact Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.shift_mean Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.shift_charge Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.stable_crossing Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.extra_slot Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.pair_variance Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.stationary_average Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.positive_bending Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.optimal_curvature Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.cap_direction Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.cap_second Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.align_first Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.late_far Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.late_near Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.zero_horizon Classical.choice,Quot.sound,propext
+RateChecks.LocalCurve.exact_rate Classical.choice,Quot.sound,propext
+RateChecks.Scale.ramp_floor Classical.choice,Quot.sound,propext
+RateChecks.Scale.fallback Classical.choice,Quot.sound,propext
+RateChecks.Scale.terminal_pair Classical.choice,Quot.sound,propext
+RateChecks.Scale.terminal_pool Classical.choice,Quot.sound,propext
+RateChecks.Scale.rank_loss Classical.choice,Quot.sound,propext
+RateChecks.Scale.regroup_span Classical.choice,Quot.sound,propext
+RateChecks.Scale.price_span Classical.choice,Quot.sound,propext
+RateChecks.Scale.coordinate_span Classical.choice,Quot.sound,propext
+RateChecks.Scale.entropy_dilution Classical.choice,Quot.sound,propext
+RateChecks.Scale.splitting_charge Classical.choice,Quot.sound,propext
+RateChecks.Scale.mass_payment Classical.choice,Quot.sound,propext
+RateChecks.Scale.group_mass Classical.choice,Quot.sound,propext
+RateChecks.Scale.coordinate_fenchel Classical.choice,Quot.sound,propext
+RateChecks.Scale.coordinate_aggregate Classical.choice,Quot.sound,propext
+RateChecks.Scale.weighted_displacement Classical.choice,Quot.sound,propext
+RateChecks.Scale.split_endpoints Classical.choice,Quot.sound,propext
+RateChecks.Scale.block_compare Classical.choice,Quot.sound,propext
+RateChecks.Scale.rounding_cost Classical.choice,Quot.sound,propext
+RateChecks.Scale.iterate_cost Classical.choice,Quot.sound,propext
+RateChecks.Scale.extend_window Classical.choice,Quot.sound,propext
+RateChecks.Scale.limit_with_bound Classical.choice,Quot.sound,propext
+RateChecks.Scale.same_limit Classical.choice,Quot.sound,propext
+RateChecks.Scale.expurgated_bound Classical.choice,Quot.sound,propext
+RateChecks.Scale.endpoint_cost Classical.choice,Quot.sound,propext
+RateChecks.Scale.mesh_total Classical.choice,Quot.sound,propext
+RateChecks.Scale.window_cost Classical.choice,Quot.sound,propext
+RateChecks.Scale.rate_corrected Classical.choice,Quot.sound,propext
+RateChecks.Scale.sharp_margin Classical.choice,Quot.sound,propext
+RateChecks.Scale.dyadic_majorant Classical.choice,Quot.sound,propext
+RateChecks.Scale.downstream_budget Classical.choice,Quot.sound,propext
+RateChecks.Scale.remove_peak Classical.choice,Quot.sound,propext
+RateChecks.Scale.atom_transfer Classical.choice,Quot.sound,propext
+RateChecks.Scale.moment_charge Classical.choice,Quot.sound,propext
+RateChecks.Scale.small_merge Classical.choice,Quot.sound,propext
+RateChecks.Scale.transfer_price Classical.choice,Quot.sound,propext
+RateChecks.Scale.transfer_exponent Classical.choice,Quot.sound,propext
+RateChecks.Scale.transfer_limit Classical.choice,Quot.sound,propext
+RateChecks.Scale.prefix_scale Classical.choice,Quot.sound,propext
+RateChecks.Scale.stop_prior Classical.choice,Quot.sound,propext
+RateChecks.Scale.stop_mass Classical.choice,Quot.sound,propext
+RateChecks.Scale.stop_cost Classical.choice,Quot.sound,propext
+RateChecks.Scale.odd_split Quot.sound,propext
+RateChecks.Scale.cycle_rounding Classical.choice,Quot.sound,propext
+RateChecks.Scale.count_tail Classical.choice,Quot.sound,propext
+RateChecks.Scale.five_cycle_count Classical.choice,Quot.sound,propext
+RateChecks.Scale.seven_or_larger Classical.choice,Quot.sound,propext
+RateChecks.Scale.large_slack Classical.choice,Quot.sound,propext
+RateChecks.Scale.suffix_space Classical.choice,Quot.sound,propext
+RateChecks.Scale.gap_five Classical.choice,Quot.sound,propext
+RateChecks.Scale.gap_seven Classical.choice,Quot.sound,propext
+RateChecks.Scale.cycle_suffix Classical.choice,Quot.sound,propext
+RateChecks.Scale.spare_step Classical.choice,Quot.sound,propext
+RateChecks.Scale.stationary_value Classical.choice,Quot.sound,propext
+RateChecks.Scale.sphere_cap Classical.choice,Quot.sound,propext
+RateChecks.Scale.jump_strict Classical.choice,Quot.sound,propext
+RateChecks.Scale.endpoint_exponents Classical.choice,Quot.sound,propext
+RateChecks.Records.mesh_value Classical.choice,Quot.sound,propext
+RateChecks.Records.ordered_value Classical.choice,Quot.sound,propext
+RateChecks.Records.record_formula Classical.choice,Quot.sound,propext
+RateChecks.Records.reverse_order Classical.choice,Quot.sound,propext
+RateChecks.Records.price_floor Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_bounds Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_test Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_lower Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_support Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_dual Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_mono Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_concave Classical.choice,Quot.sound,propext
+RateChecks.Records.gain_modulus Classical.choice,Quot.sound,propext
+RateChecks.Records.peak_exact Classical.choice,Quot.sound,propext
+RateChecks.Records.peak_inside Classical.choice,Quot.sound,propext
+RateChecks.Records.depth_left Classical.choice,Quot.sound,propext
+RateChecks.Records.depth_right Classical.choice,Quot.sound,propext
+RateChecks.Records.depth_grid Classical.choice,Quot.sound,propext
+RateChecks.Records.depth_positive Classical.choice,Quot.sound,propext
+RateChecks.Records.height_error Classical.choice,Quot.sound,propext
+RateChecks.Records.depth_radius Classical.choice,Quot.sound,propext
+RateChecks.Records.depth_rate Classical.choice,Quot.sound,propext
+RateChecks.Records.equal_atom_level Classical.choice,Quot.sound,propext
+RateChecks.Records.extraction_bound Classical.choice,Quot.sound,propext
+RateChecks.Records.regroup Classical.choice,Quot.sound,propext
+RateChecks.Records.slope_spread Classical.choice,Quot.sound,propext
+RateChecks.Records.heavy_charge Classical.choice,Quot.sound,propext
+RateChecks.Records.group_payment Classical.choice,Quot.sound,propext
+RateChecks.Records.averaged_transfer Classical.choice,Quot.sound,propext
+RateChecks.Records.cut_to_average Classical.choice,Quot.sound,propext
+RateChecks.Records.charge_per_record Classical.choice,Quot.sound,propext
+RateChecks.Records.log_smooth_step Classical.choice,Quot.sound,propext
+RateChecks.Records.rate_change Classical.choice,Quot.sound,propext
+RateChecks.Records.charge_identity Classical.choice,Quot.sound,propext
+RateChecks.Records.entropy_join Classical.choice,Quot.sound,propext
+RateChecks.Records.extraction_once Classical.choice,Quot.sound,propext
+RateChecks.Records.sphere_step Classical.choice,Quot.sound,propext
+RateChecks.Records.interior_response Classical.choice,Quot.sound,propext
+RateChecks.Records.count_safe Classical.choice,Quot.sound,propext
+RateChecks.Records.tracked_price Classical.choice,Quot.sound,propext
+RateChecks.Records.tracked_potential Classical.choice,Quot.sound,propext
+RateChecks.Records.tracked_switch Classical.choice,Quot.sound,propext
+RateChecks.Records.tracked_terminal Classical.choice,Quot.sound,propext
+RateChecks.Records.cloud_shadow Classical.choice,Quot.sound,propext
+RateChecks.Records.shadow_reuse Classical.choice,Quot.sound,propext
+RateChecks.Records.layer_sandwich Classical.choice,Quot.sound,propext
+RateChecks.Records.strict_budget Classical.choice,Quot.sound,propext
+RateChecks.Records.split_horizon Classical.choice,Quot.sound,propext
+RateChecks.Records.finite_horizon_cost Classical.choice,Quot.sound,propext
+RateChecks.Boundary.entropy_cell Classical.choice,Quot.sound,propext
+RateChecks.Boundary.entropy_column Classical.choice,Quot.sound,propext
+RateChecks.Boundary.hidden_row Classical.choice,Quot.sound,propext
+RateChecks.Boundary.selection_cost Classical.choice,Quot.sound,propext
+RateChecks.Boundary.common_column Classical.choice,Quot.sound,propext
+RateChecks.Boundary.rank_reassignment Classical.choice,Quot.sound,propext
+RateChecks.Boundary.small_quantity Classical.choice,Quot.sound,propext
+RateChecks.Boundary.target_in_band Classical.choice,Quot.sound,propext
+RateChecks.Boundary.capped_drop Classical.choice,Quot.sound,propext
+RateChecks.Boundary.charge_intervals Classical.choice,Quot.sound,propext
+RateChecks.Boundary.charge_by_departure Classical.choice,Quot.sound,propext
+RateChecks.Boundary.escaped_bill Classical.choice,Quot.sound,propext
+RateChecks.Boundary.large_spend Classical.choice,Quot.sound,propext
+RateChecks.Boundary.small_spend Classical.choice,Quot.sound,propext
+RateChecks.Boundary.newborn_cost Classical.choice,Quot.sound,propext
+RateChecks.Boundary.smoothing_limit Classical.choice,Quot.sound,propext
+RateChecks.Boundary.game_to_rate Classical.choice,Quot.sound,propext
+RateChecks.Boundary.record_growth Classical.choice,Quot.sound,propext
+RateChecks.Boundary.active_boundary Classical.choice,Quot.sound,propext
+RateChecks.Boundary.cap_budget Classical.choice,Quot.sound,propext
+RateChecks.Boundary.row_lower Classical.choice,Quot.sound,propext
+RateChecks.Boundary.delay_squeeze Classical.choice,Quot.sound,propext
+RateChecks.Boundary.blend_visible Classical.choice,Quot.sound,propext
+RateChecks.Boundary.blend_invisible Classical.choice,Quot.sound,propext
+RateChecks.Boundary.blend_worst Classical.choice,Quot.sound,propext
+RateChecks.Boundary.spare_mix Classical.choice,Quot.sound,propext
+RateChecks.Boundary.active_room Classical.choice,Quot.sound,propext
+RateChecks.Boundary.reserve_scalar Classical.choice,Quot.sound,propext
+RateChecks.Boundary.reserve_sum Classical.choice,Quot.sound,propext
+RateChecks.Boundary.exceptional_count Classical.choice,Quot.sound,propext
+RateChecks.Boundary.propagation_ratio Classical.choice,Quot.sound,propext
+RateChecks.Boundary.stock_bound Classical.choice,Quot.sound,propext
+RateChecks.Boundary.critical_closure Classical.choice,Quot.sound,propext
+RateChecks.Boundary.slope_bounds Classical.choice,Quot.sound,propext
+RateChecks.Boundary.price_gain Classical.choice,Quot.sound,propext
+RateChecks.Boundary.full_price Classical.choice,Quot.sound,propext
+RateChecks.Boundary.last_price Classical.choice,Quot.sound,propext
+RateChecks.Boundary.slope_threshold Classical.choice,Quot.sound,propext
+RateChecks.Boundary.prior_budget Classical.choice,Quot.sound,propext
+RateChecks.Boundary.retained_atoms Classical.choice,Quot.sound,propext
+RateChecks.Boundary.prefix_loss Classical.choice,Quot.sound,propext
+RateChecks.Boundary.excess_prior Classical.choice,Quot.sound,propext
+RateChecks.Boundary.correct_charge Classical.choice,Quot.sound,propext
+RateChecks.Boundary.even_step propext
+RateChecks.Boundary.clique_count propext
+RateChecks.Boundary.normalized_count Classical.choice,Quot.sound,propext
+RateChecks.Boundary.mixture Classical.choice,Quot.sound,propext
+RateChecks.Boundary.strict_interior Classical.choice,Quot.sound,propext
+RateChecks.Boundary.low_fraction Classical.choice,Quot.sound,propext
+RateChecks.Boundary.low_group Classical.choice,Quot.sound,propext
+RateChecks.Boundary.early_growth Classical.choice,Quot.sound,propext
+RateChecks.Boundary.interval_gain Classical.choice,Quot.sound,propext
+RateChecks.Boundary.strict_gain Classical.choice,Quot.sound,propext
+RateChecks.Boundary.rates_between Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.trunc_square Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.ordinary_energy Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.combine_jump Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.jump_factor Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.withdrawal_step Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.energy_trace Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.exit_mass Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.stock_expansion Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.initial_slack Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.after_jump_slack Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.last_jump_slack Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.prefix_margin Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.suffix_margin Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.endpoint_limits Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.forced_mean Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.split_variance Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.split_cost Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.split_trace Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.farkas_sound Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.restart_group Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.cost_tangent Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.split_log Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.split_gain Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.jump_test Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.jump_room Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.forward_curve Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.polynomial_budget Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.cost_shift Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.strict_improvement Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.gain_scale Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.missed_block Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.copy_projection Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.copy_lift Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.floor_change Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.cannot_finish Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.local_curvature Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.copy_gain Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.numerator_rows propext
+RateChecks.Endpoint.numerator_columns propext
+RateChecks.Endpoint.opposite_edges Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.divergence_from_product Classical.choice,Quot.sound,propext
+RateChecks.Endpoint.strict_example Classical.choice,Quot.sound,propext
+PASS RateChecks | 513 distinct reports | axioms ['Classical.choice', 'Quot.sound', 'propext']
+=== 3. Replay FeedbackDMC and audit its transitive axioms ===
+FeedbackDMC   0 entries
+FeedbackDMC.FeedbackCode   310 entries
+FeedbackDMC.RatLP   74 entries
+FeedbackDMC.Analytic   56 entries
+FeedbackDMC.SupportGeom   217 entries
+FeedbackDMC.TrackA.ScalarGame   197 entries
+FeedbackDMC.TrackA.RecordGame   605 entries
+FeedbackDMC.TrackA.AchievabilityCV   551 entries
+FeedbackDMC.TrackA.ConverseCW   464 entries
+FeedbackDMC.TrackA.GridApproxCX   331 entries
+FeedbackDMC.TrackA.LayersCY   201 entries
+FeedbackDMC.TrackA.FixedMessages   30 entries
+FeedbackDMC.TrackA.BinaryDepthCZ   130 entries
+FeedbackDMC.TrackA.MainFormulaCT   82 entries
+FeedbackDMC.TrackB.Smoothing   93 entries
+FeedbackDMC.TrackB.PricePotential   666 entries
+FeedbackDMC.TrackB.RealRefStep   240 entries
+FeedbackDMC.TrackB.CoupledProcess   1280 entries
+FeedbackDMC.TrackB.PauseBudget   240 entries
+FeedbackDMC.TrackB.SegmentComparison   102 entries
+FeedbackDMC.TrackB.MainTheoremDD   78 entries
+FeedbackDMC.TrackC.ZeroError   84 entries
+FeedbackDMC.TrackC.ListCoding   85 entries
+FeedbackDMC.TrackC.ConverseR   213 entries
+FeedbackDMC.TrackC.OddCycleJump   288 entries
+FeedbackDMC.TrackC.SuperCritical   4 entries
+FeedbackDMC.TrackC.Smoothing   66 entries
+FeedbackDMC.TrackC.DelayStability   125 entries
+FeedbackDMC.TrackC.DelayedRateLimit   5 entries
+FeedbackDMC.TrackD.LimitPricesCS   87 entries
+FeedbackDMC.TrackD.PackingDJ   103 entries
+FeedbackDMC.TrackD.PlanLP   390 entries
+FeedbackDMC.TrackD.MultiConverseDM   448 entries
+FeedbackDMC.TrackD.RemoveLookaheadDT   424 entries
+FeedbackDMC.TrackD.IntegerBlockDS   349 entries
+FeedbackDMC.TrackD.ExtractDR   377 entries
+FeedbackDMC.TrackD.RestoreCodeDU   744 entries
+FeedbackDMC.TrackD.CriticalMainDP   22 entries
+FeedbackDMC.TrackD.UniversalComparisonDY   553 entries
+FeedbackDMC.Main   33 entries
+Excluded 22 compiler-generated helpers (_unsafe_rec or ctorIdx._impl)
+Dependency closure: 45778 declarations, axioms: [Quot.sound, Classical.choice, propext]
+PASS  40 modules, 10306 declarations, 7740 theorem entries
+=== 4. Replay RateChecks and audit its transitive axioms ===
+RateChecks   0 entries
+RateChecks.Main   16 entries
+RateChecks.Partition   6 entries
+RateChecks.Triple   4 entries
+RateChecks.Small   8 entries
+RateChecks.Reference   9 entries
+RateChecks.Complete   3 entries
+RateChecks.Switch   4 entries
+RateChecks.Envelope   4 entries
+RateChecks.Comparison   7 entries
+RateChecks.Support   6 entries
+RateChecks.Bridge   7 entries
+RateChecks.TwoCaps   4 entries
+RateChecks.Cutoff   8 entries
+RateChecks.CapGame   5 entries
+RateChecks.Pool   6 entries
+RateChecks.Delay   6 entries
+RateChecks.Operational   22 entries
+RateChecks.PriceIntegral   10 entries
+RateChecks.Joint   19 entries
+RateChecks.Adaptive   19 entries
+RateChecks.BandCurve   30 entries
+RateChecks.Relative   25 entries
+RateChecks.LeaderTree   23 entries
+RateChecks.PolarBound   25 entries
+RateChecks.Pools   9 entries
+RateChecks.Horizon   23 entries
+RateChecks.Regroup   10 entries
+RateChecks.ImplicitRoot   9 entries
+RateChecks.Curvature   15 entries
+RateChecks.MultiStage   9 entries
+RateChecks.FirstSingleton   22 entries
+RateChecks.Layered   12 entries
+RateChecks.RightExpansion   6 entries
+RateChecks.EntropyTilt   12 entries
+RateChecks.Cubic   9 entries
+RateChecks.LocalCurve   12 entries
+RateChecks.LocalHorizon   7 entries
+RateChecks.RankKernel   14 entries
+RateChecks.BlockDual   14 entries
+RateChecks.Doubling   16 entries
+RateChecks.ScaleBudget   14 entries
+RateChecks.Transfer   11 entries
+RateChecks.EndpointJump   29 entries
+RateChecks.RecordLimit   4 entries
+RateChecks.RecordScalar   11 entries
+RateChecks.RecordDepth   16 entries
+RateChecks.RecordMatch   12 entries
+RateChecks.RecordLayers   13 entries
+RateChecks.HiddenRow   4 entries
+RateChecks.ClockBudget   15 entries
+RateChecks.BoundaryLimit   7 entries
+RateChecks.CriticalMix   13 entries
+RateChecks.PriceBlocks   10 entries
+RateChecks.TwoCliques   28 entries
+RateChecks.EndpointEnergy   10 entries
+RateChecks.EndpointLimit   7 entries
+RateChecks.EndpointSplit   9 entries
+RateChecks.EndpointGain   20 entries
+RateChecks.EndpointCopies   11 entries
+RateChecks.FiveMoment   9 entries
+RateChecks.Large   6 entries
+RateChecks.ReferenceSmall   6 entries
+RateChecks.Band   5 entries
+RateChecks.Many   3 entries
+RateChecks.Marked   6 entries
+RateChecks.SwitchCert   26 entries
+RateChecks.FiveScalar   5 entries
+RateChecks.Moments   12 entries
+RateChecks.Records   12 entries
+RateChecks.ClipEntropy   12 entries
+RateChecks.Correction   18 entries
+RateChecks.GapPrice   6 entries
+RateChecks.Projection   33 entries
+RateChecks.GapGeometry   9 entries
+Excluded 2 compiler-generated recursion helpers
+Dependency closure  18976 declarations, axioms [Quot.sound, Classical.choice, propext]
+PASS  75 modules, 885 declarations, 795 theorem entries
+=== 5. Export 79 FeedbackDMC roots and check with NanoDa and the default Lean kernel ===
+nanoda_bin 0.4.17
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+Export SHA-256: e10838e22fb423268176d9ae5aa5e88c6a38ede72c538723a33601c422acaa56
+Exported declarations: 40723 (31404 theorems)
+All 79 named flagship roots found. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+theorem FeedbackDMC.general_finite_dmc_exact_reliability.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.3777276214._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.3777276214._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.3777276214._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  And
+    (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expAv W n (FeedbackDMC.exactMsgCount n R))
+      Filter.atTop (nhds (FeedbackDMC.feedbackReliabilityExact W R _)))
+    (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expMax W n (FeedbackDMC.exactMsgCount n R))
+      Filter.atTop (nhds (FeedbackDMC.feedbackReliabilityExact W R _))) :=
+  _
+
+theorem FeedbackDMC.general_finite_dmc_exact_classification.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.3303877841._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.3303877841._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.3303877841._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  And
+    (Eq (FeedbackDMC.disjointSupportCount W) (OfNat.ofNat 1) → And
+      (Eq (FeedbackDMC.feedbackReliabilityExact W R _)
+        (ENNReal.ofReal (FeedbackDMC.TrackB.E_smooth W R _)))
+      (FeedbackDMC.DMC.IsStrictlyPositive W → Eq (FeedbackDMC.TrackB.E_smooth W R _)
+        (FeedbackDMC.TrackA.E_game W R _)))
+    (And
+      (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → LT.lt R (FeedbackDMC.R0 W) →
+      And (Eq (FeedbackDMC.feedbackReliabilityExact W R _) Top.top)
+        (Filter.Eventually
+          (fun (n : Nat) =>
+          Eq (FeedbackDMC.optMaxErr W n (FeedbackDMC.exactMsgCount n R)) (OfNat.ofNat 0))
+          Filter.atTop))
+      (And
+        (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → LT.lt (FeedbackDMC.R0 W)
+            R →
+        And (Eq (FeedbackDMC.feedbackReliabilityExact W R _) (FeedbackDMC.spherePackingExp W R))
+          (Eq (FeedbackDMC.spherePackingExp W R)
+            (ENNReal.ofReal (FeedbackDMC.spherePackingReal W R))))
+        (And
+          (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → Eq
+              (Nat.cast (FeedbackDMC.disjointSupportCount W)) (FeedbackDMC.kappa W) →
+          Eq R (FeedbackDMC.R0 W) → And (Eq (FeedbackDMC.feedbackReliabilityExact W R _) Top.top)
+            (forall (n : Nat),
+            Eq (FeedbackDMC.optMaxErr W n (FeedbackDMC.exactMsgCount n R)) (OfNat.ofNat 0)))
+          (LE.le (OfNat.ofNat 2) (FeedbackDMC.disjointSupportCount W) → LT.lt
+              (Nat.cast (FeedbackDMC.disjointSupportCount W)) (FeedbackDMC.kappa W) →
+          Eq R (FeedbackDMC.R0 W) → And
+            (Eq (FeedbackDMC.feedbackReliabilityExact W R _)
+              (ENNReal.ofReal (FeedbackDMC.TrackD.criticalExp W)))
+            (And
+              (forall (e : Rat),
+              LT.lt (OfNat.ofNat 0) e → LT.lt e (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)) →
+              Nonempty (FeedbackDMC.TrackD.DQParams W e))
+              (And
+                (forall (e : Rat) (P : FeedbackDMC.TrackD.DQParams W e),
+                LE.le
+                  (abs (HSub.hSub (FeedbackDMC.TrackD.P_e P) (FeedbackDMC.TrackD.criticalExp W)))
+                  (HMul.hMul (OfNat.ofNat 10) (Rat.cast e)))
+                (And
+                  (LE.le (FeedbackDMC.spherePackingReal W (FeedbackDMC.R0 W))
+                    (FeedbackDMC.TrackD.criticalExp W))
+                  (LE.le (FeedbackDMC.TrackD.criticalExp W)
+                    (Max.max (FeedbackDMC.spherePackingReal W (FeedbackDMC.R0 W))
+                      (FeedbackDMC.TrackD.B_star W)))))))))) :=
+  _
+
+theorem FeedbackDMC.general_finite_dmc_rateLimit_DI2.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.483123230._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.483123230._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.483123230._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LE.le (OfNat.ofNat 0) R),
+  And
+    (Exists
+      (fun (M : Nat → Nat) =>
+      And (forall (n : Nat), LE.le (OfNat.ofNat 1) (M n))
+        (And (Filter.Tendsto M Filter.atTop Filter.atTop)
+          (And
+            (Filter.Tendsto (fun (n : Nat) => HDiv.hDiv (Real.log (Nat.cast (M n))) (Nat.cast n))
+              Filter.atTop (nhds R))
+            (And
+              (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expAv W n (M n)) Filter.atTop
+                (nhds (FeedbackDMC.feedbackReliabilityRateLimit W R _)))
+              (Filter.Tendsto (fun (n : Nat) => FeedbackDMC.expMax W n (M n)) Filter.atTop
+                (nhds (FeedbackDMC.feedbackReliabilityRateLimit W R _))))))))
+    (forall (M : Nat → Nat),
+    Filter.Tendsto M Filter.atTop Filter.atTop → (forall (δ : Real),
+      GT.gt δ (OfNat.ofNat 0) → Filter.Eventually
+        (fun (n : Nat) =>
+        LE.le (HSub.hSub R δ) (HDiv.hDiv (Real.log (Nat.cast (M n))) (Nat.cast n)))
+        Filter.atTop) →
+    And
+      (LE.le (Filter.limsup (fun (n : Nat) => FeedbackDMC.expAv W n (M n)) Filter.atTop)
+        (FeedbackDMC.feedbackReliabilityRateLimit W R _))
+      (LE.le (Filter.limsup (fun (n : Nat) => FeedbackDMC.expMax W n (M n)) Filter.atTop)
+        (FeedbackDMC.feedbackReliabilityRateLimit W R _))) :=
+  _
+
+theorem FeedbackDMC.general_finite_dmc_smoothing_limit.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.FeedbackDMC.Main.428916580._hygCtx._hyg.4 : Fintype X]
+    [inst._@.FeedbackDMC.Main.428916580._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.FeedbackDMC.Main.428916580._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {R : Real} (hR : LE.le (OfNat.ofNat 0) R),
+  Filter.Tendsto
+    (fun (A : Real) =>
+    ENNReal.ofReal (FeedbackDMC.TrackB.E_smooth_A W (Max.max A (OfNat.ofNat 0)) _ R _)) Filter.atTop
+    (nhds (FeedbackDMC.feedbackReliabilitySmoothLimit W R _)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 43458 declarations with no errors
+nanoda_bin: PASS
+Lean default kernel accepts the solution
+leanchecker --from-export: PASS
+EXTERNAL CHECK PASS
+=== 6. Export 513 RateChecks roots and check with both implementations ===
+nanoda_bin 0.4.17
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+Export SHA-256 e571937279e1e9c50674bf2453208da8da7c1099fda1c10cbebf752675a60d49
+All 513 named roots found. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+theorem RateChecks.variance_lower :
+  forall {I : Type 0} [inst._@.RateChecks.Main.1724995282._hygCtx._hyg.3 : Fintype I]
+    {p : I → Real} {M : I → I → Real},
+  LE.le (OfNat.ofNat 5) (Fintype.card I) → (forall (i : I), LE.le (OfNat.ofNat 0) (p i)) → Eq
+      (Finset.sum Finset.univ (fun (a : I) => p a)) (OfNat.ofNat 1) →
+  RateChecks.Gap M → Or
+      (forall (i : I), LE.le (p i) (HMul.hMul (OfNat.ofNat 2) (RateChecks.target (Fintype.card I))))
+      (Exists
+        (fun (i : I) =>
+        Eq (p i) (HMul.hMul (OfNat.ofNat 2) (RateChecks.target (Fintype.card I))))) →
+  Exists (fun (j : I) => LE.le (RateChecks.target (Fintype.card I)) (RateChecks.column p M j)) :=
+  _
+
+theorem RateChecks.binary_assignment :
+  forall {I : Type 0} [inst._@.RateChecks.Partition.1236943263._hygCtx._hyg.3 : DecidableEq I]
+    {a : Real} {p : I → Real} {S : Finset I},
+  LT.lt (OfNat.ofNat 0) a → LE.le a (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → (forall (i :
+        I),
+    Membership.mem S i → And (LE.le (OfNat.ofNat 0) (p i)) (LE.le (p i) a)) →
+  Eq (Finset.sum S (fun (x : I) => p x)) (OfNat.ofNat 1) → (forall (c : Real → Real),
+  MonotoneOn c (Set.Icc (OfNat.ofNat 0) a) → AntitoneOn c (Set.Icc a (OfNat.ofNat 1)) → Exists
+    (fun (m : Nat) =>
+    Exists
+      (fun (U : Finset I) =>
+      And (LE.le U S)
+        (And (LE.le (OfNat.ofNat 2) m)
+          (And (LE.le m (Finset.card S))
+            (And (LE.le (OfNat.ofNat 1) (HMul.hMul (Nat.cast m) a))
+              (And (LT.lt (HMul.hMul (Nat.cast m) a) (OfNat.ofNat 2))
+                (LE.le
+                  (Max.max (c (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast m)))
+                    (c (HDiv.hDiv (OfNat.ofNat 2) (Nat.cast m))))
+                  (c (Finset.sum U (fun (i : I) => p i))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 19343 declarations with no errors
+Lean default kernel accepts the solution
+PASS
+=== ALL CHECKS PASSED ===
+
+real	7m47.188s
+user	7m31.744s
+sys	0m35.197s
+END 2026-12-16T23:20:30+08:00 exit=0

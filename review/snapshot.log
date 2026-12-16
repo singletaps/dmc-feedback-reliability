@@ -1,0 +1,11 @@
+Manifest dd09d1c0727b9511c4af082cef7d4e3f37538a7911633d497617a7355427b0c1 verified 127 files
+Manifest f3c059f93ce2a774ae3e8c4ace0b6e5dbdf40cd44d0ff2314c61d2b235401e8d verified 303 files
+75 RateChecks modules byte-identical across all three snapshots
+G17 / G20 shared Markdown, excluding README.md: 108 files, differences: []
+G18 / G20 shared Markdown, excluding README.md: 119 files, differences: []
+G19 / G20 shared Markdown, excluding README.md: 132 files, differences: []
+DZ: 16 x 13 rational entries matched the transcribed test and all 16 row sums equal one
+New Lean tree files: ['Lean/FeedbackDMC/TrackA/FixedMessages.lean', 'Lean/FeedbackDMC/TrackC/DelayedRateLimit.lean', 'Lean/IndependentReview.lean', 'Lean/check_review.py']
+Modified Lean tree files: ['Lean/AuditFeedbackDMC.lean', 'Lean/FeedbackDMC.lean', 'Lean/FeedbackDMC/Main.lean', 'Lean/FeedbackDMC/TrackB/MainTheoremDD.lean', 'Lean/FeedbackDMC/TrackD/UniversalComparisonDY.lean', 'Lean/ReplayFeedbackDMC.lean', 'Lean/external_feedback_dmc.py', 'Lean/verify_all.sh']
+Unchanged Lean tree files: 118
+All 62 original roots retained in order. 17 additional roots.

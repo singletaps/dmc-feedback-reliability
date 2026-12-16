@@ -1,0 +1,23 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "FeedbackDMC.general_finite_dmc_exact_reliability",
+    "FeedbackDMC.general_finite_dmc_exact_classification",
+    "FeedbackDMC.general_finite_dmc_rateLimit_DI2",
+    "FeedbackDMC.general_finite_dmc_smoothing_limit"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 100
+  },
+  "print_success_message": true
+}
