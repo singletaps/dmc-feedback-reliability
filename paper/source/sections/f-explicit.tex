@@ -1,0 +1,113 @@
+\section{A sixteen-input asymmetric example}\label{app:explicit}
+
+Use two disjoint copies of the complete graph on four vertices.
+The six output edges in each component are ordered by perfect matchings
+$12,34\mid13,24\mid14,23$. Each base input is a vertex. In each matching
+it can emit only its incident edge. In both components take the three
+probabilities at vertex $i$ from row $i$ of
+\[
+ \frac1{47}\begin{pmatrix}
+ 4&16&27\\6&9&32\\27&16&4\\32&9&6
+ \end{pmatrix}.
+\]
+Append common copies with parameter $0<\epsilon<1$ as in
+\appref{app:copies}. The resulting $16$ by $13$ channel is asymmetric.
+For instance the two base endpoints of edge $12$ give that edge different
+probabilities and have different row multisets.
+Put $D=-\log\epsilon$, $\beta_4=\mathcal F(4,1/2,1/4)$.
+
+\begin{theorem}\label{thm:explicit}
+For $M_n=4^n$ the exact critical value and sphere-packing exponent are
+\begin{align*}
+ \Ec(W)&=\log(47/36)+D\beta_4,\\
+ \Esp(W,\log4)&=\log(47/36)+D/4,\qquad
+ \tfrac12+\tfrac1{32000}<\beta_4<1 .
+\end{align*}
+Replacing each base row by the uniform law on its three edges gives
+the same $\beta_4$ with additive constant zero.
+\end{theorem}
+\begin{proof}
+The uniform input and uniform edge law witness $\kappa=4$.
+At most one vertex per component can be used without overlap, so $r=2$.
+With capacity $s$ on each edge, the four vertex allocations in one
+component sum to at most $2s$ by summing edge constraints. For even
+$s$ equality is obtained by equal allocation, and for $s=1$ the maximum
+is one. Thus $A_1=2$ and $A_h=4A_{h-1}$ thereafter, giving $a=1/2$.
+
+Every pair in one component has total optimal input weight $1/4$,
+so the base optimal input is uniform. For an optimal output, the
+three edges incident to any vertex have total mass $1/4$. Adding
+and subtracting the four equations shows that opposite edges have
+equal masses. Hence each edge of matching $j$ has mass $v_j/4$
+for a probability vector $v$ that may differ between components.
+The conditional reference at each vertex is $v$ in matching order.
+Each column product of the integer table is $12^4$. Consequently
+\[
+ \frac14\sum_{i=1}^4\KL{v}{W_i^0}
+ =\sum_{j=1}^3v_j\log v_j+\log(47/12)
+ =\log(47/36)+\KL{v}{\unif_3},
+\]
+where the three incident coordinates are used on the left.
+This proves $C_b=\log(47/36)$. Each row product is $12^3$, so at
+the uniform edge law $Q_0$ every individual base conditional
+divergence also equals $C_b$.
+
+For any $\rho>0$ let $p=1+\rho$, $c=1-\epsilon^{1/p}$ and let $u$
+be total copy mass of an arbitrary input law $\pi$. Write
+$s_y=\sum_i\pi_i W_i(y)^{1/p}$ on old columns. H\"older's inequality
+and exponential Jensen on $Q_0(\cdot\mid S_i^0)$ give
+\[
+ \left(\sum_{y\ne z}s_y^p\right)^{1/p}
+ \ge\sum_{y\ne z}Q_0(y)^{1-1/p}s_y
+ \ge4^{-\rho/p}e^{-C_b/p}(1-cu).
+\]
+Indeed $Q_0(S_i^0)=1/4$ and the conditional mean of the log density
+of the base row relative to that reference is $-C_b$. Each copy
+introduces an additional factor $\epsilon^{1/p}$.
+The new column contributes $(1-\epsilon)u^p$. Lower bounding this
+term also by its product with $e^{-C_b}$ gives a Gallager sum at least
+\[
+ e^{-C_b}4^{-\rho}\{(1-cu)^p+(1-\epsilon)4^\rho u^p\}.
+\]
+Minimizing as in \thmref{thm:odd} yields
+$G(\rho)-\rho\log4\le C_b+D/4$. The reverse bound for the supremum
+follows from $B_{\Y}=C_b+D/4$ in \appref{app:copies}.
+Thus $t=1/4$. The same calculation holds for uniform base rows with
+$C_b=0$. Apply \thmref{thm:universal} and \propref{prop:gain} together
+with $1/2<1-1/4$ to get both strict bounds.
+\end{proof}
+
+\topic{All entries for $\epsilon=1/2$}
+The following matrix is $94W$. The two groups of six columns follow
+the matching order above, and the last column is $z$. Rows are the
+eight base inputs followed by their copies.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c|rrrrrr|rrrrrr|r@{}}
+\toprule
+ &\multicolumn{6}{c|}{First component}&\multicolumn{6}{c|}{Second component}&\\
+Input &12&34&13&24&14&23&12&34&13&24&14&23&$z$\\
+\midrule
+1 & 8&0&32&0&54&0&0&0&0&0&0&0&0\\
+2 & 12&0&0&18&0&64&0&0&0&0&0&0&0\\
+3 & 0&54&32&0&0&8&0&0&0&0&0&0&0\\
+4 & 0&64&0&18&12&0&0&0&0&0&0&0&0\\
+5 & 0&0&0&0&0&0&8&0&32&0&54&0&0\\
+6 & 0&0&0&0&0&0&12&0&0&18&0&64&0\\
+7 & 0&0&0&0&0&0&0&54&32&0&0&8&0\\
+8 & 0&0&0&0&0&0&0&64&0&18&12&0&0\\
+\midrule
+9 & 4&0&16&0&27&0&0&0&0&0&0&0&47\\
+10 & 6&0&0&9&0&32&0&0&0&0&0&0&47\\
+11 & 0&27&16&0&0&4&0&0&0&0&0&0&47\\
+12 & 0&32&0&9&6&0&0&0&0&0&0&0&47\\
+13 & 0&0&0&0&0&0&4&0&16&0&27&0&47\\
+14 & 0&0&0&0&0&0&6&0&0&9&0&32&47\\
+15 & 0&0&0&0&0&0&0&27&16&0&0&4&47\\
+16 & 0&0&0&0&0&0&0&32&0&9&6&0&47\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficient $\beta_4$ is defined by a limiting optimization. The
+bounds above do not identify it with an elementary constant.
+

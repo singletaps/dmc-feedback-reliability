@@ -1,0 +1,100 @@
+\section{Integer allocation within one segment}\label{sec:integers}
+
+For a joint law $\zeta$ supported where $W_x(y)>0$, write
+\[
+ I_W(\zeta)=\sum_{x,y}\zeta_{xy}\log
+                  \frac{\zeta_{xy}}{\zeta_{x\cdot}W_x(y)} .
+\]
+This is a conditional divergence. It is continuous on that closed face
+by the entropy identity, including at zero row masses. We use the word
+\emph{protect} for transferring messages to a separate zero-error
+procedure, justified in \secref{sec:recovery}.
+
+\begin{lemma}\label{lem:integer}
+Consider $N$ consecutive uses, $N/n\to h$, ending with at least
+$k=\ceil{\sqrt n}$ uses left. A batch of compatible messages starts with
+normalized size $s_0\le M$, where $M$ is fixed and counts are always
+divided by $\kappa$ to the power of the residual length.
+Given $P\in\Ps$ and $\eta,\tau,\chi>0$, a deterministic strictly causal
+rule has the following properties on every path for all sufficiently
+large $n$, uniformly in $P,s_0$.
+\begin{enumerate}
+\item The sum of sizes transferred to protection, measured at transfer,
+is at most $\tau$.
+\item If all outputs belong to $Y_*$, the remaining size is at most
+$(1+\eta)s_0$. For each remaining message its segment type $\zeta$ satisfies
+$I_W(\zeta)\ge d(P,Q^\circ)-\chi$, where $Q^\circ$ is a nearest point in
+$\Q$ to the output type $\Theta$, with fixed tie breaking.
+\item If the first output outside $Y_*$ is $z$, the final remaining size
+is at most $(1+\eta)s_0\kappa\lambda_z(P)+\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose $0<a<\tau/8$. Whenever the size $s$ falls below $a$, transfer
+the entire batch and stop. Until a jump, keep an account $z_x$ for each
+input, initially $\eta s_0/(4d)$, and put $Z_b=\sum_x z_x$. With a small
+fixed $\gamma>0$ use proportions
+\[
+ P_j=(1-\gamma Z_b/s)P+(\gamma/s)\sum_x z_x\delta_x .
+\]
+Subdivide the batch by joint count tables accumulated in this segment.
+For each table round its allocation to $P_j$ down, distributing the
+remaining units in a fixed order among fractional coordinates. Every
+coordinate error is at most one. The one-step error in normalized counts
+has $\ell^1$ norm at most
+$e_n=d(n+1)^{dm}\kappa^{-k}$, with $ne_n=o(1)$.
+Every past table of a compatible message can be reconstructed from
+the common prefix.
+
+On $y\in Y_*$ update $z_x'=z_x[1+\gamma(1-\kappa\ind_{\{y\in S_x\}})]$.
+Since $\kappa\lambda_y(P)=1$,
+\[
+ |s'+Z_b'-s-Z_b|\le e_n .
+\]
+Thus $s+Z_b\le(1+\eta/2)s_0$ for large $n$. Taking $\gamma\kappa<1/2$
+and $\gamma(1+\eta)M<a/2$ makes the proportions legitimate by induction
+and gives $\norm{P_j-P}_1\le2\gamma(1+\eta)M/a$. On the first jump $z$
+the new size is at most
+$(1+\eta/2)s_0\kappa\lambda_z(P)+\kappa\gamma(1+\eta)M+e_n$.
+Then allocate the entire remaining batch by $U^0\in\Pi$ at every step.
+Each further increase is at most $d\kappa^{-k}$. This proves the jump
+claim for small enough $\gamma$.
+
+Consider an ordinary segment with the batch still present. Then
+$s_0\ge a$, since a smaller batch would have been transferred immediately.
+Each account started at least at $\eta a/(4d)$ and ends at most at
+$(1+\eta)M$. Taking logs
+in the account update and using $\log(1+v)\ge v-2v^2$ for $|v|\le1/2$
+gives, for each $x$,
+\[
+ 1-\kappa\Theta(S_x)\le 2\gamma\kappa^2+
+ \frac{\log(4d(1+\eta)M/(\eta a))}{\gamma N}.
+\]
+By compactness the distance to $\Q$ is arbitrarily small if we first
+choose $\gamma$ small and then $n$ large. This statement holds for a
+fixed realized output string without a probabilistic assumption on it.
+
+For that string freeze the realized $P_j$ and put
+$A_{j,x}=\kappa P_j(x)\ind_{\{y_j\in S_x\}}$, $F_j=\sum_x A_{j,x}$.
+Ignoring additive rounding, each old table moves to the table enlarged
+by $(x,y_j)$ with coefficient $A_{j,x}$. The positive linear map has
+$\ell^1$ norm $F_j$. Since $|s'-F_js|\le e_n$ and $s,s'\ge a$,
+$F_j\le(s'/s)(1+e_n/a)$. Any consecutive product is at most
+$(1+\eta)M\exp(ne_n/a)/a$ by telescoping. All additive errors together
+therefore contribute $o(1)$ at the end.
+
+The unrounded result is $s_0\prod_jF_j$ times the type law of independent
+draws with probabilities $A_{j,x}/F_j$. Here $F_j=1+O(\gamma)$ uniformly.
+A variance bound on each cell and a union bound leave only $o(1)$ size
+outside
+\[
+ \max_{x,y}\left|\zeta_{xy}-\kappa P_x\Theta_y\ind_{\{y\in S_x\}}\right|
+ \le O(\gamma)+N^{-1/4}.
+\]
+Transfer those exceptions to protection. The table with $\Theta$ replaced
+by $Q^\circ$ has input law $P$ and conditional divergence $d(P,Q^\circ)$.
+Uniform continuity now proves the desired estimate. The transfer bound
+holds also when the last update sends an entire small batch to protection.
+\end{proof}
+

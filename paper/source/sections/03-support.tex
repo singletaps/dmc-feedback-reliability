@@ -1,0 +1,233 @@
+\section{Support, lists and the strict interior}\label{sec:support}
+
+This section supplies the ordinary coding and converse bounds used later at
+the boundary. Feedback has two distinct uses here. When only a few
+candidates remain, two disjoint rows can resolve a list without error.
+When many remain, one must count the candidates after \emph{every}
+possible output. This distinction accounts for the two scales of the
+argument below.
+
+Write $d=|\X|$, $m=|\Y|$, $w_*=\min_{x,y:W_x(y)>0}W_x(y)$
+and $L=-\log w_*$. A column that is identically zero may be deleted for
+coding on $W$. Indeed, restrict the code to histories avoiding the column,
+or extend it arbitrarily on null histories. Its load and its contribution to
+the Gallager sum are zero. We keep the original alphabet for smoothing.
+
+\subsection{Counting without error}
+Put $\lambda_y(U)=\sum_{x:y\in S_x}U_x$. Finite matrix game duality gives
+\begin{equation}\label{eq:faces}
+ \kappa^{-1}=\min_U\max_y\lambda_y(U)=\max_Q\min_x Q(S_x).
+\end{equation}
+The extrema range over probability vectors. Denote the optimal sets by
+$\Pi$ and $\Q$, respectively. A uniform mixture of $r$ disjoint rows
+gives $r\le\kappa$. The incidence matrix is rational, so the value and
+some optimal strategies are rational.
+
+Let $A_j$ be the maximum number of messages transmissible without error
+in $j$ uses. For integer $a\ge1$ put
+\ifcompact
+\[
+ T(a)=\max_{n_x\in\mathbb Z_{\ge0}}\left\{\sum_x n_x:\sum_{x:y\in S_x}n_x\le a\ (y\in\Y)\right\}.
+\]
+\else
+\[
+ T(a)=\max\left\{\sum_x n_x:\ n_x\in\mathbb Z_{\ge0},\
+                     \sum_{x:y\in S_x}n_x\le a\quad(y\in\Y)\right\}.
+\]
+\fi
+At the root, $n_x$ messages use input $x$. Every child must support all
+messages compatible with its output. Conversely, feedback permits an
+independent code at each child. Consequently
+\ifcompact
+\begin{equation}\label{eq:packing}
+\begin{gathered}
+ A_0=1,\qquad A_1=r,\qquad A_{j+1}=T(A_j),\\
+ \kappa a-d\le T(a)\le\kappa a.
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:packing}
+ A_0=1,\qquad A_1=r,\qquad A_{j+1}=T(A_j),\qquad
+ \kappa a-d\le T(a)\le\kappa a.
+\end{equation}
+\fi
+The last inequalities follow by relaxing to real variables and rounding
+down an optimal vector. If $r=1$, then $A_j=1$ for all $j$. If $r\ge2$,
+$A_j\ge r^j$, and summing the rounding losses shows that
+\ifcompact
+\begin{equation}\label{eq:alpha}
+\begin{gathered}
+ \frac{A_j}{\kappa^j}\downarrow\alpha,\qquad 0<\frac{A_j-d/(\kappa-1)}{\kappa^j}\le\alpha\le r/\kappa\\
+ \text{for all sufficiently large }j.
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:alpha}
+ \frac{A_j}{\kappa^j}\downarrow\alpha,\qquad
+ 0<\frac{A_j-d/(\kappa-1)}{\kappa^j}\le\alpha\le r/\kappa
+ \quad\text{for all sufficiently large }j.
+\end{equation}
+\fi
+Thus all rates below $\Rs$ eventually permit the prescribed count when
+$r\ge2$. If $r=\kappa$, a product of disjoint rows transmits $r^n$
+messages at every length. If $2\le r<\kappa$, the exact count at $\Rs$
+exceeds $A_n$ at every positive length. In that case both optimal errors
+are positive. In fact a single incorrectly decoded positive path gives
+$\pa(n,M)\ge w_*^n/M$ whenever $M>A_n$.
+
+\subsection{A list followed by a final decision}\label{sec:list}
+For $\rho>0$ put $p=1+\rho$, $\xi_\rho=1/p$. Define
+\ifcompact
+\begin{equation}\label{eq:gallager}
+\begin{gathered}
+ Z(\rho)=\min_{U\in\Delta(\X)}\sum_y\left(\sum_x U_x W_x(y)^{\xi_\rho}\right)^p,\\
+ G(\rho)=-\log Z(\rho),\qquad G(0)=0 .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:gallager}
+ Z(\rho)=\min_{U\in\Delta(\X)}\sum_y\left(\sum_x U_x W_x(y)^{\xi_\rho}\right)^p,
+ \qquad G(\rho)=-\log Z(\rho),\qquad G(0)=0 .
+\end{equation}
+\fi
+Thus $\Esp(W,R)=\sup_{\rho\ge0}(G(\rho)-\rho R)$. A column with
+load at least $1/\kappa$ gives the lower bound below, and $U\in\Pi$
+gives the upper bound in the following estimate.
+\begin{equation}\label{eq:Gall-bounds}
+ w_*\kappa^{-p}\le Z(\rho)\le m\kappa^{-p}.
+\end{equation}
+In particular $G(\rho)/\rho\to\Rs$, $B:=\Esp(W,\Rs)\le L+\Rs$,
+and $\Esp$ is infinite below $\Rs$. Above $\Rs$ the supremum is locally
+over a fixed compact interval and is continuous. At $\Rs$, right continuity
+follows by testing each fixed $\rho$ and using monotonicity in the rate.
+The same compactness argument in~\eqref{eq:gallager} gives continuity in $W$
+at any fixed finite $\rho$.
+
+\begin{lemma}[List bound]\label{lem:list}
+For every $b,M\ge1$, $\rho>0$ and integer $k\ge\max(1,\rho)$ there is
+a length-$b$ encoder without feedback and a list of at most $k$ messages
+whose largest conditional probability of missing the true message is at most
+$2(2M)^\rho e^{-bG(\rho)}$.
+\end{lemma}
+\begin{proof}
+Draw $2M$ independent words using a minimizing $U$ in~\eqref{eq:gallager}
+at each position. List the $k$ most likely messages, breaking ties in a
+fixed order. Given the transmitted word and an output of likelihood $P>0$,
+a miss implies that
+$\sum_{|J|=k}\prod_{j\in J}(P_j/P)^{\xi_\rho}\ge1$, with $J$ ranging over other
+messages and $P_j$ their likelihoods. Raise the sum to $\rho/k$.
+Concavity and independence bound its conditional expectation by
+$(2M)^\rho P^{-\xi_\rho\rho}(\Ee P_j^{\xi_\rho})^\rho$.
+Multiplication by $P$, averaging the true word and summing the outputs
+give $(2M)^\rho Z(\rho)^b$, since $1-\xi_\rho\rho=\xi_\rho$.
+Fix a codebook with no greater average miss probability and keep the
+best $M$ messages. Deleting competitors cannot increase a miss probability.
+\end{proof}
+
+For $r\ge2$ two disjoint rows transmit a bit without error. After observing
+the first $b$ outputs, both parties know the list. The encoder needs at most
+$\ceil{\log_2 k}$ further symbols to specify a position. A miss is charged
+as an error. Holding $\rho,k$ fixed while taking $n\to\infty$ gives
+\ifcompact
+\begin{equation}\label{eq:listlower}
+\begin{gathered}
+ \liminf_n\Em(W,M_n)\ge \Esp(W,R)\\
+ \text{if }\limsup_n n^{-1}\log M_n\le R,\quad r\ge2 .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:listlower}
+ \liminf_n\Em(W,M_n)\ge \Esp(W,R)
+ \quad\text{if }\limsup_n n^{-1}\log M_n\le R,\quad r\ge2 .
+\end{equation}
+\fi
+The doubling in the proof occurs in constructing a list code. It does not
+relax the final message requirement.
+
+\subsection{A converse with a diffuse prior}\label{sec:interior}
+We give the argument because the residual prior in the next section is
+random and nonuniform. The uniform version in the interior is also
+covered by the feedback sphere-packing converse
+of Nakibo\u{g}lu~\cite{nakiboglu2019feedback}.
+
+\begin{lemma}\label{lem:interior}
+If $\liminf_n n^{-1}\log M_n\ge R>\Rs$, then
+$\limsup_n\Ea(W,M_n)\le\Esp(W,R)$. In particular, for any
+$\gamma,\delta>0$ and all sufficiently large $h$, a prior with maximum
+atom at most $1/\ceil{\exp(h(\Rs+\gamma))}$ forces average error at least
+$\exp[-h(B+\delta)]$ in any length-$h$ continuation.
+\end{lemma}
+\begin{proof}
+For a minimizer $U$ at $\rho>0$, set $m_y=\sum_x U_xW_x(y)^{\xi_\rho}$,
+$Q_\rho(y)=m_y^p/Z(\rho)$. The directional derivative towards each input
+vertex gives $\sum_y m_y^{p-1}W_x(y)^{\xi_\rho}\ge Z(\rho)$, including zero columns.
+Consequently
+\ifcompact
+\begin{equation}\label{eq:Qtilt}
+\begin{gathered}
+ c_x=\sum_y W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}\ge Z(\rho)^{\xi_\rho},\\
+ V_{\rho,x}(y)=W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}/c_x .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:Qtilt}
+ c_x=\sum_y W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}\ge Z(\rho)^{\xi_\rho},\qquad
+ V_{\rho,x}(y)=W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}/c_x .
+\end{equation}
+\fi
+Writing $d_x=\KL{V_{\rho,x}}{W_x}$, $i_x=\KL{V_{\rho,x}}{Q_\rho}$, we get
+$d_x+\rho i_x=-p\log c_x\le G(\rho)$. At zero price take $V_{0,x}=W_x$
+and $Q_0$ uniform.
+
+Fix $\Rs<r'<R$ and $A$ with $G(A)/A<r'$. On $[0,A]$ choose a finite
+grid of mesh at most $\lambda$ containing both endpoints. All log ratios
+on auxiliary positive supports are bounded for this fixed grid. For a price
+$u$ rounded up to $\rho$ on the grid, $i_x\ge0$ yields
+\[
+ d_x+u(i_x-r')\le\Esp(W,r')+\lambda r'.
+\]
+Run the given encoder with the auxiliary rows, accumulating the predictable
+sums $D_j,I_j$ of $d_x,i_x$. Split time into blocks of length at most
+$\ceil{n^{1/3}}$. At a block start $j$, put $z=I_j-jr'$ and price the
+block by rounding up $P'(z)$, where
+\[
+ P(z)=\max_{0\le u\le A}\{uz-u^2/(2\eta)\},\qquad \eta=n^{-2/3}.
+\]
+The derivative of $P$ is Lipschitz with constant $\eta$. The sum of
+the squared block lengths is at most $n\ceil{n^{1/3}}$, and the
+price grid is fixed. Thus the total Taylor error is $O(n^{2/3})$.
+Summing the block inequalities gives
+\[
+ D_n+P(I_n-nr')\le n(\Esp(W,r')+\lambda r')+o(n).
+\]
+When $z\ge A/\eta$ the price is $A$ and $i_x\le G(A)/A<r'$.
+The overshoot is at most one block's change, giving $I_n\le nr'+o(n)$.
+
+The pricing rule can depend on the message. Use as a message-independent
+reference the output law mixing uniformly over grid prices independently
+in each block, with product outputs $Q_\rho$ in that block. The specified
+price history costs at most $O(n^{2/3})$ nats in this mixture.
+Under the auxiliary law the two accumulated log ratios differ from
+their predictable sums by $o(n)$ outside probability $o(1)$, uniformly
+in the message and encoder. Indeed the centered increments are
+orthogonal, with variance sum $O(n)$, so threshold $n^{2/3}$ suffices.
+On these good paths the auxiliary conditional likelihood is at most
+$e^{nr'+o(n)}$ times the common reference. The total auxiliary probability
+of a correct good path is at most $e^{nr'+o(n)}/M_n$, since each output
+is decoded once. On the other good paths the true likelihood is at least
+the auxiliary likelihood times $\exp[-n(\Esp(W,r')+\lambda r')-o(n)]$.
+Let $\lambda\downarrow0$ and $r'\uparrow R$.
+
+For the second assertion, the probability vectors with coordinates bounded
+by $1/k$ form the convex hull of uniform laws on $k$-element subsets.
+At an extreme point two strictly fractional coordinates would admit
+opposite perturbations, and the sum constraint excludes just one.
+Restricting to a subset and redirecting decisions outside it cannot increase
+its error. Apply the first assertion with $k=\ceil{\exp(h(\Rs+\gamma))}$
+and use $\Esp(W,\Rs+\gamma)\le B$.
+\end{proof}
+
+Together, \eqref{eq:listlower} and \lemref{lem:interior} settle the branch
+$r\ge2$, $R>\Rs$. There is no fixed positive gap for the prescribed
+count at $\Rs$. The next section identifies exactly where a constant
+factor in the count can still pay for a converse.

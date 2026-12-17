@@ -1,0 +1,109 @@
+\section{An exact jump on every odd cycle}\label{sec:cycle}
+
+Let $d_0\ge5$ be odd. Each vertex of a $d_0$-cycle supplies two inputs.
+The ordinary row has probability $1/2$ on each incident edge. Its copy
+has $\epsilon/2$ on each such edge and $1-\epsilon$ on an additional
+common output $z$, where $0<\epsilon<1$. Set $D=-\log\epsilon$.
+The uniform edge law and uniform ordinary inputs witness
+$\kappa=d_0/2$ in~\eqref{eq:faces}. Disjoint rows correspond to an
+independent set since copies only enlarge supports. Thus
+$r=(d_0-1)/2<\kappa$.
+
+\begin{theorem}\label{thm:odd}
+For the copied cycle on any odd $d_0\ge5$ vertices with
+$0<\epsilon<1$, put $\kappa=d_0/2$, $\Rs=\log\kappa$ and
+$D=-\log\epsilon$. At $M_n=\ceil{\kappa^n}$ both optimal exponents
+converge to $D$. The right limit of $\Eex(W,R)$ at $\Rs$ and the
+smoothing limit $\Esm(W,\Rs)$ both equal $D/\kappa$.
+For $R>\Rs$ the exact value is
+\ifcompact
+\[
+\begin{gathered}
+ \sup_{\rho>0}\rho[\log(\kappa+a_\rho t_\rho)-R],\\
+ a_\rho=1-\epsilon^{1/(1+\rho)},\quad t_\rho=(a_\rho/(1-\epsilon))^{1/\rho}.
+\end{gathered}
+\]
+\else
+\[
+ \sup_{\rho>0}\rho[\log(\kappa+a_\rho t_\rho)-R],\qquad
+ a_\rho=1-\epsilon^{1/(1+\rho)},\quad
+ t_\rho=(a_\rho/(1-\epsilon))^{1/\rho}.
+\]
+\fi
+\end{theorem}
+\begin{proof}
+For fixed total mass $u$ on copies, symmetrize separately on each
+class by cyclic rotation. Convexity of the sum in~\eqref{eq:gallager}
+shows this minimizes it. For $p=1+\rho$, $a=a_\rho$ this gives
+\[
+ e^{-G(\rho)}=\kappa^{-\rho}\min_{0\le u\le1}
+ \{(1-au)^p+(1-\epsilon)\kappa^\rho u^p\}.
+\]
+The derivative vanishes at $u=t_\rho/(\kappa+at_\rho)$, with minimum
+$(1-au)^\rho$ inside braces. Thus $G(\rho)=\rho\log(\kappa+at_\rho)$.
+Since $t_\rho\le1$ and $\rho a\le D$, $G(\rho)-\rho\Rs\le D/\kappa$.
+As $\rho\to\infty$, $t_\rho\to1$ and $\rho a\to D$, giving equality
+in the supremum. Right continuity and~\eqref{eq:smoothdisjoint} give
+both limits.
+
+\topic{Integer packing}
+For this channel $A_h=\floor{\kappa A_{h-1}}$. Each message counts
+twice among the edge constraints. Conversely for $s=A_{h-1}$ give
+each vertex $\floor{s/2}$ messages on the ordinary row, adding one
+at each vertex of a largest independent set if $s$ is odd. This meets
+the bound. The loss at each rounding is at most $1/2$, so $A_h\ge c\kappa^h$
+where $c=1-1/(d_0-2)$ for $d_0\ge7$ by summing a geometric series.
+For $d_0=5$ start the sum at $A_2=5$ to obtain $c=56/75$, also valid
+at $h=0,1$. For every $h\ge5$,
+\begin{equation}\label{eq:cyclecapacity}
+ (1-c)\kappa^h+13/3\le c\kappa^{h-1}\le A_{h-1}.
+\end{equation}
+Indeed $c(1+1/\kappa)-1$ equals $17/375$ for the five-cycle and
+$(d_0-6)/(d_0(d_0-2))$ otherwise. Multiplication by $\kappa^5$
+already gives more than $13/3$ in either case.
+
+\topic{Switching upon the first common output}
+Give $A_n$ messages the ordinary zero-error code. Distribute the remaining
+compatible messages evenly among copy rows at every edge-only prefix
+until $z$ occurs. From $m'$ such messages an edge retains at most
+$m'/\kappa+2$. With $h$ uses left their number is at most
+$(1-c)\kappa^h+1+2/(1-1/\kappa)\le(1-c)\kappa^h+13/3$.
+If the next output is $z$ and $h\ge5$, all ordinary messages disappear
+and~\eqref{eq:cyclecapacity} gives a zero-error continuation for every
+remaining message. If $z$ never occurs in the first $n-4$ uses, give
+ordinary messages priority and count the entire event as an error
+for copies. For each copy its probability is $\epsilon^{n-4}$.
+
+\topic{A matching lower bound}
+Run any tree for $n-1$ steps with both rows at a vertex replaced by
+the uniform law on its two edges. Denote this law along message $i$
+by $V_i$ and the uniform edge law by $Q$. On every edge prefix,
+$W_i\ge\epsilon^{n-1}V_i$ and $V_i\le\kappa^{n-1}Q^{n-1}$.
+At most $r$ messages have last-step conditional error below $w_*/2$,
+since two overlapping rows cannot both do so under unique decoding.
+Their total auxiliary mass, averaged over messages and summed over
+prefixes, is at most $r\kappa^{n-1}/M_n\le r/\kappa$. We conclude
+\ifcompact
+\begin{equation}\label{eq:cyclefinite}
+\begin{gathered}
+ \frac{w_*}{2}(1-r/\kappa)\epsilon^{n-1}\\
+ \le\pa(n,M_n)\le\pmx(n,M_n)\le\epsilon^{n-4} \qquad(n\ge5).
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:cyclefinite}
+ \frac{w_*}{2}(1-r/\kappa)\epsilon^{n-1}
+ \le\pa(n,M_n)\le\pmx(n,M_n)\le\epsilon^{n-4}
+ \qquad(n\ge5).
+\end{equation}
+\fi
+Both exponents tend to $D$.
+\end{proof}
+
+For $d_0=5$ and $\epsilon=1/32$, $w_*=1/64$ and~\eqref{eq:cyclefinite}
+gives the bounds in the introduction. The zero-error count has rate
+$\Rs$ by~\eqref{eq:alpha}. The count $n\ceil{\kappa^n}$ has the same
+limiting rate and divergent ratio to $\kappa^n$, so
+\thmref{thm:multiple} gives $D/\kappa=\log4$. This proves all three
+entries in the opening example.
+

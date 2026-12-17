@@ -1,0 +1,194 @@
+\section{Finite grids and the first layers of the record game}\label{app:layers}
+
+The remaining appendices concern consequences of the formulas. In this
+appendix and the next, $W$ is positive. Put $E^{[K]}(R)=R-v_K(R)$.
+These quantities decrease to $\Eg(W,R)$.
+
+\subsection{Error of a finite grid}
+Use simplex grids of denominators $A,B$ for group inputs and outputs,
+with $\ell^1$ errors $u=\min(2,d/A)$, $v=\min(2,m/B)\le1$. Round down
+then assign remaining units to largest fractional parts. Restrict each
+$b$ to nonnegative multiples of $a$ obeying the two group constraints.
+Round $R$ up to a multiple of $ha$ and the per-unit score increments
+down to multiples of $c$, with $h=1/D$. Keep entropy exact. If $\widehat V$
+denotes the resulting value, then for all $T\ge1$
+\begin{equation}\label{eq:grid}
+ |V_{K,D}(R)-\widehat V|\le
+ Le^L u+Lv+v\log(em/v)+Ta+L^2/(2T)+2a+c ,
+\end{equation}
+with the entropy term zero at $v=0$.
+
+To see this, subtract one from each $W_x(y)^{1/q}$ when comparing the
+log means under different proportions. The denominator before the
+logarithm is at least $e^{-L/q}$ and the subtracted terms have magnitude
+at most $L/q$. Thus the input error is at most $Le^L u$, the output
+error at most $Lv$. Entropy changes by at most $v\log(em/v)$ by summing
+the scalar modulus $z\log(e/z)$ and applying concavity. Truncation of
+prices at $T$ gives
+$0\le F(b)-F(b')\le T(b-b')+L^2/(2T)$ for $b'\le b$.
+
+Copy the ancestry in the two games. When simulating a continuous
+response on the grid, round $b$ down. The grid retains at least as much
+log count and the total difference on each line is at most $ha+Dha\le2a$.
+In the opposite direction cap the grid response at the available
+continuous count divided by $h$. Each such cut reduces the initial
+discrepancy, so the cumulative weighted cuts are at most $ha$.
+For either comparison round the minimizing assignment before simulating
+the maximizing response. Terminal maxima and second order statistics
+are 1-Lipschitz in the maximum coordinate error. Summing along each
+line for unit time proves~\eqref{eq:grid} without a factor $K$.
+A further grid of mesh $\gamma$ in $\log q$ up to $\log T'$ adds
+at most $L^2/(2T')+L\gamma$ by rounding prices down. Errors at most
+$\xi$ each in per-unit scores and entropy add at most $2\xi$.
+These estimates bound the effect of numerical enclosure separately
+from the time and record truncations.
+
+The same simulation with initial counts $R$ and $R+\Delta$ and no
+rounding gives, for $\Delta\ge0$,
+\begin{equation}\label{eq:ratecontinuity}
+ 0\le V_{K,D}(R+\Delta)-V_{K,D}(R)
+        \le(T+1)\Delta+L^2/(2T).
+\end{equation}
+The larger side can copy the smaller side, and cutting moves in the
+other direction spends at most $\Delta$ cumulatively.
+
+\subsection{One or two records}
+For every $D$,
+\begin{equation}\label{eq:twolayers}
+ V_{1,D}(R)=V_{2,D}(R)=R-\Esp(W,R).
+\end{equation}
+To bound the value above, fix $q\ge1$ and assign each group a minimizing
+input in~\eqref{eq:gallager} at $\rho=q-1$. Each $x+qr'$ plus entropy
+increases by at most $-hG(q-1)$ by~\eqref{eq:F}. With at least one
+group there cannot be two singletons, so only groups contribute.
+Minimize the resulting $qR-G(q-1)$ over $q$.
+
+For the reverse bound keep one group. Given $\pi$ put
+$\Lambda(q)=\log\sum_y\exp\ell_{\pi,q}(y)$. If $R>0$, minimize
+$\Lambda(q)+(q-1)R$ over $q\ge1$ at $q_0$. Take $Q$ proportional to
+$\exp\ell_{\pi,q_0}$ and $b=-\Lambda'(q_0)=-f_{\pi,Q}'(q_0)$.
+Then $b=R$ or $q_0=1$ and $b\le R$. Spending at most $hR$ at each
+step is feasible. Equation~\eqref{eq:price} gives
+\[
+ H(Q)+F-b=\Lambda(q_0)+(q_0-1)R\ge-\Esp(W,R).
+\]
+At $R=0$ use $b=0$ and the Gibbs law at price infinity. The bound
+$L^2/(2q)$ justifies the uniform infinite-price limit. This proves
+\eqref{eq:twolayers}.
+
+\subsection{A fixed number of messages}\label{sec:fixed}
+Fix $M\ge2$ and let $g_2(z)$ be the second largest of $M$ scores.
+For an input vector $a$, let $l(a,y)_i=\log W_{a_i}(y)$ and
+$\bar l(a,Q)=\sum_yQ_y l(a,y)$. Define the two operators
+\begin{align*}
+ S_h f(z)&=\min_a\max_Q\{f(z+h\bar l(a,Q))+hH(Q)\},\\
+ T_h^{\rm prob} f(z)&=\min_a h\log\sum_y\exp(f(z+hl(a,y))/h).
+\end{align*}
+Let $A_{M,N}=S_{1/N}^N g_2(0)$. Then $B_M=-\lim_N A_{M,N}$ exists and
+\begin{align}
+ |A_{M,N}+B_M|&\le L\sqrt{2\log M/N},\label{eq:fixedgame}\\
+ |E_n^a(W,M)-B_M|&\le L\sqrt{2\log M/n}+(\log M)/n,\quad
+ a\in\{\av,\max\}.\label{eq:fixedreal}
+\end{align}
+
+Both operators preserve order and constants added to a function.
+On an affine function of slope $w$ both add $h\mathcal H(w)$ with
+$\mathcal H(w)=\min_a\log\sum_y\exp(w\cdot l(a,y))$.
+For $\gamma>0$ set
+\[
+ \Phi(z)=\gamma\log(M^{-1}\sum_i e^{z_i/\gamma}),\quad
+ \mathcal D(f,k)=\sup_{x,y}\{f(x)-k(y)-\Phi(x-y)\}.
+\]
+Monotonicity and translation equivariance of $g_2$ give
+$\mathcal D(g_2,g_2)\le\gamma\log M$.
+For two compositions $\mathcal A,\mathcal B$ of these operators,
+each of total time $h$, we claim
+\[
+ \mathcal D(\mathcal A f,\mathcal B k)\le\mathcal D(f,k)+h^2L^2/(2\gamma).
+\]
+Indeed let $w=\nabla\Phi(x-y)$. All endpoint displacements
+$\xi,\zeta$ lie in $[-hL,0]^M$. Taylor's bound for $\Phi$ in direction
+$\xi-\zeta$ has remainder at most $h^2L^2/(2\gamma)$ since its second
+derivative is a tilted variance divided by $\gamma$.
+It follows that $\sup_\xi(f(x+\xi)-w\cdot\xi)$ minus
+$\inf_\zeta(k(y+\zeta)-w\cdot\zeta)$ is at most
+$\mathcal D(f,k)+\Phi(x-y)+h^2L^2/(2\gamma)$.
+Use these affine envelopes on their reachable boxes. The two
+$h\mathcal H(w)$ increments cancel.
+
+Compare $N$ steps with any equal subdivision, in both directions.
+At equal starting points the difference is at most
+$\gamma\log M+L^2/(2N\gamma)$. Optimize $\gamma$, taking a limit if
+$L=0$. Two meshes have a common multiple, so the deterministic values
+are Cauchy and~\eqref{eq:fixedgame} follows. The same argument for
+$n$ probabilistic steps versus deterministic refinements bounds
+$Z=(T_{1/n}^{\rm prob})^n g_2(0)$ within $L\sqrt{2\log M/n}$ of $-B_M$.
+At each leaf the likelihood tail lies between the second term and
+$M-1$ times that term. Thus
+\[
+ M^{-1}e^{nZ}\le\pa(n,M)\le\pmx(n,M)\le(M-1)e^{nZ}.
+\]
+For the last inequality choose the tree minimizing the sum of second
+terms and use that the maximum error is at most the sum of conditional
+errors. This proves~\eqref{eq:fixedreal}. Restriction makes $B_M$
+nonincreasing, so any diverging subexponential count has exponent
+$\inf_{M\ge2}B_M$.
+
+\subsection{Reading fixed counts from layers}
+For every $M\ge2$,
+\begin{equation}\label{eq:layerzero}
+ E^{[M+1]}(0)=B_M.
+\end{equation}
+Extract $M$ singletons from the initial group and retain them alongside
+the group. This gives $V_{M+1,D}(0)\ge A_{M,D}$. Conversely simulate
+a minimizing strategy for $M$ fixed scores $z_i$. Match old singletons
+to their old positions, new ones to available positions. Use the
+matched inputs. Give every group the law induced by assigning weights
+$p_i\propto e^{-z_i/\gamma}$ to the $M$ current inputs. Counts are zero,
+so $b=0$ and the group change is exactly $\sum_i p_i\Delta z_i$.
+These weights are the gradient of
+$S_\gamma(z)=-\gamma\log(M^{-1}\sum_i e^{-z_i/\gamma})$.
+The variance estimate bounds the absolute remainder by $L^2h^2/(2\gamma)$.
+Telescoping from zero, each group score is at most
+$\min_i z_i+\gamma\log M+L^2h/(2\gamma)$.
+Thus every new singleton can take any free position with this same
+error, which persists under identical inputs. At termination both the
+group maximum and the second singleton are at most the fixed game's
+second score plus this error. Taking $\gamma=\sqrt h$ proves
+\eqref{eq:layerzero}.
+
+\subsection{An intercept bound and the order of limits}
+For $M\ge2$ put $U(R)=\sup_{\rho\ge0}\{\min(B_M,G(\rho))-\rho R\}$.
+Then $E^{[M+1]}(R)\le U(R)$. If $B_M\ge\sup_\rho G(\rho)$ this follows
+from~\eqref{eq:twolayers}. Otherwise $G$ is continuous nondecreasing
+by~\eqref{eq:F} and the monotonicity of the log means. Choose $q_*\ge1$
+with $G(q_*-1)=B_M$. After elapsed time $\tau$ and remaining count $r'$ put
+$z=(1-\tau)R-r'$ and
+$P_\gamma(z)=\max_{1\le q\le q_*}\{qz-\gamma q^2/2\}$.
+While $r'\ge hL$ keep a group and use the Gibbs and supporting response
+at $q=P_\gamma'(z)$. Then
+\[
+ H(Q)+F\ge qb-G(q-1)\ge R-U(R)+q(b-R).
+\]
+Since $P_\gamma'$ is $1/\gamma$-Lipschitz, the score plus entropy
+is at least $\tau(R-U(R))+P_\gamma(z)-P_\gamma(0)-(L+R)^2h/(2\gamma)$.
+At the end use $q=1$ in the potential and add $r'$. If $r'<hL$ first
+occurs earlier, test the potential at $q_*$ and extract $M$ singletons.
+The remaining fixed game guarantees $-(1-\tau)B_M-O_{W,M}(\sqrt h)$ by
+\eqref{eq:fixedgame} after time scaling. Since
+$U(R)+(q_*-1)R\ge B_M$, taking $\gamma=\sqrt h$ gives the desired bound.
+
+Finally, reversing the two extrema gives
+\[
+ \inf_D\sup_K\{V_{K,D}(R)+L/D\}=R .
+\]
+A common pure row on all records bounds $V_{K,D}\le R$.
+At fixed $D$ keep a group and use price one as long as $r'\ge hL$.
+Score plus count plus entropy stays $R$ since $\Lambda(1)=0$.
+If the count falls below $hL$, extract $2d^D$ singletons and keep a
+group. At each remaining step choose the most frequent singleton input,
+take its row for $Q$, and keep the singletons with that input.
+At least two survive, with entropy exactly canceling their score moves.
+The guarantee is at least $R-hL$. Hence the reversed order would
+give exponent zero even on positive-exponent instances.
+

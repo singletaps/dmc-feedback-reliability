@@ -1,0 +1,422 @@
+\section{Zeros in the channel and a comparison with two clocks}\label{sec:smoothing}
+
+Suppose now $r=1$. Every pair of rows intersects, although the intersection
+of \emph{all} rows may be empty. Put
+\ifcompact
+\[
+\begin{gathered}
+ W^A_x(y)=(1-e^{-A})W_x(y)+e^{-A}/m,\\
+ C_{\mathrm{sm}}=100+d+m+R+L+1/w_* .
+\end{gathered}
+\]
+\else
+\[
+ W^A_x(y)=(1-e^{-A})W_x(y)+e^{-A}/m,\qquad
+ C_{\mathrm{sm}}=100+d+m+R+L+1/w_* .
+\]
+\fi
+For $M_n\to\infty$, $R_n\to R\ge0$, define $U_n(W)=R_n-\Ea(W,M_n)$
+by the likelihood sum in~\eqref{eq:finite}, with dead scores equal to
+$-\infty$.
+
+\begin{theorem}[Removal of smoothing]\label{thm:smooth}
+Let $W$ be a finite channel with $r=1$, so every two row supports
+intersect. For $M_n\to\infty$ and $n^{-1}\log M_n\to R\ge0$,
+the two optimal exponents converge to
+\[
+ \Esm(W,R)=\lim_{A\to\infty}\Eg(W^A,R).
+\]
+For $0<t\le1/C_{\mathrm{sm}}$ and $A\ge t^{-240}$,
+\begin{equation}\label{eq:smootherror}
+ 0\le\Esm(W,R)-\Eg(W^A,R)\le10^6 C_{\mathrm{sm}}^4 t.
+\end{equation}
+\end{theorem}
+
+Use \thmref{thm:positive} on $W^A$ with $\eta=A^{-3}$. Its constant
+$C_A=2+L_A+R+d+m$ satisfies $L_A=-\log\min W^A\le A+\log m$ and
+$C_A\le2A$. Taking $K=K_0$ there gives
+\ifcompact
+\begin{equation}\label{eq:chooseK}
+\begin{gathered}
+ 3\le K\le5000 C_A A^{18}\le A^{20},\\
+ R-v_K(W^A,R)\le\Eg(W^A,R)+400/A .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:chooseK}
+ 3\le K\le5000 C_A A^{18}\le A^{20},\quad
+ R-v_K(W^A,R)\le\Eg(W^A,R)+400/A .
+\end{equation}
+\fi
+The key estimate, for every $3\le K\le A^{20}$, is
+\begin{equation}\label{eq:clocks}
+ v_K(W^A,R)\le\liminf_n U_n(W)+10^5 C_{\mathrm{sm}}^4t .
+\end{equation}
+Fix $A,t,K$ before sending $n$ to infinity. A zero in $W$ can
+kill a message in a single use. Its counterpart in $W^A$ can still
+have positive likelihood. We therefore run two clocks. The virtual
+game always advances, while the real tree receives an output only
+when we can preserve its required competitors. We bound the number
+of pauses and then complete the missing real uses.
+
+\subsection{Live references}
+The seven scales below serve three purposes. They determine which
+scores may be compared, how long the comparison can be kept, and
+how pauses will be bounded.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Value & Role in the comparison\\
+\midrule
+$P$ & $t^{-8}$ & Upper price for rank tests\\
+$\sigma$ & $t^{10}$ & Threshold for a live rank\\
+$H_0$ & $t^{60}$ & Maximum segment duration\\
+$w$ & $t^{80}$ & Width of a rank bin\\
+$\xi$ & $t^{12}$ & Input mass cutoff\\
+\midrule
+$P_0$ & $t^{-4}$ & Price on a pause with averaging\\
+$s_0$ & $t^6$ & Threshold for a small log count\\
+\bottomrule
+\end{tabular}
+\end{center}
+The choices make $P\sigma=t^2$, $Pw/H_0=t^{12}$ and
+$P_0s_0=t^2$. These control the cost of changing a reference,
+the accumulated binning error and the truncation in the pause
+argument, respectively.
+Replace the earlier price function by
+\[
+ \psi(u)=\begin{cases}
+ u,&u\le0,\\
+ u+(P-1)u^2/(2\sigma),&0\le u\le\sigma,\\
+ Pu-(P-1)\sigma/2,&u\ge\sigma .
+ \end{cases}
+\]
+Its derivative is in $[1,P]$ and is $P/\sigma$-Lipschitz,
+and $\psi(u)\ge\max(u,Pu-P\sigma)$. Let $a(s)$ be zero up to $s_0/2$,
+linear to $2t$ at $s_0$ and constant thereafter. Its change along
+group descendants is nonpositive.
+
+The virtual maximizer plays optimally. The initial value is at least
+$-L-1$, since two extracted singletons can always be kept alive by a
+common output of their two actual input rows, with a group retained.
+Call a virtual record active if its score $x\ge-5C_{\mathrm{sm}}$. Descendants of
+inactive records cannot affect the terminal maximum. Indeed total
+entropy reward is at most $\log m$, whereas an inactive group contributes
+less than $-5C_{\mathrm{sm}}+R$. At all times, including just after reorganization,
+there must be an active group or two active singletons. Otherwise the
+guarantee could no longer be attained.
+
+Real scores $Y_i$ are always divided by the final $n$. A live one lies
+in $[-L,0]$. As before put $T=\min(M_n,\ceil{\exp(n\sigma/2)})$.
+Use only live ranks $k$ with $r'=(\log k)/n\ge\sigma$, and use the
+average $\bar Y$ only if all first $T$ scores are live. Match each
+active record by one of the following rules.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Record & Reference & Cost\\
+\midrule
+Group $(x,s)$ & Rank & $x+a(s)+\psi(s-r')-Y_{(k)}$\\
+Group $(x,s)$ & Average & $x+a(s)+Ps-3P\sigma-\bar Y$\\
+Singleton $x$ & Rank & $x-6t-r'-Y_{(k)}$\\
+Singleton $x$ & Direct & $x-6t-2\sigma-Y_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only direct matches require distinct real indices. Denote the largest
+cost by $D_0$ at a boundary, with the subscript distinguishing it from
+the time mesh. Initially use rank $M_n$ when available and the average
+otherwise. Thus $D_0\le2t+o(1)$. A valid matching ensures at least
+two live messages. Stop the comparison early if $D_0\ge10C_{\mathrm{sm}}$ at a
+boundary, as justified in \secref{sec:clocks}.
+
+\topic{When averages are needed}
+Before the next reorganization an average group has $Ps<16C_{\mathrm{sm}}$ since
+$D_0<10C_{\mathrm{sm}}$. Thus $s<s_0/2$ and $a(s)=0$. Write $M$ for the largest
+active group score if there is one. If some group has $x_*\ge M-t$
+and $s_*\ge s_0$, it has a rank reference. Move every average group to
+that same rank. Since $x\le x_*+t$, $a(s_*)=2t$ and $\psi$ is increasing,
+this does not increase $D_0$. Call a segment ordinary if no averages
+remain. In every other segment, called an average segment, \emph{all}
+active groups within $t$ of $M$ have $s<s_0$.
+
+Bin rank groups by $(s,r')$ in squares of width $w$. Use the smallest
+rank index in each occupied square. The loss is at most $Pw$ and
+there are at most $4C_{\mathrm{sm}}^2t^{-160}$ squares. Choose one $s_*$ in each
+square and use the common price $q=\psi'(s_*-r')$ after the replacement.
+The derivative mismatch is at most $(P/\sigma)w=t^{62}$. All rank
+singletons use the old rank maximizing $r'+Y_{(k)}$ among theirs, at
+price one. References remain fixed by ancestry throughout a segment,
+including for newly extracted singletons. Drop a reference once it has
+no active descendants.
+
+A segment has at most $\floor{nH_0}$ virtual steps. End an average
+segment also after the first completed update leaving no active group
+or lowering the highest group score below its initial $M-t/4$.
+Such early endings occur at most $20C_{\mathrm{sm}}/t+1$ times by monotonicity.
+For large $n$ there are at most $N_*=4t^{-60}$ segments, costing at most
+$N_*Pw\le4t^{12}$ in binning. Their boundaries may depend on past draws.
+
+\subsection{The single-step coupling}
+For a rank reference use the first $k$ indices at the segment start,
+with current real increments $\zeta_i$, including $-\infty$ for a death.
+Maintain
+\[
+ B_q=\frac qn\log\left(k^{-1}\sum_{i\le k}e^{n\zeta_i/q}\right).
+\]
+Aggregate the normalized exponential weights by current input into
+$\pi$. The change on output $y$ is $\ell_{\pi,q}(y)/n$ on $W$, wherever
+the sum is positive. For averages use mean movement and uniform weights
+on the first $T$ indices, and for direct matches the real index's move.
+Delete rank input masses below $\xi$ and renormalize to $\tilde\pi$.
+On a column supported by any retained input,
+$\ell_{\pi,q}(y)\ge-J_0$, where
+$J_0=L+P\log(1/\xi)\le20C_{\mathrm{sm}}t^{-9}$. On common columns the bound is $-L$.
+
+After each virtual reorganization choose the minimizing player's inputs
+by the following rule, before the virtual response.
+\begin{enumerate}
+\item For group descendants use $\tilde\pi$ for ranks and the real
+arithmetic proportions for averages. In an average segment mix \emph{all}
+such proportions with weight $t$ of the uniform input law.
+\item For singletons newly extracted within the segment use any retained
+input of their ancestral rank in ordinary segments and any pure input
+in average segments.
+\item For the original rank singletons draw one common input
+$I\sim\tilde\pi$. Use a constant dummy draw if there are none. The
+virtual maximizer sees the chosen row.
+\item For original direct matches use the actual input, with this
+exception. When $k_0\ge2d/t$ such singletons remain, select the
+$\floor{tk_0}$ least often selected in this segment and distribute
+the $d$ rows as evenly as possible among them. Count a selection even
+if the row is unchanged. This pool only loses members.
+\end{enumerate}
+Let $Q_I$ be the maximizing response, with all ties fixed.
+In an ordinary segment forbid any output unsupported by every retained
+input of some required rank reference, or unsupported by the original
+real input of any direct reference, even if selected for reassignment.
+In an average segment forbid everything outside $\mathcal C=\bigcap_xS_x$.
+Let $\delta=t^{12}$ in the former case and $t^2$ in the latter.
+If forbidden mass exceeds $\delta$, pause real time. Otherwise advance
+both clocks and draw one real output from $Q'_I$, the conditioning of
+$Q_I$ on allowed columns. The virtual step always uses $Q_I$.
+Thus every required real reference remains defined. In particular an
+empty $\mathcal C$ forces pauses throughout average segments.
+
+\input{figures/clocks}
+The diagram shows a stretch of eight virtual steps, with counts
+relative to the start of the stretch. At each marked step the real
+count stays fixed. The letters identify the three cases used in
+\secref{sec:clocks}. R denotes a rank constraint, D a direct match,
+and A the common-output constraint in an average segment. A pause
+is part of the comparison only. No encoder is allowed to skip a use.
+
+\subsection{The entropy of the hidden row}
+Let $\mathcal F$ contain the past just before drawing $I$, including
+the current references and reorganization. Write $p$ for the conditional
+probability of advancing both clocks, $J_b$ for its indicator, $\nu$ for
+the conditional law of $I$ given advancement and
+$\bar Q=\sum_i\nu_i Q'_i$. Ignore conditional terms when $p=0$.
+Accumulate the entropy difference
+\[
+ Z=n^{-1}\sum[H(Q_I)-J_b H(\bar Q)] .
+\]
+The entropy of the real output string is at least
+$\Ee\sum J_b H(\bar Q)$. Apply the chain rule in \emph{real} output order.
+Before each real output additionally reveal the virtual step that
+produces it, the past before that step's draw and the fact of advancement.
+The current draw remains hidden, so the conditional law is $\bar Q$.
+On final padding steps lower bound the entropy by zero. Revealing
+the whole draw sequence in advance would invalidate this calculation.
+\ifshortpaper\else
+
+For a formal chain-rule argument let $S_j$ be the virtual step
+producing the $j$th real output, with a separate symbol for a padding
+step. Let $D_j$ record $S_j$ and the pre-draw history at that step,
+or the stopping history in the padding case. On the event $S_j=s$
+for a joint step, the pre-draw history tells us there have
+been $j-1$ real outputs. The only further restriction on the present
+draw is that both clocks advance at $s$. Thus the conditional output
+law there is the mixture $\bar Q_s$, regardless of the virtual steps
+that follow. If $J_{b,s}$ denotes the advancement indicator at step $s$,
+\begin{align*}
+ H(Y^n)&=\sum_{j=1}^n H(Y_j\mid Y^{j-1})\\
+ &\ge\sum_{j=1}^n H(Y_j\mid Y^{j-1},D_j)
+ \ge \Ee\sum_{s}J_{b,s}H(\bar Q_s).
+\end{align*}
+Each joint step enters exactly one summand. The argument conditions
+on a different amount of information at each real time. Conditioning
+once on all the $D_j$ would reveal later histories that contain the
+current output.
+\fi
+
+For a rank group use $l=f^A_{\pi_{\rm virt},Q_I}(q)$, and for an
+average group the same at $q=P$, with superscript $A$ denoting $W^A$.
+Then $F^A-qb\le l$. For original singletons use
+$l=\sum_y Q_I(y)\log W^A_a(y)$ at their virtual row. Newly extracted
+singletons only need nonincrease of score. Let $\Lambda$ equal $n$ times
+the corresponding real reference increment, zero on pauses, and $\chi$
+indicate a selected direct match.
+
+\begin{lemma}[Conditional entropy with a hidden row]\label{lem:hiddenrow}
+Condition on the history before sampling the row $I$. For every
+required reference the conditional mean satisfies
+\ifcompact
+\begin{equation}\label{eq:hidden}
+\begin{gathered}
+ \Ee[l+H(Q_I)-\Lambda-J_bH(\bar Q)\mid\mathcal F]\\
+ \le50C_{\mathrm{sm}}^2t+(1+\log m)(1-p)+L\chi .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:hidden}
+ \Ee[l+H(Q_I)-\Lambda-J_bH(\bar Q)\mid\mathcal F]
+ \le50C_{\mathrm{sm}}^2t+(1+\log m)(1-p)+L\chi .
+\end{equation}
+\fi
+
+\end{lemma}
+\begin{proof}
+Pauses cost at most $\log m$. On advancement,
+$H(Q_I)\le H(Q'_I)+h_2(\delta)+\delta\log m$, where $h_2$ denotes binary
+entropy. Concavity bounds the conditional average of $H(Q'_I)$ by
+$H(\bar Q)$. Replacing a nonpositive integrand by its conditional mean
+on allowed columns costs at most $\delta$ times the magnitude of its
+lower bound there. For ordinary rank groups the sum
+$Z_q=\sum_a\pi_a W_a(y)^{1/q}$ is at least $\xi e^{-L/q}$ there. By
+subadditivity of the $1/q$ power,
+\ifcompact
+\[
+\begin{gathered}
+ \ell^A_{\tilde\pi,q}(y)-\ell_{\pi,q}(y) \le-q\log(1-d\xi)+qe^{-A/q}/Z_q\\
+ \le2Pd\xi+Pe^{L-A/P}/\xi .
+\end{gathered}
+\]
+\else
+\[
+ \ell^A_{\tilde\pi,q}(y)-\ell_{\pi,q}(y)
+ \le-q\log(1-d\xi)+qe^{-A/q}/Z_q
+ \le2Pd\xi+Pe^{L-A/P}/\xi .
+\]
+\fi
+Condition using the real lower bound $-J_0$, with $\delta J_0\le20C_{\mathrm{sm}}t^3$.
+On common columns the real log mean is $Le^L$-Lipschitz in input
+$\ell^1$ distance, by subtracting one from $W_a(y)^{1/q}$ before taking
+the difference. The input change is at most $2d\xi+2t$, smoothing adds
+at most $\log(1+e^{-A}/w_*)$, and using the arithmetic log mean instead
+of price $P$ costs at most $L^2/(2P)$. Conditioning costs at most $t^2L$.
+\ifshortpaper\else
+
+For instance, on a common column all entries $W_x(y)^{1/q}$ lie in
+$[e^{-L/q},1]$. Since the difference of two input laws sums to zero,
+\begin{align*}
+ |\ell_{\pi,q}(y)-\ell_{\pi',q}(y)|
+ &\le q e^{L/q}
+     \left|\sum_x(\pi_x-\pi'_x)(W_x(y)^{1/q}-1)\right|\\
+ &\le L e^{L/q}\norm{\pi-\pi'}_1 .
+\end{align*}
+The factor of $q$ cancels before any upper bound on $q$ is used.
+This cancellation allows mixing of order $t$ even when the price
+can be as high as $t^{-8}$.
+\fi
+For a direct match compare on its real positive support, paying at most
+$L$ extra for reassignment.
+
+For rank singletons the response may depend on the sampled row. Use
+$\widehat W_i(y)=\max(W^A_i(y),t\xi)$ as an upper bound. Conditioning
+costs at most $\delta\log(1/(t\xi))$. Log-sum gives
+\ifcompact
+\begin{align}
+ &\sum_i\nu_i\left[H(Q'_i)+\sum_y Q'_i(y)\log\widehat W_i(y)\right]\notag\\
+ &\quad\le H(\bar Q)+\sum_y\bar Q(y)\log\sum_i\tilde\pi_i\widehat W_i(y)
+ \notag\\[-2pt]&\qquad+\KL{\nu}{\tilde\pi}.\label{eq:rowentropy}
+\end{align}
+\else
+\begin{align}
+ \sum_i\nu_i\left[H(Q'_i)+\sum_y Q'_i(y)\log\widehat W_i(y)\right]
+ &\le H(\bar Q)+\sum_y\bar Q(y)\log\sum_i\tilde\pi_i\widehat W_i(y)
+ \notag\\[-2pt]&\quad+\KL{\nu}{\tilde\pi}.\label{eq:rowentropy}
+\end{align}
+\fi
+Indeed apply the inequality in each column to the conditional row law
+under $\nu_iQ'_i(y)$. Its mean divergence to $\tilde\pi$ is mutual
+information plus $\KL{\nu}{\tilde\pi}$, and the mutual information
+cancels the entropy difference. Advancement is determined by $I$ given
+$\mathcal F$, so $p\KL{\nu}{\tilde\pi}=-p\log p\le1-p$. On allowed
+columns the real mixture is at least $\xi w_*$. The log mixture change
+is at most $2d\xi+(e^{-A}+t\xi)/(\xi w_*)$. These bounds, with
+$h_2(\delta)\le\delta\log(e/\delta)$, imply~\eqref{eq:hidden}.
+\ifshortpaper\else
+
+For the part of the calculation in which the virtual response can
+depend on $I$, write $\rho_y(i)=\nu_i Q'_i(y)/\bar Q(y)$ on columns
+of positive mixture mass. Put $b_y=\sum_i\tilde\pi_i\widehat W_i(y)$.
+Nonnegativity of the divergence from $\rho_y$ to the normalized
+weights $\tilde\pi_i\widehat W_i(y)/b_y$ gives
+\[
+ \sum_i\rho_y(i)\log\widehat W_i(y)
+ \le \log b_y+\KL{\rho_y}{\tilde\pi}.
+\]
+The exact cancellation in~\eqref{eq:rowentropy} follows by splitting
+the logarithm in the mean divergence,
+\begin{align*}
+ \sum_y\bar Q(y)\KL{\rho_y}{\tilde\pi}
+ &=\sum_{i,y}\nu_i Q'_i(y)
+    \left(\log\frac{Q'_i(y)}{\bar Q(y)}
+                +\log\frac{\nu_i}{\tilde\pi_i}\right)\\
+ &=H(\bar Q)-\sum_i\nu_iH(Q'_i)+\KL{\nu}{\tilde\pi}.
+\end{align*}
+All sums use the joint positive support. If $\mathcal I$ is the set
+of rows resulting in advancement for this pre-draw history, then for
+$p>0$ one has $\nu_i=\tilde\pi_i\ind_{\{i\in\mathcal I\}}/p$.
+The remaining divergence is therefore $\log(1/p)$, multiplied by $p$
+when we return to the unconditioned step. Ignoring this change of
+the row law would incorrectly discard a cost on which the pause
+estimate depends.
+\fi
+
+\end{proof}
+
+\topic{From a step to an entire segment}
+Apply \lemref{lem:hiddenrow} before each draw of $I$.
+Index references when each segment starts and set unused increments
+to zero. With $A,t,K$ fixed, the centered increments in~\eqref{eq:hidden}
+are bounded martingale differences, their normalized sums having
+variance $O_{A,t,K}(1/n)$. Use of each index is decided before the draw.
+There are boundedly many segment and reference indices. Thus, for
+every reference with active descendants at the end of a segment of
+virtual duration $u$, simultaneously,
+\ifcompact
+\begin{equation}\label{eq:segmententropy}
+\begin{gathered}
+ n^{-1}\sum l+\Delta Z\le B_q+50C_{\mathrm{sm}}^2tu\\
+ +(1+\log m)n^{-1}\sum(1-p)+Ln^{-1}\sum\chi+e_{\rm seg},
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:segmententropy}
+ n^{-1}\sum l+\Delta Z\le B_q+50C_{\mathrm{sm}}^2tu
+ +(1+\log m)n^{-1}\sum(1-p)+Ln^{-1}\sum\chi+e_{\rm seg},
+\end{equation}
+\fi
+where $B_q$ means the appropriate real movement also for direct and
+average references, and $\Ee\sum e_{\rm seg}=o(1)$ by summing absolute
+centered sums. The expected sum of $1-p$ counts expected pauses only once.
+\ifshortpaper\else
+
+Concretely, for reference slot $r$ of segment $s$, form the sum
+$M_{s,r}$ of its centered increments divided by $n$, over the
+entire virtual horizon and with zeros outside its assigned times.
+If $D_*$ bounds the magnitudes of the centered increments, then
+$\Ee M_{s,r}^2\le D_*^2/n$ by orthogonality. The random stopping
+boundaries cause no extra term, since each membership indicator is
+known before that step's draw. Choosing
+$e_{{\rm seg},s}=\sum_r |M_{s,r}|$ yields
+\[
+ \Ee\sum_s e_{{\rm seg},s}\le N_*K D_*/\sqrt n .
+\]
+This tends to zero in the stated order of limits. The quantities
+$K,D_*,N_*$ may depend on $A,t$.
+\fi
+

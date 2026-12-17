@@ -1,0 +1,174 @@
+\section{Recovering an exact-count code}\label{sec:recovery}
+
+We finish \thmref{thm:critical}. Fix a feasible $b$. If $b\le B_-+e$,
+\eqref{eq:listlower} suffices. Otherwise $b\le B_*+4\nu$ by~\eqref{eq:Pupper}.
+Use the boundaries $t_j$ and the last $k=\ceil{\sqrt n}$ uses of
+\secref{sec:extraction}. Put $\floor{\omega\kappa^n}$ messages in a
+reserve and send the rest to the allocation. At each prefix a compatible
+message is tracked, in reserve, protected, or working on a list code
+after exit. These are separate input rules on disjoint sets of messages.
+The public prefix determines all sets and rules, even though the decoder
+does not know the true set. Two bounds are needed. The number of
+candidates at the start of the suffix must fit on every history. The
+probability of missing that set must be small for every message.
+
+\subsection{Fitting the survivors into integer slots}
+After $j$ segments, $l$ of which had at least one jump output, put
+\[
+ D_{j,l}=(1-\omega)(1+u/H)^j\lambda^l\le1+2u<2 .
+\]
+Keep the actual normalized size of label $i$ at most $D_{j,l}w_i$.
+At the root at most two excess messages go directly to protection.
+For each label use \lemref{lem:integer} with $M=2S+2$,
+$\eta=u/H$, $\chi=e/2$ and target $\bar P_i$.
+On an ordinary segment the resulting size fits into
+$D_{j+1,l}\sum_{a\in\mathcal I(i)}w'_a$. On a jump segment it is at most
+\[
+ D_{j,l}(1+u/H)w_i\kappa\lambda_z(\bar P_i)+\tau
+ \le D_{j+1,l+1}\sum_{a\in\mathcal I(i)}w'_a+\tau
+\]
+by~\eqref{eq:jumpweight}. With $q'$ uses left, fill each child's
+$\floor{D_{j+1,l'}w'_a\kappa^{q'}}$ places in index order.
+Send any excess to protection. All surviving members of a parent have
+the same lower bound on their segment cost. Consequently assignment
+to children can wait until the end of the segment.
+
+Protected messages are pooled and assigned by rounding $U^0$ at every
+use, increasing normalized size by at most $d\kappa^{-k}$ per step.
+Each parent spawns at most $2|\mathcal N|(|\mathcal L|+1)$ labels per
+segment. The total number of label instances along a path is bounded
+independently of $n$. Choose $\tau$ so small that all transfers allowed
+by \lemref{lem:integer}, including the reserve, and all additive jump
+errors sum to less than $u/2$. Integer slot losses and protection
+rounding together are $O((n+1)\kappa^{-k})$ with the test fixed.
+All these exceptions therefore use at most $u$ for large $n$.
+\ifshortpaper\else
+
+More explicitly, let $N_*$ bound the number of calls to
+\lemref{lem:integer} along any one history and $N_{\rm ch}$ the total
+number of child capacities rounded on it. The normalized occupancy
+reserved for these exceptions is at most
+\[
+ 2\kappa^{-n}+2N_*\tau+(N_{\rm ch}+nd)\kappa^{-k}.
+\]
+The first term covers the root rounding. The two contributions per
+call allow the exceptional set and the additive jump error.
+A slot rounded with $q'\ge k$ uses left loses less than $\kappa^{-q'}$.
+Once protected, the batch can increase only through its own rounding.
+The bounds $N_*,N_{\rm ch}$ depend on the finite test and can be fixed
+before choosing $\tau$ and then $n$. There is no sum over all output
+histories.
+\fi
+
+\subsection{What the cost pays for}
+For a message path let $I=\sum_{s<j}(t_{s+1}-t_s)I_W(\zeta_s)/n$,
+where $\zeta_s$ is the actual joint type in segment $s$.
+An ordinary segment contributes a divergence at least
+$d(P_i,Q^\circ)-e/2-\theta L$, by affinity. A jump segment contributes
+at least zero and credits $hC_{\mathrm{crit}}$ to $g$. Since $JhC_{\mathrm{crit}}\le e$ and boundary
+rounding costs $o(1)$, every tracked member has $I\ge g-2e-o(1)$.
+At exit, protect labels with $c-g>e$. By \lemref{lem:exitdeficit} this costs
+at most $2u$ in normalized size over all exits along a history. All
+other exits, with $q$ uses left, satisfy
+\begin{equation}\label{eq:exitcost}
+ I+(q/n)B_-\ge b-3e-o(1).
+\end{equation}
+\ifshortpaper\else
+To verify the losses, split the completed segments into ordinary
+ones $\mathcal O$ and jump segments $\mathcal J$. Boundary rounding
+and the reserved suffix change the total normalized lengths by $o(1)$.
+Each member of the label therefore satisfies
+\begin{align*}
+ g-I
+ &\le\sum_{s\in\mathcal O}h(e/2+\theta L)
+    +\sum_{s\in\mathcal J}hC_{\mathrm{crit}}+o(1)\\
+ &\le e/2+e/10+e+o(1)\le2e+o(1),\\
+ I+(q/n)B_-&\ge c+(1-jh)B_--(c-g)-(g-I)-o(1).
+\end{align*}
+At a normal exit $c-g\le e$. The additional loss in the list estimate
+below will be at most $e$ on the full block scale.
+\fi
+
+Combine these ordinary exits at each boundary and prefix. There are at
+most $C_1\kappa^q$ members, where $C_1=2\kappa S+3$ since the previous
+active mass was at most $S$ and the largest multiplier is $\kappa$.
+Choose finite $\rho>0$ with $G(\rho)-\rho\Rs\ge B_--e$, and a fixed
+integer $K_0\ge\max(2,\rho)$. Use \lemref{lem:list} for $q-k$ uses.
+For every member the conditional miss probability is at most
+\ifcompact
+\begin{equation}\label{eq:exitlist}
+\begin{gathered}
+ \min\{1,2(2C_1\kappa^q)^\rho\exp[-(q-k)G(\rho)]\}\\
+ \le \exp[-q(B_--e)+o(n)] .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:exitlist}
+ \min\{1,2(2C_1\kappa^q)^\rho\exp[-(q-k)G(\rho)]\}
+ \le \exp[-q(B_--e)+o(n)] .
+\end{equation}
+\fi
+For $q=k$ use the trivial bound one. The extra positions in the proof
+of \lemref{lem:list} are local to the list construction. Every original
+message has been retained. At most $H+1$ lists need to be resolved.
+
+\subsection{Why the last code always fits}
+\begin{lemma}[Capacity of the common suffix]\label{lem:suffix}
+For all sufficiently large $n$, on every prefix of length $n-k$,
+the union of the protected messages and the exit lists has at most
+$A_k$ elements.
+\end{lemma}
+\begin{proof}
+Use \lemref{lem:integer} also on the reserve with a fixed
+$P^*\in\Ps$ attaining $\min_Q d(P^*,Q)=B_*$. Without a jump, its
+unprotected survivors have $I\ge B_*-e/2-o(1)\ge b-2e-o(1)$.
+We may count all their paths as errors. At the first jump segment
+transfer the reserve survivors to protection, using at most
+$2\kappa\omega+\tau$, with $\tau$ already included above.
+
+After the $J$th observed jump, process the exits and then protect all
+remaining tracked messages. Their size is at most $2S\lambda^J\le a_0/4$.
+If the end is reached with fewer jumps, every remaining planned node
+satisfies the $a_+$ test. Protect all its remaining messages. Including
+all exceptions, the required size is bounded respectively by
+\[
+ \begin{cases}
+ (1-\omega)(1+2u)a_++3u,&l=0,\\
+ (1-\omega)(1+2u)\lambda a_++2\kappa\omega+3u,&1\le l<J,\\
+ a_0/4+2\kappa\omega+3u,&l=J .
+ \end{cases}
+\]
+The first two are at most $\alpha-\omega\alpha+6u$ and
+$\alpha-\ell\alpha+2\kappa\omega+6u$. All three are strictly below
+$\alpha$ by the parameter choices. Without the reserve the first
+case would lack its strict margin.
+\ifshortpaper\else
+In the first case the slack is at least $\omega\alpha-6u>0$,
+using $100u<\omega a_0$. In the second it is at least
+$\ell\alpha-2\kappa\omega-6u>0$, since $100\kappa\omega<\ell a_0$.
+In the third, $a_0/4+2\kappa\omega+3u<a_0$.
+All margins are fixed before the last blocklength limit.
+\fi For large $n$ we can even add
+$(H+1)K_0/\kappa^k$ and stay below $\alpha$. Thus the union of
+protected messages and all lists has at most $A_k$ members, by
+$A_k/\kappa^k\ge\alpha$.
+\end{proof}
+Both parties can enumerate the union in \lemref{lem:suffix}. Use
+a zero-error code for the position of
+the true message in the union, and arbitrary inputs if absent.
+
+\subsection{A bound for each message}
+Fix a message, an exit boundary and the preceding joint types. In each
+segment run the same causal rule under the empirical conditional rows
+$\zeta_{xy}/\zeta_{x\cdot}$, filling empty rows arbitrarily. On every
+prefix with these types the real likelihood divided by the auxiliary
+likelihood equals $\exp(-nI)$. Hence even a subset selected by the
+exit rule has real probability at most $\exp(-nI)$. There are at most
+$(H+1)(n+1)^{Hdm}=\exp(o(n))$ boundary and type choices. Multiplying
+by~\eqref{eq:exitlist} and using~\eqref{eq:exitcost} gives an error
+bound $\exp[-n(b-4e-o(1))]$ uniformly in the message. The same type
+bound handles the no-jump reserve. Protected messages incur no error.
+Taking $b=P_e$ proves the left side of~\eqref{eq:sandwich}. Since
+$e$ is arbitrary and $\Em\le\Ea$, the two limits exist and coincide.
+\hfill$\square$
+

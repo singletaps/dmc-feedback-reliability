@@ -1,0 +1,226 @@
+\section{A bound against every causal encoder}\label{sec:converse}
+
+Now fix $K,D,\eta$ as in~\eqref{eq:uppergame}, $h=1/D$.
+Compare one game step to the real segment between $\floor{jn/D}$
+and $\floor{(j+1)n/D}$, of length $b_n$ with $|b_n/n-h|\le1/n$.
+We will show
+\begin{equation}\label{eq:CW}
+ V_{K,D}(R)\le\liminf_n U_n+100C_{\mathrm{rec}}^2\eta.
+\end{equation}
+
+\subsection{Comparing ranks, averages and individuals}
+Let $X$ be the game table and $Y$ the real scores in decreasing order
+$Y_{(k)}$. Define
+\ifcompact
+\[
+\begin{gathered}
+ \tau=\frac{\eta^5}{16\log(2KD)},\quad T=\min\{M_n,\ceil{\exp(n\sigma/2)}\},\\
+ \bar Y=T^{-1}\sum_{k\le T}Y_{(k)} .
+\end{gathered}
+\]
+\else
+\[
+ \tau=\frac{\eta^5}{16\log(2KD)},\quad
+ T=\min\{M_n,\ceil{\exp(n\sigma/2)}\},\qquad
+ \bar Y=T^{-1}\sum_{k\le T}Y_{(k)} .
+\]
+\fi
+In particular $T\to\infty$ even at zero rate. Partition the game groups
+into classes. Within each class use one reference and assign the following
+costs to its groups $(x_i,s_i)$, taking the maximum as the class cost
+$d_j$.
+\[
+ \begin{cases}
+ x_i+\psi(s_i-r')-Y_{(k)},&r'=(\log k)/n\ge\sigma,\\
+ x_i+P s_i-3\eta-\bar Y,&\text{average reference}.
+ \end{cases}
+\]
+Each singleton contributes its own cost, either
+$x_i-6\eta-r'-Y_{(k)}$ for the same allowed ranks, or
+$x_i-6\eta-2\sigma-Y_{u_i}$ for a direct match. Direct matches must
+be distinct. Rank and average references may overlap. Let $\omega$
+be the largest within-class spread of $s_i$. Set
+\[
+ \Psi(X,Y)=\min_{\mathcal A}
+    \left\{\eta\omega+\tau\log\sum_j\exp(d_j/\tau)\right\}.
+\]
+The maximum within each class prevents identical copies from accumulating
+a separate smoothing charge. At the root use rank $M_n$ if $R_n\ge\sigma$
+and the average otherwise. We obtain $\Psi\le o(1)$. At the end
+$Y_{(k)}+(\log k)/n\le g_n(Y)+(\log2)/n$ for $k\ge2$, and
+$\bar Y\le g_n(Y)+L/T$. At most one direct match occupies the leading
+real index. Hence $g(X)-g_n(Y)\le\Psi(X,Y)+8\eta+o(1)$.
+
+Separating all classes into one-group classes raises the log sum by at
+most $\tau\log K$. Thus in an optimum $\omega\le\tau\log K/\eta\le
+\eta^4/16$. In a rank class $q_i=\psi'(s_i-r')$ lies in
+$[q_j,e^\eta q_j]$ for $q_j=\min_i q_i$, by~\eqref{eq:pricechange}.
+
+\topic{Reorganization}
+Retain old references and keep copies in their original classes.
+A singleton extracted from a rank class uses that rank and costs at
+least $6\eta$ less than the old class maximum since $\psi(s_i-r')\ge-r'$.
+For an extraction from an average class choose an unoccupied direct
+match in the first $2K$ real indices. Each such score is at least
+$\bar Y-2KL/T$. The cost drops by at least $2\eta$ for large $n$.
+These choices can be made simultaneously. Spread does not increase,
+and the log sum rises by at most
+$\tau\log(1+Ke^{-2\eta/\tau})\le\eta h$. Reoptimize after this step.
+
+\subsection{A segment test that allows adaptation}
+With the new optimal matching put $\lambda_j=e^{d_j/\tau}/\sum_i e^{d_i/\tau}$.
+Use price $q_j$ on rank classes, one on singletons, infinity on average
+classes. For real score increments $\zeta_i\in[-Lb_n/n,0]$ let $I_k$
+be the set of the first $k$ indices at the segment start.
+For a rank reference at price $q$ set
+\[
+ B_j(\zeta)=\frac qn\log\left(k^{-1}\sum_{i\in I_k}
+                                     e^{n\zeta_i/q}\right).
+\]
+Use the mean increment of the initial first $T$ indices for averages,
+and the matched increment for a direct reference. Write $B'=\sum_j\lambda_jB_j$.
+\begin{lemma}[A test for an adaptive segment]\label{lem:adaptive}
+For the fixed initial references and arbitrary causal input choices
+within the segment, the optimal recursion satisfies
+\begin{equation}\label{eq:testsegment}
+ (T_n^{b_n}B')(0)\ge(b_n/n)H_* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At any interior prefix apply the same tests to partial increments.
+The one-symbol change times $n$ in each rank test equals
+$\ell_{\pi,q}$ for the input distribution under current exponential
+weights. Average tests use arithmetic input proportions, direct tests
+use their actual pure inputs. The log sum over outputs is therefore
+at least $H_*$, even when several tests involve the same messages.
+Iterating proves~\eqref{eq:testsegment} for adaptive assignments.
+\end{proof}
+\ifshortpaper\else
+
+For example, in a rank test at price $q$ let
+$w_i=e^{n\zeta_i/q}/\sum_{k'\in I_k}e^{n\zeta_{k'}/q}$ on $I_k$.
+For the next actual allocation $a$ the ratio of exponential sums
+on output $y$ gives
+\[
+ n[B_j(\zeta+l(a,y)/n)-B_j(\zeta)]
+ =q\log\sum_{i\in I_k}w_i W_{a_i}(y)^{1/q}
+ =\ell_{\pi,q}(y),
+\]
+where $\pi_x=\sum_{i\in I_k:a_i=x}w_i$.
+The initial set $I_k$ stays fixed but the weights are recomputed at
+every prefix. Distinct tests may assign different weights to the same
+index. The minimization defining $H_*$ permits all such tuples of
+proportions and hence lower bounds the log sum for each actual tuple.
+\fi
+
+For each rank test separately bin $I_k$ by $\floor{n\zeta_i}$.
+Choose a nonempty bin of size $k'$ and minimum increment $a$ maximizing
+$a+q(r''-r')$, where $r''=(\log k')/n$. Summing at most
+$\ceil{Lb_n}+3$ bins gives
+\ifcompact
+\begin{equation}\label{eq:bins}
+\begin{gathered}
+ a+q(r''-r')\ge B_j-\epsilon_n,\\
+ 0\le q(r'-r'')\le Lb_n/n+\epsilon_n,\\
+ \epsilon_n=\frac{1+P\log(\ceil{Lb_n}+3)}n .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:bins}
+ a+q(r''-r')\ge B_j-\epsilon_n,\quad
+ 0\le q(r'-r'')\le Lb_n/n+\epsilon_n,\quad
+ \epsilon_n=\frac{1+P\log(\ceil{Lb_n}+3)}n .
+\end{equation}
+\fi
+The new $k'$th score is at least $Y_{(k)}+a$.
+If $r''<\sigma$, still $r''\ge3\sigma/4$ for large $n$ since
+$Lh<\sigma/8$. Thus $k'\ge T,2K$. Replace a group reference by
+the new average, using $Ps-3\eta\le\psi(s-r'')$.
+Replace a singleton rank by a free direct match among the new first
+$2K$, using $r''\le2\sigma$. Old direct matches persist. The updated
+top-$T$ average is at least the mean of the updated old top $T$.
+These changes justify using the virtual rank bounds simultaneously.
+\ifshortpaper\else
+
+Here is the counting estimate behind~\eqref{eq:bins}. For each
+nonempty bin $b$ let $k_b$ and $a_b$ be its count and lower endpoint
+among the observed increments. Since its width is at most $1/n$,
+\begin{align*}
+ \frac{1}{k}\sum_{i\in I_k}e^{n\zeta_i/q}
+ &\le \sum_b\frac{k_b}{k}\exp[(n a_b+1)/q]\\
+ &\le (\ceil{Lb_n}+3)\exp[(na+1)/q+n(r''-r')].
+\end{align*}
+Taking $q/n$ times the logarithm costs at most $\epsilon_n$.
+The second bound in~\eqref{eq:bins} follows since $a\le0$ and
+$B_j\ge-Lb_n/n$. The argument uses only the values of the increments
+on the realized segment, even if the encoder changes its input mapping
+at every symbol.
+\fi
+
+\subsection{One input works for all successor tables}
+Use a minimizing assignment in~\eqref{eq:Hstar}, common within each class.
+Put $A_j(Q)=f_{\pi_j,Q}(q_j)$ and $A(Q)=\sum_j\lambda_j A_j(Q)$, using
+pure rows for singletons. Then $H(Q)+A(Q)\le H_*$ for all $Q$.
+For a successor of a rank group write $\Delta=r'-r''$. Its cost
+increase is at most
+\[
+ h[F-q_i b]+q_i\Delta-a+
+                \frac{P^2}{2\sigma}(\Delta+hb)^2 .
+\]
+The first term is at most $hA_j(Q)+L\eta h$ by~\eqref{eq:F}.
+Equation~\eqref{eq:bins} gives
+$(q_i-q_j)\Delta\le2\eta(Lh+o(1))$ and
+$q_j\Delta-a\le-B_j+\epsilon_n$. The quadratic remainder is at most
+$2P^2L^2h^2/\sigma+o(1)\le C_{\mathrm{rec}}^2\eta h+o(1)$.
+For averages use $F-Pb\le f_{\pi_j,Q}(P)\le A_j+L^2/(2P)$.
+Singletons have exact game increment $hA_j$ and use direct increments
+or~\eqref{eq:bins} at price one. Thus every retained position costs
+at most $hA_j-B_j+8C_{\mathrm{rec}}^2\eta h+o(1)$ more, regardless of the number of
+group descendants. Deleted positions can be omitted. Spread rises
+by at most $hL$.
+
+Along the vector $t_j=hA_j-B_j$ the second derivative of the smoothed
+maximum equals the tilted variance of $t_j$ divided by $\tau$.
+Since $|t_j|\le Lh+o(1)$, the remainder is at most
+$L^2h^2/(2\tau)+o(1)\le C_{\mathrm{rec}}^2\eta h+o(1)$. Including reorganization,
+\[
+ \Psi(X',Y+\zeta)\le\Psi(X,Y)+hA(Q)-B'(\zeta)+12C_{\mathrm{rec}}^2\eta h+o(1).
+\]
+All small terms are uniform with the test fixed.
+
+Suppose $V(X')-U(Y+\zeta)\le c+\Psi(X',Y+\zeta)$ at the next boundary.
+Take the infimum of $U(Y+\zeta)-B'(\zeta)$ over real increments.
+By monotonicity, translation invariance and \lemref{lem:adaptive}
+it is at most $T_n^{b_n}U(Y)-(b_n/n)H_*$. Adding $hH(Q)$ on the game
+side costs at most $hH_*$ together with $hA(Q)$. The discrepancy is
+at most $C_{\mathrm{rec}}/n$. This works for every initial reorganization and every
+subsequent maximizing choice. Iterating over the fixed $D$ segments
+proves~\eqref{eq:CW}.
+\ifshortpaper\else
+
+In particular, taking the infimum in this argument does not ask
+the real encoder to produce a prescribed vector of moves. Let
+$u_0=\inf_{\zeta}[U(Y+\zeta)-B'(\zeta)]$ on all reachable increments,
+over all assignments and output strings of the segment. On that set
+$U(Y+\zeta)\ge u_0+B'(\zeta)$. Applying the recursion on the whole
+segment and using \lemref{lem:adaptive} gives
+\[
+ (T_n^{b_n}U)(Y)\ge u_0+(T_n^{b_n}B')(0)
+      \ge u_0+(b_n/n)H_* .
+\]
+This is the direction needed in the preceding upper bound on the
+game value. Replacing the real recursion by one for a fixed open-loop
+assignment would fail to establish the same statement.
+\fi
+
+\begin{proof}[Completion of \thmref{thm:positive}]
+At fixed $K$ send $D\to\infty$ in~\eqref{eq:CW}, then $\eta\downarrow0$.
+This yields $v_K\le\liminf U_n$. Conversely~\eqref{eq:CV} with
+$K=K_0(\eta)$ gives $\limsup U_n\le\sup_K v_K$ after sending
+$\eta\downarrow0$. Equations~\eqref{eq:finite} and~\eqref{eq:refine}
+give the formula and both finite bounds. Finally,
+$\pa(n,M)\le\pmx(n,M)\le2\pa(n,2M)$ by retaining the better half of
+a code for $2M$ messages. Both counts have the same limiting rate
+and diverge, so the maximum-error limit agrees.
+\end{proof}
+

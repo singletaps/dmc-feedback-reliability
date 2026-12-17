@@ -1,0 +1,160 @@
+\section{A finite allocation problem at the threshold}\label{sec:plan}
+
+Throughout Sections~\ref{sec:plan}--\ref{sec:recovery}, $2\le r<\kappa$.
+With $j$ uses left, measure a group of compatible messages in units
+of $\kappa^j$. On an ordinary output in $Y_*$, proportions in $\Ps$
+preserve these units. A column in $Z$ can change the number of units.
+We call such a change a jump. A group that has already paid a large
+deviation cost can finish by list coding. Every other group must fit
+inside a zero-error code at the end. These observations suggest tracking
+both a count and a cost.
+
+The count answers a question about space in a suffix code. The cost
+answers a different question about how much error probability the
+prefix has already absorbed. On a jump, the test allows a change in
+count but gives no cost credit for that segment. This forces a single
+allocation to work even when the jump time is unknown.
+
+\subsection{Parameters}\label{sec:parameters}
+Fix a rational $0<e<1/100$ and an integer $C_{\mathrm{crit}}>10+d+m+L+\Rs$.
+Use rational auxiliary numbers unless an integer is specified.
+\begin{enumerate}
+\item Choose $0\le B_-\le B\le B_-+e$ and an integer
+$S\ge3$ such that~\eqref{eq:multiple} holds with $S_0=S-1$
+and $\eps=e$ for all sufficiently large lengths.
+Take $0<a_0\le\alpha$ from~\eqref{eq:alpha}.
+\item Set $\theta=e/(10C_{\mathrm{crit}})$, $\ell=\theta\delta_0$, $\lambda=1-\ell$.
+Choose
+\ifcompact
+\[
+\begin{gathered}
+ 0<\omega<\frac{\ell a_0}{100\kappa},\\
+ 0<u<\min\{\omega a_0/100,(1-\alpha)/10\},\\
+ \alpha\le a_+\le\alpha+u .
+\end{gathered}
+\]
+\else
+\[
+ 0<\omega<\frac{\ell a_0}{100\kappa},\quad
+ 0<u<\min\{\omega a_0/100,(1-\alpha)/10\},\quad
+ \alpha\le a_+\le\alpha+u .
+\]
+\fi
+The reserve $\omega$ will pay for integral rounding near the end.
+\item Take integers $J\ge1$ and $H>J$, and $0<\nu\le e/10$, with
+$h=1/H$ and
+\ifcompact
+\begin{equation}\label{eq:params}
+\begin{gathered}
+ 2S\lambda^J\le a_0/4,\quad C_{\mathrm{crit}}(J+1)h\le e,\\
+ \kappa^J S(10C_{\mathrm{crit}}\nu+C_{\mathrm{crit}}^2h)\le ue^2 .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:params}
+  2S\lambda^J\le a_0/4,\quad C_{\mathrm{crit}}(J+1)h\le e,\quad
+  \kappa^J S(10C_{\mathrm{crit}}\nu+C_{\mathrm{crit}}^2h)\le ue^2 .
+\end{equation}
+\fi
+Choose $J$ first. Then $h$ and $\nu$ may be arbitrarily small.
+\item Choose a finite rational set $\mathcal N\subset\Q$ positive
+on $Y_*$ such that for each $Q\in\Q$ some $Q'\in\mathcal N$ satisfies
+$\sup_{U\in\Ps}|d(U,Q)-d(U,Q')|\le\nu$.
+Approximate $d(\cdot,Q')$ on $\Ps$ by a rational linear functional
+$\widehat d_{Q'}$ to within $\nu$. Compactness, continuity, and mixing
+rational points with one full-support point on $Y_*$ suffice.
+Let $\mathcal L=[0,C_{\mathrm{crit}}]\cap\nu\mathbb Z$.
+\end{enumerate}
+All choices exist for each fixed channel. This specification uses
+enclosures for real quantities. No running-time bound or oracle for
+deciding whether an arbitrary real entry vanishes is implicit here.
+
+\subsection{Variables and constraints}
+Test a target $b\in[0,C_{\mathrm{crit}}]\cap e\mathbb Z$. A node at depth $j$ after
+$l$ jumps carries masses indexed by costs $c\in[0,C_{\mathrm{crit}}]\cap h\nu\mathbb Z$.
+At the root $(j,l)=(0,0)$ put mass one at zero. Remove every group for which
+\begin{equation}\label{eq:exit}
+ c+(1-jh)B_-\ge b.
+\end{equation}
+Call the remaining masses $s_c$. Require $\sum_c s_c\le S$.
+If $l=J$, stop here, even at depth $H$. Otherwise, if $j=H$, require
+$\sum_c s_c\le a_+$ and stop.
+
+At every continuing node, for \emph{each} $Q\in\mathcal N$, choose
+nonnegative vectors $f_{c,v}=(f_{c,v,x})_{x\in\X}$, $v\in\mathcal L$,
+with $p_{c,v}=\sum_x f_{c,v,x}$, satisfying
+\begin{align}
+ \sum_v p_{c,v}&=s_c,\notag\\
+ \kappa\sum_{x:y\in S_x} f_{c,v,x}&=p_{c,v}\qquad(y\in Y_*),\label{eq:assign}\\
+ |\widehat d_Q(f_{c,v})-v p_{c,v}|&\le 2\nu p_{c,v}.\notag
+\end{align}
+Thus $U_{c,v}=f_{c,v}/p_{c,v}$ belongs to $\Ps$ and
+$|d(U_{c,v},Q)-v|\le3\nu$ whenever $p_{c,v}>0$.
+The \emph{same} vectors must serve all successors of this choice of $Q$.
+Sum contributions with identical costs before applying~\eqref{eq:exit}
+at depth $j+1$.
+\begin{center}
+\ifcompact\input{figures/small-branch}\else\input{figures/branch}\fi
+\end{center}
+\noindent
+Here $p=p_{c,v}$ and $U=U_{c,v}$ when $p>0$. A zero portion
+contributes zero mass to every successor. The jump child aggregates
+all $v$ at the original cost $c$ and increases $l$ by one. The
+ordinary child leaves $l$ unchanged.
+
+\topic{Two allocations with the same mean}
+In the five-cycle use a uniform edge reference and spread each
+input class uniformly over vertices. On either incident edge the copy
+likelihood is $1/32$ of the ordinary likelihood. Thus a portion with
+copy fraction $p$ has cost rate $p\log32$ and jump multiplier $5p/2$.
+Before rounding, $p=2/5$ throughout gives every ordinary survivor
+the increment $h\log4$. Split unit mass instead into $3/5$ using only
+originals and $2/5$ using only copies. The increments are now zero
+and $h\log32$. Both allocations give unit jump mass and the same mean
+ordinary cost. With a required increment strictly between $h\log4$ and $h\log32$,
+only the split permits some mass to exit at the next boundary.
+
+\topic{The finite test}
+A fixed target determines the exit tests without reference to the
+unknown masses. The entire finite history tree therefore gives one
+rational linear feasibility test. Real and rational feasibility agree
+here. Split each equality into two inequalities and eliminate variables
+successively by pairing each lower bound with each upper bound.
+All coefficients remain rational. When restoring a variable, the resulting
+nonempty interval with rational finite endpoints contains a rational
+choice, also if one or both ends are unbounded. Define
+\begin{equation}\label{eq:Pe}
+ P_e=\max\{b\in[0,C_{\mathrm{crit}}]\cap e\mathbb Z:\text{the test is feasible}\}.
+\end{equation}
+Zero is feasible. The notation suppresses all other parameter choices.
+Groups may carry distinct labels even at equal costs by splitting
+each prescribed flow proportionally. Convex mixtures of feasible
+continuations can likewise retain separate labels.
+
+Let $Q_*$ minimize $\max_{U\in\Ps}d(U,Q)$. At every step use one
+fixed net point approximating $Q_*$ and follow its ordinary successor. All positive flows have
+$v\le B_*+4\nu$. Above $\max\{B_-,B_*+4\nu\}$ no group could exit,
+leaving mass $1>a_+$ at the end. Hence
+\begin{equation}\label{eq:Pupper}
+ P_e\le \max\{B_-,B_*+4\nu\}.
+\end{equation}
+
+\begin{theorem}[Critical approximation]\label{thm:critical}
+Let $W$ be a finite channel with $2\le r<\kappa$, and put
+$M_n=\ceil{\kappa^n}$. For every rational $0<e<1/100$ and every
+choice satisfying \secref{sec:parameters}, the target $P_e$
+in~\eqref{eq:Pe} satisfies
+\begin{equation}\label{eq:sandwich}
+ P_e-4e\le\liminf_n\Em(M_n)\le\limsup_n\Ea(M_n)\le P_e+10e .
+\end{equation}
+Consequently the two exponents converge to the same $\Ec(W)$,
+and $|P_e-\Ec(W)|\le10e$.
+\end{theorem}
+
+The right inequality will follow by extracting fractional flows from
+a code. For the left inequality we must address two apparent advantages
+of the test. It can split indivisible messages, and it can choose a flow
+after seeing $Q$. Sections~\ref{sec:integers} and~\ref{sec:information}
+remove these advantages separately. Section~\ref{sec:recovery} combines
+the constructions.
+

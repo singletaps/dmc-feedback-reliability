@@ -4,6 +4,8 @@
 
 **Independent review revision R1 · 16 December 2026 · Lean 4.36.0 and Mathlib v4.36.0**
 
+[Full Preprint PDF (54p, R2)](paper/Paper-1-R2-Full.pdf) · [IEEE Review PDF (49p, R2)](paper/Paper-1-R2-IEEE-Review.pdf) · [IEEE Two-Column PDF (22p, R2)](paper/Paper-1-R2-IEEE-Two-Column.pdf) · [Paper Source & R2 Checks](paper/README.md)
+
 [Chinese referee report](review/REPORT.zh-CN.md) · [Paper and code map](PAPER_MAP.md) · [Main theorems](Lean/FeedbackDMC/Main.lean) · [Independent checks](Lean/IndependentReview.lean) · [Verification log](review/verify-final.log)
 
 This is an independently reviewed revision (R1) of the `dmc-feedback-reliability` Lean 4 library accompanying the G20 candidate manuscript. The manuscript was developed with GPT, the end-to-end Lean 4 formalization was constructed with Gemini, and independent cross-audit and R1 revisions were performed with Codex. The manuscript and archive identifiers are recorded in [the snapshot check](review/snapshot.log). This release makes no claim of external peer review, academic priority, or official endorsement. Citation metadata is provided in [CITATION.cff](CITATION.cff); released under the [MIT License](LICENSE).

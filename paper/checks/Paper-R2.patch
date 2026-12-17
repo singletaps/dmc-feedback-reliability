@@ -1,0 +1,2112 @@
+--- /dev/null
++++ b/source/figures/clocks.tex
+@@ -0,0 +1,73 @@
++% A stretch of two segments. The virtual count grows at every step.
++\begin{center}
++\begingroup
++\ifcompact\setlength{\unitlength}{.96pt}\scriptsize
++\else\setlength{\unitlength}{1.14pt}\footnotesize\fi
++\begin{picture}(250,108)
++\color{ink}
++\put(72,102){\makebox(0,0){Ordinary segment}}
++\put(168,102){\makebox(0,0){Average segment}}
++\put(12,94){\line(1,0){118}}
++\put(134,94){\line(1,0){70}}
++\linethickness{.45pt}
++\put(12,14){\line(1,0){192}}
++\color{black!42}
++\qbezier[22](132,15)(132,54)(132,93)
++\color{ink}
++\linethickness{.82pt}
++\put(12,20){\line(3,1){192}}
++\put(211,84){\makebox(0,0)[l]{Virtual}}
++\put(12,14){\line(0,-1){2}}
++\put(12,6){\makebox(0,0){0}}
++\put(12,20){\circle*{2.8}}
++\put(36,14){\line(0,-1){2}}
++\put(36,6){\makebox(0,0){1}}
++\put(36,28){\circle*{2.8}}
++\put(60,14){\line(0,-1){2}}
++\put(60,6){\makebox(0,0){2}}
++\put(60,36){\circle*{2.8}}
++\put(84,14){\line(0,-1){2}}
++\put(84,6){\makebox(0,0){3}}
++\put(84,44){\circle*{2.8}}
++\put(108,14){\line(0,-1){2}}
++\put(108,6){\makebox(0,0){4}}
++\put(108,52){\circle*{2.8}}
++\put(132,14){\line(0,-1){2}}
++\put(132,6){\makebox(0,0){5}}
++\put(132,60){\circle*{2.8}}
++\put(156,14){\line(0,-1){2}}
++\put(156,6){\makebox(0,0){6}}
++\put(156,68){\circle*{2.8}}
++\put(180,14){\line(0,-1){2}}
++\put(180,6){\makebox(0,0){7}}
++\put(180,76){\circle*{2.8}}
++\put(204,14){\line(0,-1){2}}
++\put(204,6){\makebox(0,0){8}}
++\put(204,84){\circle*{2.8}}
++\color{sea}
++\linethickness{1.05pt}
++\put(211,60){\makebox(0,0)[l]{Real}}
++\put(12,20){\line(3,1){24}}
++\put(36,28){\circle*{3.4}}
++\put(36,28){\line(1,0){24}}
++\put(48,21){\makebox(0,0){\textbf{R}}}
++\put(60,28){\circle*{3.4}}
++\put(60,28){\line(3,1){24}}
++\put(84,36){\circle*{3.4}}
++\put(84,36){\line(1,0){24}}
++\put(96,29){\makebox(0,0){\textbf{D}}}
++\put(108,36){\circle*{3.4}}
++\put(108,36){\line(3,1){24}}
++\put(132,44){\circle*{3.4}}
++\put(132,44){\line(3,1){24}}
++\put(156,52){\circle*{3.4}}
++\put(156,52){\line(1,0){24}}
++\put(168,45){\makebox(0,0){\textbf{A}}}
++\put(180,52){\circle*{3.4}}
++\put(180,52){\line(3,1){24}}
++\put(204,60){\circle*{3.4}}
++\color{ink}
++\put(211,6){\makebox(0,0)[l]{Step}}
++\end{picture}
++\endgroup
++\end{center}
+--- a/source/sections/01-introduction.tex
++++ b/source/sections/01-introduction.tex
+@@ -4,24 +4,29 @@
+ Finite Discrete Memoryless Channels\par}
+ \vspace{6pt}
+ {\large singletaps}\quad{\small\color{sea}17 December 2026\enspace $\cdot$\enspace
+-\ifshortpaper Core article\else Full preprint\fi}
++\ifshortpaper Core article\else Full preprint\fi\enspace $\cdot$\enspace R2}
+ \end{center}
+ \fi
+ \begin{abstract}
+-We characterize the error exponent of every finite discrete memoryless
++We determine the reliability function of every finite discrete memoryless
+ channel with fixed blocklength and noiseless causal output feedback.
+ At each positive rate we prescribe the smallest integer message count
+-meeting the rate at each length. Optimal uniform average and maximal
+-conditional error exponents converge to the same limit. For positive
+-channels a deterministic game tracks groups of messages and individual
+-competitors. We give explicit truncation bounds and extend the formula by
+-smoothing to pairwise intersecting row supports. When two supports are
+-disjoint, zero-error coding and sphere packing determine the exponent
+-away from the zero-error feedback capacity. At that capacity the remaining
+-case reduces to finite rational linear feasibility tests with a vanishing
+-error bound. On a five-cycle channel, three counts of the same limiting
+-rate give three distinct limiting exponents. The main results have been
+-formalized in Lean.
++meeting that rate at each length. The optimal uniform average and maximal
++conditional error exponents converge to the same limit. For positive channels a deterministic
++game tracks individual competitors and groups of messages. We bound the
++error of truncating this game and extend its formula by smoothing to
++all channels whose row supports intersect pairwise, even if no output
++is common to all rows. When two supports are disjoint, the exponent
++is infinite below the
++zero-error feedback capacity and equals the sphere-packing exponent
++above it. At capacity, zero error persists if the maximum number of
++disjoint rows equals the fractional packing number. Otherwise a sequence
++of finite rational linear feasibility tests determines the exponent
++with a vanishing error bound. The distinction is visible on a five-cycle
++channel. At the same limiting rate $\log(5/2)$, the largest zero-error count, the
++prescribed count and that count multiplied by the blocklength give
++exponents $+\infty$, $\log 32$ and $\log 4$, respectively.
++The main results have been formalized in Lean.
+ \end{abstract}
+ \ifjournalreview
+ \begin{IEEEkeywords}
+--- a/source/sections/02-model.tex
++++ b/source/sections/02-model.tex
+@@ -119,6 +119,10 @@
+ All asymptotic statements are pointwise in the specified channel and
+ rate. In what follows $\KL{P}{Q}$ denotes divergence, with a zero term
+ when $P$ vanishes and value $+\infty$ if $P$ charges a $Q$-null event.
+-Symbols used only in a proof, in particular its error tolerance, its
+-segment length and its auxiliary prices, are local to that proof.
++The constants $C_{\mathrm{crit}}$, $C_{\mathrm{rec}}$ and
++$C_{\mathrm{sm}}$ occur in the critical allocation, the record game
++and the smoothing comparison, respectively. In particular the record
++bound for a perturbed channel uses the minimum entry of that perturbed
++table. The smoothing bound uses the original minimum \emph{positive}
++entry.
+ 
+--- a/source/sections/03-support.tex
++++ b/source/sections/03-support.tex
+@@ -1,7 +1,13 @@
+ \section{Support, lists and the strict interior}\label{sec:support}
+ 
+ This section supplies the ordinary coding and converse bounds used later at
+-the boundary. Write $d=|\X|$, $m=|\Y|$, $w_*=\min_{x,y:W_x(y)>0}W_x(y)$
++the boundary. Feedback has two distinct uses here. When only a few
++candidates remain, two disjoint rows can resolve a list without error.
++When many remain, one must count the candidates after \emph{every}
++possible output. This distinction accounts for the two scales of the
++argument below.
++
++Write $d=|\X|$, $m=|\Y|$, $w_*=\min_{x,y:W_x(y)>0}W_x(y)$
+ and $L=-\log w_*$. A column that is identically zero may be deleted for
+ coding on $W$. Indeed, restrict the code to histories avoiding the column,
+ or extend it arbitrarily on null histories. Its load and its contribution to
+@@ -70,17 +76,17 @@
+ $\pa(n,M)\ge w_*^n/M$ whenever $M>A_n$.
+ 
+ \subsection{A list followed by a final decision}\label{sec:list}
+-For $\rho>0$ put $p=1+\rho$, $s=1/p$. Define
++For $\rho>0$ put $p=1+\rho$, $\xi_\rho=1/p$. Define
+ \ifcompact
+ \begin{equation}\label{eq:gallager}
+ \begin{gathered}
+- Z(\rho)=\min_{U\in\Delta(\X)}\sum_y\left(\sum_x U_x W_x(y)^s\right)^p,\\
++ Z(\rho)=\min_{U\in\Delta(\X)}\sum_y\left(\sum_x U_x W_x(y)^{\xi_\rho}\right)^p,\\
+  G(\rho)=-\log Z(\rho),\qquad G(0)=0 .
+ \end{gathered}
+ \end{equation}
+ \else
+ \begin{equation}\label{eq:gallager}
+- Z(\rho)=\min_{U\in\Delta(\X)}\sum_y\left(\sum_x U_x W_x(y)^s\right)^p,
++ Z(\rho)=\min_{U\in\Delta(\X)}\sum_y\left(\sum_x U_x W_x(y)^{\xi_\rho}\right)^p,
+  \qquad G(\rho)=-\log Z(\rho),\qquad G(0)=0 .
+ \end{equation}
+ \fi
+@@ -108,12 +114,12 @@
+ at each position. List the $k$ most likely messages, breaking ties in a
+ fixed order. Given the transmitted word and an output of likelihood $P>0$,
+ a miss implies that
+-$\sum_{|J|=k}\prod_{j\in J}(P_j/P)^s\ge1$, with $J$ ranging over other
++$\sum_{|J|=k}\prod_{j\in J}(P_j/P)^{\xi_\rho}\ge1$, with $J$ ranging over other
+ messages and $P_j$ their likelihoods. Raise the sum to $\rho/k$.
+ Concavity and independence bound its conditional expectation by
+-$(2M)^\rho P^{-s\rho}(\Ee P_j^s)^\rho$.
++$(2M)^\rho P^{-\xi_\rho\rho}(\Ee P_j^{\xi_\rho})^\rho$.
+ Multiplication by $P$, averaging the true word and summing the outputs
+-give $(2M)^\rho Z(\rho)^b$, since $1-s\rho=s$.
++give $(2M)^\rho Z(\rho)^b$, since $1-\xi_\rho\rho=\xi_\rho$.
+ Fix a codebook with no greater average miss probability and keep the
+ best $M$ messages. Deleting competitors cannot increase a miss probability.
+ \end{proof}
+@@ -152,21 +158,21 @@
+ $\exp[-h(B+\delta)]$ in any length-$h$ continuation.
+ \end{lemma}
+ \begin{proof}
+-For a minimizer $U$ at $\rho>0$, set $m_y=\sum_x U_xW_x(y)^s$,
++For a minimizer $U$ at $\rho>0$, set $m_y=\sum_x U_xW_x(y)^{\xi_\rho}$,
+ $Q_\rho(y)=m_y^p/Z(\rho)$. The directional derivative towards each input
+-vertex gives $\sum_y m_y^{p-1}W_x(y)^s\ge Z(\rho)$, including zero columns.
++vertex gives $\sum_y m_y^{p-1}W_x(y)^{\xi_\rho}\ge Z(\rho)$, including zero columns.
+ Consequently
+ \ifcompact
+ \begin{equation}\label{eq:Qtilt}
+ \begin{gathered}
+- c_x=\sum_y W_x(y)^sQ_\rho(y)^{1-s}\ge Z(\rho)^s,\\
+- V_{\rho,x}(y)=W_x(y)^sQ_\rho(y)^{1-s}/c_x .
++ c_x=\sum_y W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}\ge Z(\rho)^{\xi_\rho},\\
++ V_{\rho,x}(y)=W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}/c_x .
+ \end{gathered}
+ \end{equation}
+ \else
+ \begin{equation}\label{eq:Qtilt}
+- c_x=\sum_y W_x(y)^sQ_\rho(y)^{1-s}\ge Z(\rho)^s,\qquad
+- V_{\rho,x}(y)=W_x(y)^sQ_\rho(y)^{1-s}/c_x .
++ c_x=\sum_y W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}\ge Z(\rho)^{\xi_\rho},\qquad
++ V_{\rho,x}(y)=W_x(y)^{\xi_\rho}Q_\rho(y)^{1-\xi_\rho}/c_x .
+ \end{equation}
+ \fi
+ Writing $d_x=\KL{V_{\rho,x}}{W_x}$, $i_x=\KL{V_{\rho,x}}{Q_\rho}$, we get
+--- a/source/sections/04-multiple.tex
++++ b/source/sections/04-multiple.tex
+@@ -38,14 +38,14 @@
+ $\kappa\lambda_z(U^0)\le1-\delta_0$ for every $z\in Z$.
+ \end{lemma}
+ \begin{proof}
+-In~\eqref{eq:Qtilt}, $c_x\ge\kappa^{-1}\exp[s(\Rs-B)]$.
++In~\eqref{eq:Qtilt}, $c_x\ge\kappa^{-1}\exp[\xi_\rho(\Rs-B)]$.
+ Uniformly in $Q_\rho$, expand $c_x$ as
+ \[
+- Q_\rho(S_x)+s\sum_{y\in S_x}Q_\rho(y)\log\frac{W_x(y)}{Q_\rho(y)}
+- +O(s^2).
++ Q_\rho(S_x)+\xi_\rho\sum_{y\in S_x}Q_\rho(y)\log\frac{W_x(y)}{Q_\rho(y)}
++ +O(\xi_\rho^2).
+ \]
+ This holds even near zero since $v^{1/2}(1+\log^2 v)$ is bounded on
+-$(0,1]$. Take a convergent subsequence as $s\downarrow0$. The limit
++$(0,1]$. Take a convergent subsequence as $\xi_\rho\downarrow0$. The limit
+ $Q_0$ belongs to $\Q$. Average the expansion with any $U\in\Pi$.
+ The constant term is at most $1/\kappa$, so the limiting linear term
+ is at least $(\Rs-B)/\kappa$. Equation~\eqref{eq:cost} gives
+@@ -62,6 +62,7 @@
+ 
+ \subsection{A constant-multiple converse}
+ \begin{theorem}\label{thm:multiple}
++For a finite channel with $r\ge2$ put $B=\Esp(W,\Rs)$.
+ For every $\eps>0$ there exist $S_0,N_0$ such that for all
+ $n\ge N_0$ and $M\ge S_0\kappa^n$,
+ \begin{equation}\label{eq:multiple}
+@@ -88,6 +89,23 @@
+ For all other rows there is strict slack at zero. Decrease $a_0$ so
+ $1-a_0u_\Sigma\ge1/2$. The auxiliary log likelihood relative to $W_x$
+ has uniformly bounded second moment by boundedness of $v\log^2v$.
++\ifshortpaper\else
++
++To see the direction of this perturbation, the primal constraints
++$\kappa\lambda_y(U)\le1$ have multipliers $u_y\ge0$, while the
++normalization $\sum_x U_x=1$ has a free multiplier $v$. The dual
++constraints are $v+\kappa u(S_x)\ge d_x(0)$ with objective $v+u_\Sigma$.
++We may increase $v$ to $B-u_\Sigma$ without losing feasibility.
++When $Q_0(S_x)=1/\kappa$,
++\[
++ \left.\frac{d}{da}\log[\kappa Q_a(S_x)]\right|_{a=0}
++ =\kappa u(S_x)-u_\Sigma\ge d_x(0)-B .
++\]
++The margin $\delta$ absorbs both the first-order remainder
++and the change in $d_x(a)$. Finiteness permits one choice of $a_0$
++for all rows.
++\fi
++
+ 
+ \topic{Choosing predictable prices}
+ Run an arbitrary encoder with uniform messages and rows $V_{a_i,X_i}$.
+@@ -124,6 +142,19 @@
+ \[
+  \Delta T_j\ge\Delta f(Y_j)+(\delta/2)a\,(\text{steps used}).
+ \]
++\ifshortpaper\else
++Indeed let $b$ be the actual number of steps in this block.
++The excess of the predictable cost over $B+2\delta$ is $\Delta Y_j$.
++By~\eqref{eq:sloping} and the bound on $f'$,
++\begin{align*}
++ \Delta T_j&\ge a\Delta Y_j+\delta ab,\\
++ \Delta f(Y_j)&\le a\Delta Y_j+8\theta a|\Delta Y_j|
++              \le a\Delta Y_j+8\theta aC_0 b .
++\end{align*}
++Subtracting gives the claim, including for a truncated last block.
++The unused $\delta ab/2$ will cover the cost of identifying the block
++scale to a reference that cannot see the message.
++\fi
+ 
+ \topic{A reference independent of the message}
+ At each new block the reference draws $l$ with probability $2^{-l-1}$
+--- a/source/sections/05-plan.tex
++++ b/source/sections/05-plan.tex
+@@ -7,17 +7,23 @@
+ We call such a change a jump. A group that has already paid a large
+ deviation cost can finish by list coding. Every other group must fit
+ inside a zero-error code at the end. These observations suggest tracking
+-both a count and a cost. The following choices make this description finite.
++both a count and a cost.
++
++The count answers a question about space in a suffix code. The cost
++answers a different question about how much error probability the
++prefix has already absorbed. On a jump, the test allows a change in
++count but gives no cost credit for that segment. This forces a single
++allocation to work even when the jump time is unknown.
+ 
+ \subsection{Parameters}\label{sec:parameters}
+-Fix a rational $0<e<1/100$ and an integer $C>10+d+m+L+\Rs$.
++Fix a rational $0<e<1/100$ and an integer $C_{\mathrm{crit}}>10+d+m+L+\Rs$.
+ Use rational auxiliary numbers unless an integer is specified.
+ \begin{enumerate}
+ \item Choose $0\le B_-\le B\le B_-+e$ and an integer
+ $S\ge3$ such that~\eqref{eq:multiple} holds with $S_0=S-1$
+ and $\eps=e$ for all sufficiently large lengths.
+ Take $0<a_0\le\alpha$ from~\eqref{eq:alpha}.
+-\item Set $\theta=e/(10C)$, $\ell=\theta\delta_0$, $\lambda=1-\ell$.
++\item Set $\theta=e/(10C_{\mathrm{crit}})$, $\ell=\theta\delta_0$, $\lambda=1-\ell$.
+ Choose
+ \ifcompact
+ \[
+@@ -40,14 +46,14 @@
+ \ifcompact
+ \begin{equation}\label{eq:params}
+ \begin{gathered}
+- 2S\lambda^J\le a_0/4,\quad C(J+1)h\le e,\\
+- \kappa^J S(10C\nu+C^2h)\le ue^2 .
++ 2S\lambda^J\le a_0/4,\quad C_{\mathrm{crit}}(J+1)h\le e,\\
++ \kappa^J S(10C_{\mathrm{crit}}\nu+C_{\mathrm{crit}}^2h)\le ue^2 .
+ \end{gathered}
+ \end{equation}
+ \else
+ \begin{equation}\label{eq:params}
+-  2S\lambda^J\le a_0/4,\quad C(J+1)h\le e,\quad
+-  \kappa^J S(10C\nu+C^2h)\le ue^2 .
++  2S\lambda^J\le a_0/4,\quad C_{\mathrm{crit}}(J+1)h\le e,\quad
++  \kappa^J S(10C_{\mathrm{crit}}\nu+C_{\mathrm{crit}}^2h)\le ue^2 .
+ \end{equation}
+ \fi
+ Choose $J$ first. Then $h$ and $\nu$ may be arbitrarily small.
+@@ -57,15 +63,15 @@
+ Approximate $d(\cdot,Q')$ on $\Ps$ by a rational linear functional
+ $\widehat d_{Q'}$ to within $\nu$. Compactness, continuity, and mixing
+ rational points with one full-support point on $Y_*$ suffice.
+-Let $\mathcal L=[0,C]\cap\nu\mathbb Z$.
++Let $\mathcal L=[0,C_{\mathrm{crit}}]\cap\nu\mathbb Z$.
+ \end{enumerate}
+ All choices exist for each fixed channel. This specification uses
+ enclosures for real quantities. No running-time bound or oracle for
+ deciding whether an arbitrary real entry vanishes is implicit here.
+ 
+ \subsection{Variables and constraints}
+-Test a target $b\in[0,C]\cap e\mathbb Z$. A node at depth $j$ after
+-$l$ jumps carries masses indexed by costs $c\in[0,C]\cap h\nu\mathbb Z$.
++Test a target $b\in[0,C_{\mathrm{crit}}]\cap e\mathbb Z$. A node at depth $j$ after
++$l$ jumps carries masses indexed by costs $c\in[0,C_{\mathrm{crit}}]\cap h\nu\mathbb Z$.
+ At the root $(j,l)=(0,0)$ put mass one at zero. Remove every group for which
+ \begin{equation}\label{eq:exit}
+  c+(1-jh)B_-\ge b.
+@@ -95,6 +101,20 @@
+ contributes zero mass to every successor. The jump child aggregates
+ all $v$ at the original cost $c$ and increases $l$ by one. The
+ ordinary child leaves $l$ unchanged.
++
++\topic{Two allocations with the same mean}
++In the five-cycle use a uniform edge reference and spread each
++input class uniformly over vertices. On either incident edge the copy
++likelihood is $1/32$ of the ordinary likelihood. Thus a portion with
++copy fraction $p$ has cost rate $p\log32$ and jump multiplier $5p/2$.
++Before rounding, $p=2/5$ throughout gives every ordinary survivor
++the increment $h\log4$. Split unit mass instead into $3/5$ using only
++originals and $2/5$ using only copies. The increments are now zero
++and $h\log32$. Both allocations give unit jump mass and the same mean
++ordinary cost. With a required increment strictly between $h\log4$ and $h\log32$,
++only the split permits some mass to exit at the next boundary.
++
++\topic{The finite test}
+ A fixed target determines the exit tests without reference to the
+ unknown masses. The entire finite history tree therefore gives one
+ rational linear feasibility test. Real and rational feasibility agree
+@@ -104,7 +124,7 @@
+ nonempty interval with rational finite endpoints contains a rational
+ choice, also if one or both ends are unbounded. Define
+ \begin{equation}\label{eq:Pe}
+- P_e=\max\{b\in[0,C]\cap e\mathbb Z:\text{the test is feasible}\}.
++ P_e=\max\{b\in[0,C_{\mathrm{crit}}]\cap e\mathbb Z:\text{the test is feasible}\}.
+ \end{equation}
+ Zero is feasible. The notation suppresses all other parameter choices.
+ Groups may carry distinct labels even at equal costs by splitting
+@@ -120,7 +140,10 @@
+ \end{equation}
+ 
+ \begin{theorem}[Critical approximation]\label{thm:critical}
+-With $M_n=\ceil{\kappa^n}$, every admissible set of parameters gives
++Let $W$ be a finite channel with $2\le r<\kappa$, and put
++$M_n=\ceil{\kappa^n}$. For every rational $0<e<1/100$ and every
++choice satisfying \secref{sec:parameters}, the target $P_e$
++in~\eqref{eq:Pe} satisfies
+ \begin{equation}\label{eq:sandwich}
+  P_e-4e\le\liminf_n\Em(M_n)\le\limsup_n\Ea(M_n)\le P_e+10e .
+ \end{equation}
+--- a/source/sections/06-extraction.tex
++++ b/source/sections/06-extraction.tex
+@@ -6,6 +6,12 @@
+ The finite test is fixed as $n$ increases. Each history of the test
+ specifies a separate experiment. Masses of different experiments are
+ never added.
++
++The difficulty is to extract one allocation from histories belonging
++to different messages. We first count the messages with small
++conditional error at a common prefix. We can then discard exceptional
++histories under an auxiliary output law without losing appreciable
++mass under the message-dependent laws.
+ 
+ \subsection{Two comparisons for surviving mass}
+ At depth $j$ let $q=n-t_j$. An auxiliary history $a$ records the output
+@@ -18,15 +24,23 @@
+ \begin{align}
+  \mu_i(a)&\le \kappa^{-q}P(a),\label{eq:massref}\\
+  \mu_i(a)&\le\frac{\pi(a)}{M_n}W_i(y^{t_j})
+-   \exp\{n[c+4jh\nu+lhC+o(1)]\}.\label{eq:massreal}
++   \exp\{n[c+4jh\nu+lhC_{\mathrm{crit}}+o(1)]\}.\label{eq:massreal}
+ \end{align}
+ Both hold with mass $1/M_n$ at the root. During an extension one may
+-use the old cost and add $hC+o(1)$ inside the brackets.
++use the old cost and add $hC_{\mathrm{crit}}+o(1)$ inside the brackets.
+ 
++\begin{lemma}[Transferring small sets]\label{lem:mass}
++Under~\eqref{eq:massref}--\eqref{eq:massreal}, after exits and up to
++the next cost update, a history event $F$ carries active mass at most
++$SP(F)+o(1)$. A set of pairs selected using both $i$ and $a$ has
++mass at most $S\tau+o(1)$ if each selected weight is at most
++$\tau\kappa^{-q}P(a)$, where $0\le\tau\le1$.
++\end{lemma}
++\begin{proof}
+ After the exit test, an old cost satisfies, throughout the next segment
+ with $q$ now the current residual length,
+ \[
+- c+4jh\nu+(l+1)hC+(q/n)(B+e)\le b+4e+o(1)
++ c+4jh\nu+(l+1)hC_{\mathrm{crit}}+(q/n)(B+e)\le b+4e+o(1)
+ \]
+ by~\eqref{eq:params} and $B+e-B_-\le2e$. Write $p_i(y^{n-q})$ for
+ the true conditional error of the residual code. Pairs with
+@@ -35,16 +49,36 @@
+ $\exp[q(B+e)]p_i$ and sum. For fixed forced locations, the real
+ prefix sum is bounded by the original error. Averaging over locations
+ introduces no factor for their number.
++\ifshortpaper\else
++
++For the calculation let $E_q$ be the set of pairs with large residual
++error and write $y$ for a prefix of length $n-q$. Conditional on a
++tuple $\mathbf t$ of forced positions, the labels of surviving pairs
++are determined by the message and the prefix. In particular no pair
++occurs twice within this one experiment. Writing $P_{\rm err}$ for the
++original uniform average error, we obtain
++\begin{align*}
++ \sum_{(i,a)\in E_q}\mu_i(a)
++ &\le e^{n(b+4e+o(1))}
++   \sum_{\mathbf t}\pi(\mathbf t)\frac1{M_n}
++       \sum_{i,y}W_i(y)p_i(y)\\
++ &=e^{n(b+4e+o(1))}P_{\rm err}
++ \le e^{-n(4e-o(1))}.
++\end{align*}
++The first line enlarges the nonnegative inner sum to all prefixes
++and messages, including those absent in the auxiliary experiment.
++This is why deleting exceptional pairs does not change the estimate.
++\fi
+ 
+ At each prefix fewer than $(S-1)\kappa^q+1$ messages have smaller
+ conditional error, by restricting the residual code to those messages
+ and applying~\thmref{thm:multiple}. Here $q\ge k\to\infty$.
+-Consequently the total active mass is at most $S+o(1)$. Two useful
+-variants follow from the same counting argument. A history event $F$
+-has active mass at most $SP(F)+o(1)$. Pairs whose individual weights
+-are at most $\tau\kappa^{-q}P(a)$, even if selected using $i$, have
+-active mass at most $S\tau+o(1)$ for $0\le\tau\le1$.
+-These bounds apply up to the end of an extension before updating costs.
++Multiply this count by $\kappa^{-q}P(a)$ and sum over $a\in F$ for
++the first bound. For the second, multiply by $\tau\kappa^{-q}P(a)$
++and sum over all histories. Add back the negligible mass of pairs
++with larger conditional error in each case.
++\end{proof}
++In particular the total active mass is at most $S+o(1)$.
+ 
+ \subsection{The ordinary experiment}
+ Fix a requested $Q\in\mathcal N$ and let $N=t_{j+1}-t_j$.
+@@ -71,7 +105,7 @@
+  \sum_x\widehat U_x\log(\kappa Q(S_x))=o(1).
+ \end{equation}
+ \fi
+-For the first assertion use the reference event bound and the law
++For the first assertion use \lemref{lem:mass} and the law
+ of large numbers. For the second, condition on the old pair. The
+ differences of joint indicators from their conditional expectations
+ are bounded martingale differences. A coordinate tolerance $N^{-1/4}$
+@@ -83,6 +117,20 @@
+ Every limit input law in~\eqref{eq:empirical} uses only rows with
+ $Q(S_x)=1/\kappa$ and produces $Q$ under the auxiliary transitions.
+ Since $Q$ is positive on $Y_*$, the law belongs to $\Ps$.
++\ifshortpaper\else
++In detail, write $U_\infty$ for a subsequential limit.
++The last relation of~\eqref{eq:empirical} integrates a nonnegative
++function to zero. Thus every row of positive $U_\infty$-mass is tight.
++The first two relations now give, for $y\in Y_*$,
++\[
++ Q_y=\sum_x U_{\infty,x} V_{Q,x}(y)
++     =\kappa Q_y\sum_{x:y\in S_x}U_{\infty,x}.
++\]
++Division by $Q_y$ is justified precisely because the net was chosen
++positive on the whole active set. If the distance to $\Ps$ did not
++tend to zero uniformly, a sequence of good paths at distance bounded
++away from zero would have a limit contradicting this equality.
++\fi
+ Thus a nearest $U'\in\Ps$ differs from $\widehat U$ by $o(1)$ uniformly,
+ by compactness. On these paths the mean log likelihood ratio of
+ $V_{Q,x}$ to $W_x$ is $d(U',Q)+o(1)$, since the net is finite.
+@@ -113,6 +161,20 @@
+ \]
+ In particular the forced experiment need not reproduce the empirical
+ type that would have followed an ordinary output.
++\ifshortpaper\else
++
++To see the order of averaging, denote the undeleted ordinary measure
++restricted to old cost $c$ by $\mu_c$. Let $X_s$ be the input on that
++path at the $s$th use of the segment. The forced contribution is
++\[
++ \frac{\kappa}{N}\sum_{s=1}^N\int\ind_{\{z\in S_{X_s}\}}\,d\mu_c
++ =\kappa\int\sum_x\widehat U_x\ind_{\{z\in S_x\}}\,d\mu_c.
++\]
++On the left only the input at a single time is probed. The full
++ordinary type appears only after the sum over $s$ has been taken.
++In particular one cannot first condition on a future ordinary cost
++level $v$ and then force an output using that conditional distribution.
++\fi
+ 
+ \subsection{The terminal test}
+ If $j=H$ and $l<J$, residual length is $k$ and surviving costs are
+@@ -126,7 +188,9 @@
+ tests use fixed labels, so all limiting constraints hold exactly.
+ 
+ Finally $A_n<\kappa^n$ gives $\pa(n,M_n)\ge w_*^n/M_n$ and hence a
+-limsup at most $L+\Rs<C$. If it exceeded $P_e+10e$, the preceding
+-argument at $b=P_e+e$ would contradict maximality. This proves the
+-right inequality of~\eqref{eq:sandwich}.
++limsup at most $L+\Rs<C_{\mathrm{crit}}$. If that limsup exceeded $P_e+10e$, then
++$b=P_e+e$ would lie on the target grid since $b<P_e+10e<C_{\mathrm{crit}}$.
++Infinitely often the exponent would exceed $b+8e=P_e+9e$.
++Feasibility at $b$ would contradict the definition of $P_e$,
++proving the right inequality of~\eqref{eq:sandwich}.
+ 
+--- a/source/sections/07-integers.tex
++++ b/source/sections/07-integers.tex
+@@ -61,7 +61,10 @@
+ Each further increase is at most $d\kappa^{-k}$. This proves the jump
+ claim for small enough $\gamma$.
+ 
+-Consider an ordinary segment with the batch still present. Taking logs
++Consider an ordinary segment with the batch still present. Then
++$s_0\ge a$, since a smaller batch would have been transferred immediately.
++Each account started at least at $\eta a/(4d)$ and ends at most at
++$(1+\eta)M$. Taking logs
+ in the account update and using $\log(1+v)\ge v-2v^2$ for $|v|\le1/2$
+ gives, for each $x$,
+ \[
+--- a/source/sections/08-information.tex
++++ b/source/sections/08-information.tex
+@@ -29,12 +29,21 @@
+ Labels with no actual messages may retain their planned weights.
+ 
+ \subsection{One mixture for all labels}
+-Choose a common probability vector $\gamma$ on $\mathcal N$ and denote
+-the resulting averages by $P_i,a_i$. It can be chosen so that
++A large deficit $z_i$ makes one unit of additional cost more valuable
++to label $i$. Weighting by $w_i z_i$ lets one control the first-order
++change of the total squared deficit without imposing a separate
++constraint on every label.
++
++\begin{lemma}[A simultaneous choice]\label{lem:mixture}
++There is a common probability vector $\gamma$ on $\mathcal N$,
++chosen before the segment, whose averages $P_i,a_i$ of $P_i(Q'),a_i(Q')$
++satisfy
+ \begin{equation}\label{eq:approach}
+  \sum_i w_i z_i[a_i-d(P_i,Q)]\le4\nu\sum_i w_i z_i
+  \qquad\text{for every }Q\in\Q .
+ \end{equation}
++\end{lemma}
++\begin{proof}
+ For each fixed $Q$, a point mass at a nearest net point in the cost
+ criterion suffices by the $3\nu$ flow error and $\nu$ net error.
+ For a simultaneous choice, form the vector indexed by $Q'$ of the
+@@ -43,6 +52,22 @@
+ disjoint from the open positive orthant. A separating normal is
+ nonnegative and can be normalized to give $\gamma$. This is where
+ convexity in the \emph{output} law is needed.
++\ifshortpaper\else
++
++For clarity, the coordinate at a fixed $Q'$ is
++\[
++ b_{Q'}(Q)=\sum_i w_i z_i
++      [a_i(Q')-d(P_i(Q'),Q)-4\nu].
++\]
++For every $Q$ at least one coordinate is nonpositive. This suffices
++for separation from the open positive orthant, even if no single
++coordinate works on all of $\Q$. Adding the nonpositive orthant
++forces a separating normal to have nonnegative entries. Its value
++on the open positive orthant has infimum zero. After normalization,
++$\sum_{Q'}\gamma_{Q'}b_{Q'}(Q)\le0$ simultaneously for every $Q$.
++Affinity in $P_i$ then gives precisely~\eqref{eq:approach}.
++\fi
++\end{proof}
+ 
+ The input target actually used in \lemref{lem:integer} is
+ $\bar P_i=(1-\theta)P_i+\theta U^0$. The small change in divergence
+@@ -57,15 +82,30 @@
+ $(x+y)_+^2\le x_+^2+2x_+y+y^2$ and~\eqref{eq:approach} give,
+ before exits,
+ \begin{equation}\label{eq:Fordinary}
+- F'\le F+8CSh\nu+C^2Sh^2 .
++ F'\le F+8C_{\mathrm{crit}}Sh\nu+C_{\mathrm{crit}}^2Sh^2 .
+ \end{equation}
++\ifshortpaper\else
++Here the mixed term involves the deficit at the \emph{start}
++of the segment. Write $d_i=d(P_i,Q^\circ)$ and
++$\sigma_{ivQ'}=w_i\gamma_{Q'}p_{iv}(Q')$. Then
++\begin{align*}
++ F'&=\sum_{i,v,Q'}\sigma_{ivQ'}
++           [c_i-g_i+h(v-d_i)]_+^2\\
++ &\le F+2h\sum_i w_i z_i(a_i-d_i)
++       +h^2\sum_{i,v,Q'}\sigma_{ivQ'}(v-d_i)^2\\
++ &\le F+8\nu h\sum_i w_i z_i+C_{\mathrm{crit}}^2 h^2\sum_iw_i .
++\end{align*}
++Now $0\le z_i\le c_i\le C_{\mathrm{crit}}$ and $\sum_iw_i\le S$.
++This estimate allows individual promises to be missed, provided the
++total weight of the large misses is small at exit.
++\fi
+ 
+ \subsection{A jump can follow an ordinary continuation}
+ For a first noncore output $z$ in the segment, split each node weight
+ times $\gamma_{Q'}$ again. Send fraction $(1-\theta)/\lambda$ to its
+ $z$ successor and fraction $\theta(1-\delta_0)/\lambda$ to its ordinary
+ successor. These sum to one. Use each successor's planned costs, and set
+-$g'=g_i+hC$ for both. This credit will be fully deducted in the real
++$g'=g_i+hC_{\mathrm{crit}}$ for both. This credit will be fully deducted in the real
+ cost calculation. Thus $z'\le z_i$ for each child deficit and $F'\le\kappa F$.
+ For the set $\mathcal I(i)$ of children of a label, before exits,
+ \begin{equation}\label{eq:jumpweight}
+@@ -77,18 +117,42 @@
+ $U^0$ part of the input. On the ordinary experiment the child masses
+ sum to $w_i$. A planned path makes at most as many jumps as the observed
+ path, so continuations exist until the $J$th observed jump.
++\ifshortpaper\else
++
++Discarding the ordinary continuation at an observed jump would
++generally leave too little capacity. The required mass per unit
++of the parent is
++\[
++ \kappa\lambda_z(\bar P_i)
++   =(1-\theta)\kappa\lambda_z(P_i)+
++       \theta\kappa\lambda_z(U^0).
++\]
++The first term is supplied by the jump continuation. The second can
++be positive even though $U^0$ has strict slack. It is bounded by the
++ordinary allocation's contribution $\theta(1-\delta_0)$, exactly
++the extra term in~\eqref{eq:jumpweight}.
++\fi
+ 
+ \subsection{Charging exits once}
+-Keep the sum of $F$ on active labels and all previously removed
+-contributions to $F$. Exits do not change this sum. Ordinary steps
+-increase it by at most the increment in~\eqref{eq:Fordinary}, and
+-each jump increases it by at most a factor $\kappa$. Hence along every
+-history stopped on or before its $J$th jump,
++\begin{lemma}[Total deficit at exit]\label{lem:exitdeficit}
++Along any history stopped on or before its $J$th jump, the rule
++of \lemref{lem:mixture} gives
+ \begin{equation}\label{eq:badexit}
+  \sum_{\text{exits }i} w_i(c_i-g_i)_+^2
+- \le\kappa^J S(8C\nu+C^2h)\le ue^2 .
++ \le\kappa^J S(8C_{\mathrm{crit}}\nu+C_{\mathrm{crit}}^2h)\le ue^2 .
+ \end{equation}
+-The total weight leaving with deficit greater than $e$ is at most $u$.
+-This is one bound over the entire path. The mixture describes how to
++In particular the total weight leaving with deficit greater than $e$
++is at most $u$.
++\end{lemma}
++\begin{proof}
++Add to $F$ the accumulated squares already removed at exit. An exit
++leaves this sum unchanged. Each ordinary step adds at most the
++increment in~\eqref{eq:Fordinary}. Each jump multiplies the sum by
++at most $\kappa$, since the removed contributions are nonnegative.
++There are at most $H$ ordinary steps, $Hh=1$, and the initial deficit
++is zero. This gives~\eqref{eq:badexit} by~\eqref{eq:params}. A label
++with deficit greater than $e$ contributes more than $w_i e^2$.
++\end{proof}
++The mixture describes how to
+ assign disjoint parts of a batch and requires no shared random seed.
+ 
+--- a/source/sections/09-recovery.tex
++++ b/source/sections/09-recovery.tex
+@@ -8,7 +8,9 @@
+ message is tracked, in reserve, protected, or working on a list code
+ after exit. These are separate input rules on disjoint sets of messages.
+ The public prefix determines all sets and rules, even though the decoder
+-does not know the true set.
++does not know the true set. Two bounds are needed. The number of
++candidates at the start of the suffix must fit on every history. The
++probability of missing that set must be small for every message.
+ 
+ \subsection{Fitting the survivors into integer slots}
+ After $j$ segments, $l$ of which had at least one jump output, put
+@@ -40,20 +42,52 @@
+ errors sum to less than $u/2$. Integer slot losses and protection
+ rounding together are $O((n+1)\kappa^{-k})$ with the test fixed.
+ All these exceptions therefore use at most $u$ for large $n$.
++\ifshortpaper\else
++
++More explicitly, let $N_*$ bound the number of calls to
++\lemref{lem:integer} along any one history and $N_{\rm ch}$ the total
++number of child capacities rounded on it. The normalized occupancy
++reserved for these exceptions is at most
++\[
++ 2\kappa^{-n}+2N_*\tau+(N_{\rm ch}+nd)\kappa^{-k}.
++\]
++The first term covers the root rounding. The two contributions per
++call allow the exceptional set and the additive jump error.
++A slot rounded with $q'\ge k$ uses left loses less than $\kappa^{-q'}$.
++Once protected, the batch can increase only through its own rounding.
++The bounds $N_*,N_{\rm ch}$ depend on the finite test and can be fixed
++before choosing $\tau$ and then $n$. There is no sum over all output
++histories.
++\fi
+ 
+ \subsection{What the cost pays for}
+ For a message path let $I=\sum_{s<j}(t_{s+1}-t_s)I_W(\zeta_s)/n$,
+ where $\zeta_s$ is the actual joint type in segment $s$.
+ An ordinary segment contributes a divergence at least
+ $d(P_i,Q^\circ)-e/2-\theta L$, by affinity. A jump segment contributes
+-at least zero and credits $hC$ to $g$. Since $JhC\le e$ and boundary
++at least zero and credits $hC_{\mathrm{crit}}$ to $g$. Since $JhC_{\mathrm{crit}}\le e$ and boundary
+ rounding costs $o(1)$, every tracked member has $I\ge g-2e-o(1)$.
+-At exit, protect labels with $c-g>e$. By~\eqref{eq:badexit} this costs
++At exit, protect labels with $c-g>e$. By \lemref{lem:exitdeficit} this costs
+ at most $2u$ in normalized size over all exits along a history. All
+ other exits, with $q$ uses left, satisfy
+ \begin{equation}\label{eq:exitcost}
+  I+(q/n)B_-\ge b-3e-o(1).
+ \end{equation}
++\ifshortpaper\else
++To verify the losses, split the completed segments into ordinary
++ones $\mathcal O$ and jump segments $\mathcal J$. Boundary rounding
++and the reserved suffix change the total normalized lengths by $o(1)$.
++Each member of the label therefore satisfies
++\begin{align*}
++ g-I
++ &\le\sum_{s\in\mathcal O}h(e/2+\theta L)
++    +\sum_{s\in\mathcal J}hC_{\mathrm{crit}}+o(1)\\
++ &\le e/2+e/10+e+o(1)\le2e+o(1),\\
++ I+(q/n)B_-&\ge c+(1-jh)B_--(c-g)-(g-I)-o(1).
++\end{align*}
++At a normal exit $c-g\le e$. The additional loss in the list estimate
++below will be at most $e$ on the full block scale.
++\fi
+ 
+ Combine these ordinary exits at each boundary and prefix. There are at
+ most $C_1\kappa^q$ members, where $C_1=2\kappa S+3$ since the previous
+@@ -79,6 +113,12 @@
+ message has been retained. At most $H+1$ lists need to be resolved.
+ 
+ \subsection{Why the last code always fits}
++\begin{lemma}[Capacity of the common suffix]\label{lem:suffix}
++For all sufficiently large $n$, on every prefix of length $n-k$,
++the union of the protected messages and the exit lists has at most
++$A_k$ elements.
++\end{lemma}
++\begin{proof}
+ Use \lemref{lem:integer} also on the reserve with a fixed
+ $P^*\in\Ps$ attaining $\min_Q d(P^*,Q)=B_*$. Without a jump, its
+ unprotected survivors have $I\ge B_*-e/2-o(1)\ge b-2e-o(1)$.
+@@ -101,10 +141,20 @@
+ The first two are at most $\alpha-\omega\alpha+6u$ and
+ $\alpha-\ell\alpha+2\kappa\omega+6u$. All three are strictly below
+ $\alpha$ by the parameter choices. Without the reserve the first
+-case would lack its strict margin. For large $n$ we can even add
++case would lack its strict margin.
++\ifshortpaper\else
++In the first case the slack is at least $\omega\alpha-6u>0$,
++using $100u<\omega a_0$. In the second it is at least
++$\ell\alpha-2\kappa\omega-6u>0$, since $100\kappa\omega<\ell a_0$.
++In the third, $a_0/4+2\kappa\omega+3u<a_0$.
++All margins are fixed before the last blocklength limit.
++\fi For large $n$ we can even add
+ $(H+1)K_0/\kappa^k$ and stay below $\alpha$. Thus the union of
+-protected messages and all lists has at most $A_k$ members. Both
+-parties can enumerate it. Use a zero-error code for the position of
++protected messages and all lists has at most $A_k$ members, by
++$A_k/\kappa^k\ge\alpha$.
++\end{proof}
++Both parties can enumerate the union in \lemref{lem:suffix}. Use
++a zero-error code for the position of
+ the true message in the union, and arbitrary inputs if absent.
+ 
+ \subsection{A bound for each message}
+--- a/source/sections/10-records.tex
++++ b/source/sections/10-records.tex
+@@ -15,7 +15,11 @@
+ Indeed each child can optimize its own continuation. The initial
+ normalizing factor $1/M_n$ accounts for $R_n$. Our aim is to replace
+ the exponentially many coordinates by boundedly many records for a
+-prescribed accuracy.
++prescribed accuracy. A lone exceptional score and a collection of
++moderate scores affect the tail differently. The game keeps individual
++scores for the first possibility and a score together with a count
++for the second. Its response variable $b$ measures how much log count
++a group gives up to follow a better-scoring subcollection.
+ 
+ \subsection{State and order of play}
+ A group $(x,r')$ stores a score and a nonnegative log count, both on the
+@@ -105,7 +109,8 @@
+ types and strictly positive step lengths.
+ 
+ \begin{theorem}[Positive-channel formula]\label{thm:positive}
+-For the sequences above, both optimal exponents converge to
++Let $W$ be a strictly positive finite channel. If $M_n\to\infty$
++and $n^{-1}\log M_n\to R\ge0$, both optimal exponents converge to
+ \ifcompact
+ \begin{equation}\label{eq:recordvalue}
+ \begin{gathered}
+@@ -123,22 +128,22 @@
+ \fi
+ The $v_K$ are nondecreasing. For $0<\eta\le1/16$ set
+ \begin{gather}
+- C=2+L+R+d+m,\quad \mu=\eta^4/64,\quad\beta=\mu\eta^2/16,\notag\\
+- J=\ceil{(1+L)/\mu},\qquad K_0=1+J+\ceil{4C/\beta}.\label{eq:recordpars}
++ C_{\mathrm{rec}}=2+L+R+d+m,\quad \mu=\eta^4/64,\quad\beta=\mu\eta^2/16,\notag\\
++ J=\ceil{(1+L)/\mu},\qquad K_0=1+J+\ceil{4C_{\mathrm{rec}}/\beta}.\label{eq:recordpars}
+ \end{gather}
+ Then
+ \ifcompact
+ \begin{align}
+- \Eg(W,R)&\ge R-V_{K,D}(R)-L/D-100C^2\eta\label{eq:lowergame}\\
++ \Eg(W,R)&\ge R-V_{K,D}(R)-L/D-100C_{\mathrm{rec}}^2\eta\label{eq:lowergame}\\
+  &\hspace{22mm}\text{for }K\ge K_0,\notag\\
+- \Eg(W,R)&\le R-V_{K,D}(R)+100C^2\eta\label{eq:uppergame}\\
+- &\hspace{7mm}\text{for }D\ge64C^2\eta^{-6}\log(2KD).\notag
+-\end{align}
+-\else
+-\begin{align}
+- \Eg(W,R)&\ge R-V_{K,D}(R)-L/D-100C^2\eta &&(K\ge K_0),\label{eq:lowergame}\\
+- \Eg(W,R)&\le R-V_{K,D}(R)+100C^2\eta
+- &&(D\ge64C^2\eta^{-6}\log(2KD)).\label{eq:uppergame}
++ \Eg(W,R)&\le R-V_{K,D}(R)+100C_{\mathrm{rec}}^2\eta\label{eq:uppergame}\\
++ &\hspace{7mm}\text{for }D\ge64C_{\mathrm{rec}}^2\eta^{-6}\log(2KD).\notag
++\end{align}
++\else
++\begin{align}
++ \Eg(W,R)&\ge R-V_{K,D}(R)-L/D-100C_{\mathrm{rec}}^2\eta &&(K\ge K_0),\label{eq:lowergame}\\
++ \Eg(W,R)&\le R-V_{K,D}(R)+100C_{\mathrm{rec}}^2\eta
++ &&(D\ge64C_{\mathrm{rec}}^2\eta^{-6}\log(2KD)).\label{eq:uppergame}
+ \end{align}
+ \fi
+ \end{theorem}
+--- a/source/sections/11-achieve.tex
++++ b/source/sections/11-achieve.tex
+@@ -3,7 +3,7 @@
+ Fix the parameters of~\eqref{eq:recordpars} and $K\ge K_0$. Here $D=n$
+ and $h=1/n$. We prove
+ \begin{equation}\label{eq:CV}
+- \limsup_n[U_n-V_{K,n}(R)]\le100C^2\eta .
++ \limsup_n[U_n-V_{K,n}(R)]\le100C_{\mathrm{rec}}^2\eta .
+ \end{equation}
+ The comparison is between arbitrary reachable states at the same time.
+ They need not arise from a common output sequence.
+@@ -33,6 +33,16 @@
+  \label{eq:Phi}
+ \end{align}
+ Products at zero use continuous extension. The outer choices are finite.
++\ifshortpaper\else
++
++The order of the two optimizations in~\eqref{eq:Phi} has a purpose.
++The matching must work for every reweighting of the real messages,
++including the one induced by the next output. The spread charge
++controls variation within a group, and the individual charge limits
++how many positions must be extracted. The two negative squares will
++absorb changes in group masses and individual masses separately.
++No part of this matching is an extra observation made by the encoder.
++\fi
+ For group coordinates $D_i(u)=u f_i(-h\log u)$,
+ \begin{equation}\label{eq:Dderiv}
+  D_i'=f_i-hf_i',\qquad -uD_i''/h=f_i'-hf_i''\ge1/2
+@@ -56,16 +66,46 @@
+ \begin{equation}\label{eq:Phiend}
+  g_n(X)-g(Y)\le\Phi(X,Y)+6\eta+2\mu.
+ \end{equation}
+-
+-In a backward comparison we need only states with $\Phi<2C$.
++\ifshortpaper\else
++For the entropy step, let $\mathcal R$ be the retained set and
++$p_i=e^{nX_i}/\sum_{k\in\mathcal R}e^{nX_k}$ on $\mathcal R$. With $u=p(I)$ the
++contribution omitted from the individual positions is bounded by
++\[
++ \sum_{i\in I}p_i s_i
++ \le h u\log(|I|/u)
++ \le h\log |I|+h/e \qquad (u>0),
++\]
++where $e$ here is the base of natural logarithms. When $u=0$ the
++contribution is zero. The normalized log sum on $\mathcal R$ equals
++$\sum_i p_i(X_i+s_i)$, so the entropy bound and the two penalties give
++\begin{align*}
++ g_n(X)-g(Y)
++ &\le \sum_i p_i(X_i+s_i)-g(Y)\\
++ &\le B_{\mathcal A}(p)+6\eta+2\mu+\beta|I|.
++\end{align*}
++This holds for each matching, even when the removed index was not
++the most likely real message. Maximizing in $p$ and adding the
++nonnegative spread charge permit minimization over matchings.
++\fi
++
++In a backward comparison we need only states with $\Phi<2C_{\mathrm{rec}}$.
+ Otherwise the real remaining value is at most $R_n$ and the game
+-value at least $-L$. Testing a point mass gives
+-$\max_p B_{\mathcal A}\ge-L-R-6\eta-2\mu$, whence $|I|\le4C/\beta$.
++value at least $-L$. On reachable states $X_i\ge-L$, every partner
++score is nonpositive and $r_G\le R$. Since $\psi(-r_G)=-r_G$,
++testing a point mass in any of the three cases gives
++$\max_p B_{\mathcal A}\ge-L-R-6\eta-2\mu$, whence $|I|\le4C_{\mathrm{rec}}/\beta$.
+ The game can realize the optimal matching, keeping one group per matched
+ group and one extra if needed. This uses at most $K_0$ positions.
+ 
+ \subsection{Three properties of an optimal matching}
+-First, $\omega\le\eta^3/4$. Keep the individuals fixed and bin the
++\begin{lemma}[Spread and individual weights]\label{lem:weights}
++For large $n$ an optimal matching has $\omega\le\eta^3/4$.
++In each large group all prices are within a factor $e^\eta$ of their
++minimum $q_G$. If $q_G>1$ then $p_i\le e^{-n\sigma}$ there.
++In every small group $p_i<\eta$.
++\end{lemma}
++\begin{proof}
++\emph{Spread.} Keep the individuals fixed and bin the
+ other scores in intervals of width $\mu$. In each bin use the partner
+ of the largest intersection with an old group. There are at most $J$
+ bins. For any new trial probability redistribute each bin mass $u$
+@@ -77,7 +117,7 @@
+ $2\mu$. Optimality yields $\eta(\omega-\mu)\le3\mu+Ph\log J\le4\mu$,
+ as asserted.
+ 
+-Second, in a large group, stationarity and~\eqref{eq:Dderiv} give
++\emph{Large groups.} In a large group, stationarity and~\eqref{eq:Dderiv} give
+ \[
+  |\psi(s_i-r_G)-\psi(s_j-r_G)|
+  \le\omega+Ph+2\mu\le\eta\sigma .
+@@ -85,8 +125,21 @@
+ With $q_G=\min_{i\in G}\psi'(s_i-r_G)$ the derivatives thus lie between
+ $q_G$ and $e^\eta q_G$ by~\eqref{eq:pricechange}. If $q_G>1$ every
+ $p_i\le e^{-n\sigma}$.
+-
+-Third, every small-group coordinate has $p_i<\eta$. Otherwise match
++\ifshortpaper\else
++To make the cancellation explicit, the first variation along
++$\delta_i-\delta_j$ vanishes for $i,j$ in the same group because
++both coordinates are positive. Writing $q_i=\psi'(s_i-r_G)$,
++the two stationarity equations have difference
++\[
++ \psi(s_i-r_G)-\psi(s_j-r_G)
++  =X_j-X_i+h(q_i-q_j)+2\mu(p_i-p_j).
++\]
++The common partner score and the group penalty cancel. This is why
++a bound on the spread of the real scores controls the ratio of
++prices, even if the individual probabilities have very different sizes.
++\fi
++
++\emph{Small groups.} Suppose instead that $p_i\ge\eta$ in such a group. Match
+ that index individually to an extraction from its partner. Spread
+ does not increase. At any trial $v$ the total increase is bounded by
+ $\beta+(2\mu-3\eta)v_i$. The old objective at $v$ is below its maximum
+@@ -95,6 +148,7 @@
+ $\beta-\mu\eta^2/4<0$ bounds the net change relative to the maximum.
+ This contradicts optimality. The temporary freedom to extract arbitrarily
+ many singletons in~\eqref{eq:Phi} is useful here.
++\end{proof}
+ 
+ \subsection{A uniform one-step estimate}
+ Write $hl_i$ for the actual score moves. After the prescribed
+@@ -131,16 +185,39 @@
+ The middle term is at most $(e^\eta-1)Lh$, since $q_Gb\le L$.
+ The change of $hf_i'$ is at most $P^2Lh^2/\sigma$, multiplied by
+ $|v_i-p_i|$ whose sum is at most two. Other changes are linear.
++\ifshortpaper\else
++
++For details, denote the inner objective by $B$ and its updated version,
++with the cutoff upper bound, by $B^+$. For $v$ in the simplex,
++$\nabla B(p)\cdot(v-p)\le0$ with one-sided derivatives on zero
++individual coordinates. Holding the old matching fixed, write
++$\delta f_i=f_i^+(s_i)-f_i(s_i)$ and similarly $\delta f_i'$.
++For an individual these mean a constant displacement and zero derivative
++change, including at $p_i=0$. The contribution of coordinate $i$ from
++the two tangents, after removing the old first variation, is exactly
++\[
++ h v_i l_i + p_i\delta f_i+
++   (\delta f_i-h\delta f_i')(v_i-p_i)-d_i(v_i,p_i).
++\]
++The two terms containing $\delta f_i$ combine to $v_i\delta f_i$.
++Expanding the negative squares gives the exact remaining terms
++$-\mu\sum_G(\lambda'_G-\lambda_G)^2-\mu\sum_i(v_i-p_i)^2$.
++The linear estimate thus holds uniformly in the new trial vector,
++as required to take the new maximum.
++\fi
+ 
+ Set $\widehat q_G=q_G-\eta$ on large groups and $P$ on small ones.
+ Define
+ \[
+  A_G=\widehat q_G\log\sum_{i\in G}(p_i/\lambda_G)e^{l_i/\widehat q_G}.
+ \]
+-We claim
++\begin{lemma}[A group log mean]\label{lem:logmean}
++For every trial vector $v$, each group satisfies
+ \begin{equation}\label{eq:localentropy}
+  \sum_{i\in G}\{hv_i l_i-d_i(v_i,p_i)\}\le h\lambda'_G A_G.
+ \end{equation}
++\end{lemma}
++\begin{proof}
+ For $a=l_i-A_G$ maximize $hza-d_i(z,p_i)$ on $[0,1]$.
+ By integrating~\eqref{eq:Dderiv}, its maximizer satisfies
+ $|\log(z/p_i)|\le2|a|\le2L$, also at the upper endpoint.
+@@ -152,19 +229,38 @@
+ The supremum is thus at most $h\widehat q_G p_i(e^{a/\widehat q_G}-1)$.
+ Summing cancels the exponential terms against the constants, proving
+ \eqref{eq:localentropy}.
+-
++\end{proof}
++\ifshortpaper\else
++
++The cancellation in \lemref{lem:logmean} can also be read directly
++from the definition of the log mean. At each positive group mass,
++\[
++ \sum_{i\in G}p_i\left(e^{(l_i-A_G)/\widehat q_G}-1\right)
++ =e^{-A_G/\widehat q_G}\sum_{i\in G}p_i e^{l_i/\widehat q_G}
++    -\lambda_G=0 .
++\]
++The curvature bound was needed only up to the maximizing scalar
++coordinate. Extending that stronger bound to the whole simplex
++would require control of prices far from the old optimizer.
++\fi
++
++Apply \lemref{lem:logmean} to~\eqref{eq:variation}.
+ Use $hL|t|-\mu t^2\le h^2L^2/(4\mu)$ at the at most $K_0$ positions
+ to restore the old group masses and individual weights in~\eqref{eq:variation}.
+ Spread costs at most $\eta hL$ more. With
+ $A=\sum_{i\in I}p_i l_i+\sum_G\lambda_G A_G$ and $B'=\sum_i p_i B_i$,
+ \begin{equation}\label{eq:Phiupdate}
+- \Phi(X+hl,Y')-\Phi(X,Y)\le h(A-B')+3\eta Lh+O_{\eta,C}(h^2).
++ \Phi(X+hl,Y')-\Phi(X,Y)\le h(A-B')+3\eta Lh+O_{\eta,C_{\mathrm{rec}}}(h^2).
+ \end{equation}
+ 
+ \subsection{Rounding the real input}
++We now use the two weight bounds from \lemref{lem:weights}.
+ Minimize~\eqref{eq:Hstar} with prices one on individuals, $q_G$ on large
+-groups, infinity on small groups. Use the selected pure rows at price
+-one. In a large group with $q_G>1$, cut cumulative $p_i$ masses at the
++groups, infinity on small groups. At price one use the selected pure
++row for each individual and also for \emph{every member} of a large
++group with $q_G=1$. In such a group $l_i$ is constant across members,
++so $A_G$ equals that constant at any positive price. No small-atom
++bound is needed. When $q_G>1$, cut cumulative $p_i$ masses at the
+ target proportions, assigning whole indices consistently at cuts.
+ The error per row in unnormalized mass is at most $2e^{-n\sigma}$.
+ The log power mean for prices in $[1/2,P]$ is $2Pe^{2L}$-Lipschitz
+@@ -178,14 +274,35 @@
+ mass, at total log cost at most $2dL\eta$. In each actual group the
+ price-$P$ log mean exceeds the linear log average by at most $L^2/(2P)$.
+ Thus a single real assignment gives
+-$\log\sum_y\exp A(y)\le H_*+5C^2\eta+o(1)$.
++$\log\sum_y\exp A(y)\le H_*+5C_{\mathrm{rec}}^2\eta+o(1)$.
+ For every game assignment the maximizer can choose $Q$ with
+ $H(Q)+B'\ge H_*$ by~\eqref{eq:Hstar}, and take the successors above.
+ 
+ If the next value difference is bounded by $c+\Phi$, insert
+ \eqref{eq:Phiupdate} and sum over real outputs as in~\eqref{eq:finite}.
+-The bound at the current step is $c+\Phi+h(8C^2\eta+o(1))$, uniformly
++The bound at the current step is $c+\Phi+h(8C_{\mathrm{rec}}^2\eta+o(1))$, uniformly
+ on reachable states. The real test assignment was fixed before the game
+ inputs and $Q$. Iteration using~\eqref{eq:Phiend} and the root bound
+ proves~\eqref{eq:CV}.
+-
++\ifshortpaper\else
++
++To clarify the order of moves in this last comparison, fix the real
++assignment constructed above and call its output-specific scores
++$A(y)$. For any subsequent game assignment choose the response with
++$H(Q)+B'\ge H_*$. Using this single game successor $Y'$ for all real
++outputs in the inductive bound gives
++\begin{align*}
++ (T_n U)(X)
++ &\le V(Y')+c+\Phi(X,Y)-hB'
++       +h\log\sum_y e^{A(y)}+3\eta Lh+O_{\eta,C_{\mathrm{rec}}}(h^2)\\
++ &\le V(Y')+hH(Q)+c+\Phi(X,Y)
++       +h(8C_{\mathrm{rec}}^2\eta+o(1)).
++\end{align*}
++Here $U,V$ are the continuation values of the next step. The
++maximizer may improve on the exhibited response. The inequality
++continues to hold after minimizing over the game assignment and
++maximizing over reorganizations, since the chosen reorganization
++is legal. This avoids any need for a correspondence between the
++real and virtual output histories.
++\fi
++
+--- a/source/sections/12-converse.tex
++++ b/source/sections/12-converse.tex
+@@ -5,7 +5,7 @@
+ and $\floor{(j+1)n/D}$, of length $b_n$ with $|b_n/n-h|\le1/n$.
+ We will show
+ \begin{equation}\label{eq:CW}
+- V_{K,D}(R)\le\liminf_n U_n+100C^2\eta.
++ V_{K,D}(R)\le\liminf_n U_n+100C_{\mathrm{rec}}^2\eta.
+ \end{equation}
+ 
+ \subsection{Comparing ranks, averages and individuals}
+@@ -70,19 +70,23 @@
+ \subsection{A segment test that allows adaptation}
+ With the new optimal matching put $\lambda_j=e^{d_j/\tau}/\sum_i e^{d_i/\tau}$.
+ Use price $q_j$ on rank classes, one on singletons, infinity on average
+-classes. For real score increments $\zeta_i\in[-Lb_n/n,0]$ let $A_k$
+-here denote the set of the first $k$ indices at the segment start.
++classes. For real score increments $\zeta_i\in[-Lb_n/n,0]$ let $I_k$
++be the set of the first $k$ indices at the segment start.
+ For a rank reference at price $q$ set
+ \[
+- B_j(\zeta)=\frac qn\log\left(k^{-1}\sum_{i\in A_k}
++ B_j(\zeta)=\frac qn\log\left(k^{-1}\sum_{i\in I_k}
+                                      e^{n\zeta_i/q}\right).
+ \]
+ Use the mean increment of the initial first $T$ indices for averages,
+ and the matched increment for a direct reference. Write $B'=\sum_j\lambda_jB_j$.
+-Then
++\begin{lemma}[A test for an adaptive segment]\label{lem:adaptive}
++For the fixed initial references and arbitrary causal input choices
++within the segment, the optimal recursion satisfies
+ \begin{equation}\label{eq:testsegment}
+  (T_n^{b_n}B')(0)\ge(b_n/n)H_* .
+ \end{equation}
++\end{lemma}
++\begin{proof}
+ At any interior prefix apply the same tests to partial increments.
+ The one-symbol change times $n$ in each rank test equals
+ $\ell_{\pi,q}$ for the input distribution under current exponential
+@@ -90,8 +94,26 @@
+ use their actual pure inputs. The log sum over outputs is therefore
+ at least $H_*$, even when several tests involve the same messages.
+ Iterating proves~\eqref{eq:testsegment} for adaptive assignments.
+-
+-For each rank test separately bin $A_k$ by $\floor{n\zeta_i}$.
++\end{proof}
++\ifshortpaper\else
++
++For example, in a rank test at price $q$ let
++$w_i=e^{n\zeta_i/q}/\sum_{k'\in I_k}e^{n\zeta_{k'}/q}$ on $I_k$.
++For the next actual allocation $a$ the ratio of exponential sums
++on output $y$ gives
++\[
++ n[B_j(\zeta+l(a,y)/n)-B_j(\zeta)]
++ =q\log\sum_{i\in I_k}w_i W_{a_i}(y)^{1/q}
++ =\ell_{\pi,q}(y),
++\]
++where $\pi_x=\sum_{i\in I_k:a_i=x}w_i$.
++The initial set $I_k$ stays fixed but the weights are recomputed at
++every prefix. Distinct tests may assign different weights to the same
++index. The minimization defining $H_*$ permits all such tuples of
++proportions and hence lower bounds the log sum for each actual tuple.
++\fi
++
++For each rank test separately bin $I_k$ by $\floor{n\zeta_i}$.
+ Choose a nonempty bin of size $k'$ and minimum increment $a$ maximizing
+ $a+q(r''-r')$, where $r''=(\log k')/n$. Summing at most
+ $\ceil{Lb_n}+3$ bins gives
+@@ -118,6 +140,22 @@
+ $2K$, using $r''\le2\sigma$. Old direct matches persist. The updated
+ top-$T$ average is at least the mean of the updated old top $T$.
+ These changes justify using the virtual rank bounds simultaneously.
++\ifshortpaper\else
++
++Here is the counting estimate behind~\eqref{eq:bins}. For each
++nonempty bin $b$ let $k_b$ and $a_b$ be its count and lower endpoint
++among the observed increments. Since its width is at most $1/n$,
++\begin{align*}
++ \frac{1}{k}\sum_{i\in I_k}e^{n\zeta_i/q}
++ &\le \sum_b\frac{k_b}{k}\exp[(n a_b+1)/q]\\
++ &\le (\ceil{Lb_n}+3)\exp[(na+1)/q+n(r''-r')].
++\end{align*}
++Taking $q/n$ times the logarithm costs at most $\epsilon_n$.
++The second bound in~\eqref{eq:bins} follows since $a\le0$ and
++$B_j\ge-Lb_n/n$. The argument uses only the values of the increments
++on the realized segment, even if the encoder changes its input mapping
++at every symbol.
++\fi
+ 
+ \subsection{One input works for all successor tables}
+ Use a minimizing assignment in~\eqref{eq:Hstar}, common within each class.
+@@ -133,31 +171,47 @@
+ Equation~\eqref{eq:bins} gives
+ $(q_i-q_j)\Delta\le2\eta(Lh+o(1))$ and
+ $q_j\Delta-a\le-B_j+\epsilon_n$. The quadratic remainder is at most
+-$2P^2L^2h^2/\sigma+o(1)\le C^2\eta h+o(1)$.
++$2P^2L^2h^2/\sigma+o(1)\le C_{\mathrm{rec}}^2\eta h+o(1)$.
+ For averages use $F-Pb\le f_{\pi_j,Q}(P)\le A_j+L^2/(2P)$.
+ Singletons have exact game increment $hA_j$ and use direct increments
+ or~\eqref{eq:bins} at price one. Thus every retained position costs
+-at most $hA_j-B_j+8C^2\eta h+o(1)$ more, regardless of the number of
++at most $hA_j-B_j+8C_{\mathrm{rec}}^2\eta h+o(1)$ more, regardless of the number of
+ group descendants. Deleted positions can be omitted. Spread rises
+ by at most $hL$.
+ 
+ Along the vector $t_j=hA_j-B_j$ the second derivative of the smoothed
+ maximum equals the tilted variance of $t_j$ divided by $\tau$.
+ Since $|t_j|\le Lh+o(1)$, the remainder is at most
+-$L^2h^2/(2\tau)+o(1)\le C^2\eta h+o(1)$. Including reorganization,
+-\[
+- \Psi(X',Y+\zeta)\le\Psi(X,Y)+hA(Q)-B'(\zeta)+12C^2\eta h+o(1).
++$L^2h^2/(2\tau)+o(1)\le C_{\mathrm{rec}}^2\eta h+o(1)$. Including reorganization,
++\[
++ \Psi(X',Y+\zeta)\le\Psi(X,Y)+hA(Q)-B'(\zeta)+12C_{\mathrm{rec}}^2\eta h+o(1).
+ \]
+ All small terms are uniform with the test fixed.
+ 
+ Suppose $V(X')-U(Y+\zeta)\le c+\Psi(X',Y+\zeta)$ at the next boundary.
+ Take the infimum of $U(Y+\zeta)-B'(\zeta)$ over real increments.
+-By monotonicity, translation invariance and~\eqref{eq:testsegment}
++By monotonicity, translation invariance and \lemref{lem:adaptive}
+ it is at most $T_n^{b_n}U(Y)-(b_n/n)H_*$. Adding $hH(Q)$ on the game
+ side costs at most $hH_*$ together with $hA(Q)$. The discrepancy is
+-at most $C/n$. This works for every initial reorganization and every
++at most $C_{\mathrm{rec}}/n$. This works for every initial reorganization and every
+ subsequent maximizing choice. Iterating over the fixed $D$ segments
+ proves~\eqref{eq:CW}.
++\ifshortpaper\else
++
++In particular, taking the infimum in this argument does not ask
++the real encoder to produce a prescribed vector of moves. Let
++$u_0=\inf_{\zeta}[U(Y+\zeta)-B'(\zeta)]$ on all reachable increments,
++over all assignments and output strings of the segment. On that set
++$U(Y+\zeta)\ge u_0+B'(\zeta)$. Applying the recursion on the whole
++segment and using \lemref{lem:adaptive} gives
++\[
++ (T_n^{b_n}U)(Y)\ge u_0+(T_n^{b_n}B')(0)
++      \ge u_0+(b_n/n)H_* .
++\]
++This is the direction needed in the preceding upper bound on the
++game value. Replacing the real recursion by one for a fixed open-loop
++assignment would fail to establish the same statement.
++\fi
+ 
+ \begin{proof}[Completion of \thmref{thm:positive}]
+ At fixed $K$ send $D\to\infty$ in~\eqref{eq:CW}, then $\eta\downarrow0$.
+--- a/source/sections/13-smoothing.tex
++++ b/source/sections/13-smoothing.tex
+@@ -6,13 +6,13 @@
+ \[
+ \begin{gathered}
+  W^A_x(y)=(1-e^{-A})W_x(y)+e^{-A}/m,\\
+- C=100+d+m+R+L+1/w_* .
++ C_{\mathrm{sm}}=100+d+m+R+L+1/w_* .
+ \end{gathered}
+ \]
+ \else
+ \[
+  W^A_x(y)=(1-e^{-A})W_x(y)+e^{-A}/m,\qquad
+- C=100+d+m+R+L+1/w_* .
++ C_{\mathrm{sm}}=100+d+m+R+L+1/w_* .
+ \]
+ \fi
+ For $M_n\to\infty$, $R_n\to R\ge0$, define $U_n(W)=R_n-\Ea(W,M_n)$
+@@ -20,13 +20,15 @@
+ $-\infty$.
+ 
+ \begin{theorem}[Removal of smoothing]\label{thm:smooth}
+-The common limit of both exponents is
++Let $W$ be a finite channel with $r=1$, so every two row supports
++intersect. For $M_n\to\infty$ and $n^{-1}\log M_n\to R\ge0$,
++the two optimal exponents converge to
+ \[
+  \Esm(W,R)=\lim_{A\to\infty}\Eg(W^A,R).
+ \]
+-For $0<t\le1/C$ and $A\ge t^{-240}$,
++For $0<t\le1/C_{\mathrm{sm}}$ and $A\ge t^{-240}$,
+ \begin{equation}\label{eq:smootherror}
+- 0\le\Esm(W,R)-\Eg(W^A,R)\le10^6 C^4 t.
++ 0\le\Esm(W,R)-\Eg(W^A,R)\le10^6 C_{\mathrm{sm}}^4 t.
+ \end{equation}
+ \end{theorem}
+ 
+@@ -48,29 +50,40 @@
+ \fi
+ The key estimate, for every $3\le K\le A^{20}$, is
+ \begin{equation}\label{eq:clocks}
+- v_K(W^A,R)\le\liminf_n U_n(W)+10^5 C^4t .
+-\end{equation}
+-We give its proof in this and the next section. Fix $A,t,K$ before
+-sending $n$ to infinity. The virtual game takes $n$ steps on $W^A$.
+-An arbitrary real tree on $W$ receives one output on some of these
+-steps. If an output would destroy a necessary comparison, we let
+-only the game advance. A shortfall in real time must be paid for.
++ v_K(W^A,R)\le\liminf_n U_n(W)+10^5 C_{\mathrm{sm}}^4t .
++\end{equation}
++Fix $A,t,K$ before sending $n$ to infinity. A zero in $W$ can
++kill a message in a single use. Its counterpart in $W^A$ can still
++have positive likelihood. We therefore run two clocks. The virtual
++game always advances, while the real tree receives an output only
++when we can preserve its required competitors. We bound the number
++of pauses and then complete the missing real uses.
+ 
+ \subsection{Live references}
+-Use the following parameters, local to the comparison,
+-\ifcompact
+-\[
+-\begin{gathered}
+- P=t^{-8},\quad \sigma=t^{10},\quad H_0=t^{60},\quad w=t^{80},\\
+- \xi=t^{12},\quad P_0=t^{-4},\quad s_0=t^6 .
+-\end{gathered}
+-\]
+-\else
+-\[
+- P=t^{-8},\quad \sigma=t^{10},\quad H_0=t^{60},\quad w=t^{80},
+- \quad \xi=t^{12},\quad P_0=t^{-4},\quad s_0=t^6 .
+-\]
+-\fi
++The seven scales below serve three purposes. They determine which
++scores may be compared, how long the comparison can be kept, and
++how pauses will be bounded.
++\begin{center}
++\small\setlength{\tabcolsep}{4pt}
++\begin{tabular}{@{}lll@{}}
++\toprule
++Symbol & Value & Role in the comparison\\
++\midrule
++$P$ & $t^{-8}$ & Upper price for rank tests\\
++$\sigma$ & $t^{10}$ & Threshold for a live rank\\
++$H_0$ & $t^{60}$ & Maximum segment duration\\
++$w$ & $t^{80}$ & Width of a rank bin\\
++$\xi$ & $t^{12}$ & Input mass cutoff\\
++\midrule
++$P_0$ & $t^{-4}$ & Price on a pause with averaging\\
++$s_0$ & $t^6$ & Threshold for a small log count\\
++\bottomrule
++\end{tabular}
++\end{center}
++The choices make $P\sigma=t^2$, $Pw/H_0=t^{12}$ and
++$P_0s_0=t^2$. These control the cost of changing a reference,
++the accumulated binning error and the truncation in the pause
++argument, respectively.
+ Replace the earlier price function by
+ \[
+  \psi(u)=\begin{cases}
+@@ -87,10 +100,10 @@
+ The virtual maximizer plays optimally. The initial value is at least
+ $-L-1$, since two extracted singletons can always be kept alive by a
+ common output of their two actual input rows, with a group retained.
+-Call a virtual record active if its score $x\ge-5C$. Descendants of
++Call a virtual record active if its score $x\ge-5C_{\mathrm{sm}}$. Descendants of
+ inactive records cannot affect the terminal maximum. Indeed total
+ entropy reward is at most $\log m$, whereas an inactive group contributes
+-less than $-5C+R$. At all times, including just after reorganization,
++less than $-5C_{\mathrm{sm}}+R$. At all times, including just after reorganization,
+ there must be an active group or two active singletons. Otherwise the
+ guarantee could no longer be attained.
+ 
+@@ -115,12 +128,12 @@
+ cost by $D_0$ at a boundary, with the subscript distinguishing it from
+ the time mesh. Initially use rank $M_n$ when available and the average
+ otherwise. Thus $D_0\le2t+o(1)$. A valid matching ensures at least
+-two live messages. Stop the comparison early if $D_0\ge10C$ at a
++two live messages. Stop the comparison early if $D_0\ge10C_{\mathrm{sm}}$ at a
+ boundary, as justified in \secref{sec:clocks}.
+ 
+ \topic{When averages are needed}
+-Before the next reorganization an average group has $Ps<16C$ since
+-$D_0<10C$. Thus $s<s_0/2$ and $a(s)=0$. Write $M$ for the largest
++Before the next reorganization an average group has $Ps<16C_{\mathrm{sm}}$ since
++$D_0<10C_{\mathrm{sm}}$. Thus $s<s_0/2$ and $a(s)=0$. Write $M$ for the largest
+ active group score if there is one. If some group has $x_*\ge M-t$
+ and $s_*\ge s_0$, it has a rank reference. Move every average group to
+ that same rank. Since $x\le x_*+t$, $a(s_*)=2t$ and $\psi$ is increasing,
+@@ -130,7 +143,7 @@
+ 
+ Bin rank groups by $(s,r')$ in squares of width $w$. Use the smallest
+ rank index in each occupied square. The loss is at most $Pw$ and
+-there are at most $4C^2t^{-160}$ squares. Choose one $s_*$ in each
++there are at most $4C_{\mathrm{sm}}^2t^{-160}$ squares. Choose one $s_*$ in each
+ square and use the common price $q=\psi'(s_*-r')$ after the replacement.
+ The derivative mismatch is at most $(P/\sigma)w=t^{62}$. All rank
+ singletons use the old rank maximizing $r'+Y_{(k)}$ among theirs, at
+@@ -141,7 +154,7 @@
+ A segment has at most $\floor{nH_0}$ virtual steps. End an average
+ segment also after the first completed update leaving no active group
+ or lowering the highest group score below its initial $M-t/4$.
+-Such early endings occur at most $20C/t+1$ times by monotonicity.
++Such early endings occur at most $20C_{\mathrm{sm}}/t+1$ times by monotonicity.
+ For large $n$ there are at most $N_*=4t^{-60}$ segments, costing at most
+ $N_*Pw\le4t^{12}$ in binning. Their boundaries may depend on past draws.
+ 
+@@ -159,7 +172,7 @@
+ Delete rank input masses below $\xi$ and renormalize to $\tilde\pi$.
+ On a column supported by any retained input,
+ $\ell_{\pi,q}(y)\ge-J_0$, where
+-$J_0=L+P\log(1/\xi)\le20Ct^{-9}$. On common columns the bound is $-L$.
++$J_0=L+P\log(1/\xi)\le20C_{\mathrm{sm}}t^{-9}$. On common columns the bound is $-L$.
+ 
+ After each virtual reorganization choose the minimizing player's inputs
+ by the following rule, before the virtual response.
+@@ -191,6 +204,14 @@
+ Thus every required real reference remains defined. In particular an
+ empty $\mathcal C$ forces pauses throughout average segments.
+ 
++\input{figures/clocks}
++The diagram shows a stretch of eight virtual steps, with counts
++relative to the start of the stretch. At each marked step the real
++count stays fixed. The letters identify the three cases used in
++\secref{sec:clocks}. R denotes a rank constraint, D a direct match,
++and A the common-output constraint in an average segment. A pause
++is part of the comparison only. No encoder is allowed to skip a use.
++
+ \subsection{The entropy of the hidden row}
+ Let $\mathcal F$ contain the past just before drawing $I$, including
+ the current references and reorganization. Write $p$ for the conditional
+@@ -208,6 +229,27 @@
+ The current draw remains hidden, so the conditional law is $\bar Q$.
+ On final padding steps lower bound the entropy by zero. Revealing
+ the whole draw sequence in advance would invalidate this calculation.
++\ifshortpaper\else
++
++For a formal chain-rule argument let $S_j$ be the virtual step
++producing the $j$th real output, with a separate symbol for a padding
++step. Let $D_j$ record $S_j$ and the pre-draw history at that step,
++or the stopping history in the padding case. On the event $S_j=s$
++for a joint step, the pre-draw history tells us there have
++been $j-1$ real outputs. The only further restriction on the present
++draw is that both clocks advance at $s$. Thus the conditional output
++law there is the mixture $\bar Q_s$, regardless of the virtual steps
++that follow. If $J_{b,s}$ denotes the advancement indicator at step $s$,
++\begin{align*}
++ H(Y^n)&=\sum_{j=1}^n H(Y_j\mid Y^{j-1})\\
++ &\ge\sum_{j=1}^n H(Y_j\mid Y^{j-1},D_j)
++ \ge \Ee\sum_{s}J_{b,s}H(\bar Q_s).
++\end{align*}
++Each joint step enters exactly one summand. The argument conditions
++on a different amount of information at each real time. Conditioning
++once on all the $D_j$ would reveal later histories that contain the
++current output.
++\fi
+ 
+ For a rank group use $l=f^A_{\pi_{\rm virt},Q_I}(q)$, and for an
+ average group the same at $q=P$, with superscript $A$ denoting $W^A$.
+@@ -215,22 +257,28 @@
+ $l=\sum_y Q_I(y)\log W^A_a(y)$ at their virtual row. Newly extracted
+ singletons only need nonincrease of score. Let $\Lambda$ equal $n$ times
+ the corresponding real reference increment, zero on pauses, and $\chi$
+-indicate a selected direct match. For every required reference,
++indicate a selected direct match.
++
++\begin{lemma}[Conditional entropy with a hidden row]\label{lem:hiddenrow}
++Condition on the history before sampling the row $I$. For every
++required reference the conditional mean satisfies
+ \ifcompact
+ \begin{equation}\label{eq:hidden}
+ \begin{gathered}
+  \Ee[l+H(Q_I)-\Lambda-J_bH(\bar Q)\mid\mathcal F]\\
+- \le50C^2t+(1+\log m)(1-p)+L\chi .
++ \le50C_{\mathrm{sm}}^2t+(1+\log m)(1-p)+L\chi .
+ \end{gathered}
+ \end{equation}
+ \else
+ \begin{equation}\label{eq:hidden}
+  \Ee[l+H(Q_I)-\Lambda-J_bH(\bar Q)\mid\mathcal F]
+- \le50C^2t+(1+\log m)(1-p)+L\chi .
+-\end{equation}
+-\fi
+-
+-Here are the estimates. Pauses cost at most $\log m$. On advancement,
++ \le50C_{\mathrm{sm}}^2t+(1+\log m)(1-p)+L\chi .
++\end{equation}
++\fi
++
++\end{lemma}
++\begin{proof}
++Pauses cost at most $\log m$. On advancement,
+ $H(Q_I)\le H(Q'_I)+h_2(\delta)+\delta\log m$, where $h_2$ denotes binary
+ entropy. Concavity bounds the conditional average of $H(Q'_I)$ by
+ $H(\bar Q)$. Replacing a nonpositive integrand by its conditional mean
+@@ -252,12 +300,26 @@
+  \le2Pd\xi+Pe^{L-A/P}/\xi .
+ \]
+ \fi
+-Condition using the real lower bound $-J_0$, with $\delta J_0\le20Ct^3$.
++Condition using the real lower bound $-J_0$, with $\delta J_0\le20C_{\mathrm{sm}}t^3$.
+ On common columns the real log mean is $Le^L$-Lipschitz in input
+ $\ell^1$ distance, by subtracting one from $W_a(y)^{1/q}$ before taking
+ the difference. The input change is at most $2d\xi+2t$, smoothing adds
+ at most $\log(1+e^{-A}/w_*)$, and using the arithmetic log mean instead
+ of price $P$ costs at most $L^2/(2P)$. Conditioning costs at most $t^2L$.
++\ifshortpaper\else
++
++For instance, on a common column all entries $W_x(y)^{1/q}$ lie in
++$[e^{-L/q},1]$. Since the difference of two input laws sums to zero,
++\begin{align*}
++ |\ell_{\pi,q}(y)-\ell_{\pi',q}(y)|
++ &\le q e^{L/q}
++     \left|\sum_x(\pi_x-\pi'_x)(W_x(y)^{1/q}-1)\right|\\
++ &\le L e^{L/q}\norm{\pi-\pi'}_1 .
++\end{align*}
++The factor of $q$ cancels before any upper bound on $q$ is used.
++This cancellation allows mixing of order $t$ even when the price
++can be as high as $t^{-8}$.
++\fi
+ For a direct match compare on its real positive support, paying at most
+ $L$ extra for reassignment.
+ 
+@@ -285,7 +347,39 @@
+ columns the real mixture is at least $\xi w_*$. The log mixture change
+ is at most $2d\xi+(e^{-A}+t\xi)/(\xi w_*)$. These bounds, with
+ $h_2(\delta)\le\delta\log(e/\delta)$, imply~\eqref{eq:hidden}.
+-
++\ifshortpaper\else
++
++For the part of the calculation in which the virtual response can
++depend on $I$, write $\rho_y(i)=\nu_i Q'_i(y)/\bar Q(y)$ on columns
++of positive mixture mass. Put $b_y=\sum_i\tilde\pi_i\widehat W_i(y)$.
++Nonnegativity of the divergence from $\rho_y$ to the normalized
++weights $\tilde\pi_i\widehat W_i(y)/b_y$ gives
++\[
++ \sum_i\rho_y(i)\log\widehat W_i(y)
++ \le \log b_y+\KL{\rho_y}{\tilde\pi}.
++\]
++The exact cancellation in~\eqref{eq:rowentropy} follows by splitting
++the logarithm in the mean divergence,
++\begin{align*}
++ \sum_y\bar Q(y)\KL{\rho_y}{\tilde\pi}
++ &=\sum_{i,y}\nu_i Q'_i(y)
++    \left(\log\frac{Q'_i(y)}{\bar Q(y)}
++                +\log\frac{\nu_i}{\tilde\pi_i}\right)\\
++ &=H(\bar Q)-\sum_i\nu_iH(Q'_i)+\KL{\nu}{\tilde\pi}.
++\end{align*}
++All sums use the joint positive support. If $\mathcal I$ is the set
++of rows resulting in advancement for this pre-draw history, then for
++$p>0$ one has $\nu_i=\tilde\pi_i\ind_{\{i\in\mathcal I\}}/p$.
++The remaining divergence is therefore $\log(1/p)$, multiplied by $p$
++when we return to the unconditioned step. Ignoring this change of
++the row law would incorrectly discard a cost on which the pause
++estimate depends.
++\fi
++
++\end{proof}
++
++\topic{From a step to an entire segment}
++Apply \lemref{lem:hiddenrow} before each draw of $I$.
+ Index references when each segment starts and set unused increments
+ to zero. With $A,t,K$ fixed, the centered increments in~\eqref{eq:hidden}
+ are bounded martingale differences, their normalized sums having
+@@ -296,17 +390,33 @@
+ \ifcompact
+ \begin{equation}\label{eq:segmententropy}
+ \begin{gathered}
+- n^{-1}\sum l+\Delta Z\le B_q+50C^2tu\\
++ n^{-1}\sum l+\Delta Z\le B_q+50C_{\mathrm{sm}}^2tu\\
+  +(1+\log m)n^{-1}\sum(1-p)+Ln^{-1}\sum\chi+e_{\rm seg},
+ \end{gathered}
+ \end{equation}
+ \else
+ \begin{equation}\label{eq:segmententropy}
+- n^{-1}\sum l+\Delta Z\le B_q+50C^2tu
++ n^{-1}\sum l+\Delta Z\le B_q+50C_{\mathrm{sm}}^2tu
+  +(1+\log m)n^{-1}\sum(1-p)+Ln^{-1}\sum\chi+e_{\rm seg},
+ \end{equation}
+ \fi
+ where $B_q$ means the appropriate real movement also for direct and
+ average references, and $\Ee\sum e_{\rm seg}=o(1)$ by summing absolute
+ centered sums. The expected sum of $1-p$ counts expected pauses only once.
+-
++\ifshortpaper\else
++
++Concretely, for reference slot $r$ of segment $s$, form the sum
++$M_{s,r}$ of its centered increments divided by $n$, over the
++entire virtual horizon and with zeros outside its assigned times.
++If $D_*$ bounds the magnitudes of the centered increments, then
++$\Ee M_{s,r}^2\le D_*^2/n$ by orthogonality. The random stopping
++boundaries cause no extra term, since each membership indicator is
++known before that step's draw. Choosing
++$e_{{\rm seg},s}=\sum_r |M_{s,r}|$ yields
++\[
++ \Ee\sum_s e_{{\rm seg},s}\le N_*K D_*/\sqrt n .
++\]
++This tends to zero in the stated order of limits. The quantities
++$K,D_*,N_*$ may depend on $A,t$.
++\fi
++
+--- a/source/sections/14-clocks.tex
++++ b/source/sections/14-clocks.tex
+@@ -1,15 +1,20 @@
+ \section{Controlling lost time and returning to the original tree}\label{sec:clocks}
+ 
+-Let $U$ denote the number of paused steps divided by $n$ up to stopping.
+-We first show the uniform pathwise bound
++The number of virtual records may grow as fast as $A^{20}$.
++A bound that charges every pause once per record would be too large.
++We instead charge a shared rank reference, a shrinking set of direct
++matches, or the leading group across all average segments.
++
++\subsection{Three bounds on pauses}
++\begin{lemma}[Total paused time]\label{lem:pauses}
++For the coupling of \secref{sec:smoothing} let $U$ be the number
++of pauses divided by $n$ up to stopping. Then
+ \begin{equation}\label{eq:pause}
+- \limsup_n\sup_{\text{paths and trees}}U\le1000C^3t .
+-\end{equation}
+-The difficulty is the permitted growth $K\le A^{20}$. A separate
+-constant loss for every virtual record would not suffice.
+-
+-\subsection{Three bounds on pauses}
+-\topic{Ordinary segments, rank references}
++ \limsup_n\sup_{\text{paths and trees}}U\le1000C_{\mathrm{sm}}^3t .
++\end{equation}
++\end{lemma}
++\begin{proof}
++\emph{Ordinary segments, rank references.}
+ On a pause choose a forbidden $y$ with $Q_I(y)>t^{12}/m$. If a rank
+ reference forbids it, charge one such reference. For a descendant group
+ the price-one bound gives
+@@ -21,12 +26,12 @@
+ use retained rows, so the same bound applies to their score movement.
+ The maximum descendant score plus remaining log count (zero count
+ coordinate for a singleton) cannot increase even at extraction.
+-It starts at most $R$, and remains at least $-5C$ while active.
++It starts at most $R$, and remains at least $-5C_{\mathrm{sm}}$ while active.
+ Allow the last update to remove the reference. The time charged per
+-reference per segment is at most $6Cm/(At^{12})+1/n$.
++reference per segment is at most $6C_{\mathrm{sm}}m/(At^{12})+1/n$.
+ Summing over the squares and the rank-singleton reference, and then
+ over segments, gives limiting time at most
+-$120C^4t^{-232}/A\le120C^3t$.
++$120C_{\mathrm{sm}}^4t^{-232}/A\le120C_{\mathrm{sm}}^3t$.
+ 
+ \topic{Ordinary segments, direct singletons}
+ Otherwise some real direct input forbids $y$. For $k_0\ge2d/t$
+@@ -36,13 +41,26 @@
+ $At^{13}/(2dmn)$. Order the initial $k$ direct singletons by departure
+ time, breaking ties arbitrarily. The $j$th has always been charged with
+ denominator at least $k-j+1$. Its total loss is at most
+-$5C+(A+\log m)/n$, including its last overshoot. Hence the sum of
++$5C_{\mathrm{sm}}+(A+\log m)/n$, including its last overshoot. Hence the sum of
+ mean decreases in a segment is at most
+-$[5C+(A+\log m)/n](1+\log K)$. The total limiting time charged is at most
+-\[
+- 40Cdm\,t^{-73}(1+\log K)/A\le840C^3t^{47},
+-\]
+-using $1+20\log A\le21\sqrt A$. Also, selection counts of survivors
++$[5C_{\mathrm{sm}}+(A+\log m)/n](1+\log K)$. The total limiting time charged is at most
++\[
++ 40C_{\mathrm{sm}}dm\,t^{-73}(1+\log K)/A\le840C_{\mathrm{sm}}^3t^{47},
++\]
++using $1+20\log A\le21\sqrt A$.
++\ifshortpaper\else
++To see why the dependence is logarithmic, write $\Delta_i(s)$ for
++the score loss of direct singleton $i$ at virtual step $s$,
++and $k_0(s)$ for the size of this pool before updating. Number the
++singletons by their order of departure. Then
++\[
++ \sum_{s:k_0(s)>0}\frac{\sum_{i\ {\rm present}}\Delta_i(s)}{k_0(s)}
++ \le\sum_{j=1}^k \frac{\sum_{s:\,j\ {\rm present}}\Delta_j(s)}{k-j+1}.
++\]
++This bound uses nonnegativity of the losses. It also explains why
++singletons newly extracted inside the segment cannot be placed in
++the same pool. The denominator estimate uses the absence of arrivals.
++\fi Also, selection counts of survivors
+ differ by at most one since only the least selected are incremented.
+ A selection step increases the mean by at most $t$, and a deletion
+ from $k$ to $k'>0$ raises it by at most $(k-k')/k\le\log(k/k')$.
+@@ -62,37 +80,50 @@
+ Use a single quantity across the entire comparison,
+ \ifcompact
+ \[
+- Z_*=\max\left\{-5C,\ \max_{(x,s)\ {\rm active\ group}}
++ Z_*=\max\left\{-5C_{\mathrm{sm}},\ \max_{(x,s)\ {\rm active\ group}}
+    [x+\min(P_0s,t/4)]\right\}.
+ \]
+ \else
+ \[
+- Z_*=\max\left(\{-5C\}\cup
++ Z_*=\max\left(\{-5C_{\mathrm{sm}}\}\cup
+   \{x+\min(P_0s,t/4):(x,s)\text{ an active group}\}\right).
+ \]
+ \fi
+-With no active group take $Z_*=-5C$. It starts at most $t/4$ and never increases, even under reorganization.
++With no active group take $Z_*=-5C_{\mathrm{sm}}$. It starts at most $t/4$ and never increases, even under reorganization.
+ Unless the update triggers an early segment ending, some group remains
+ at score at least $M-t/4$, where $M$ is the initial peak. Thus a group
+ attaining the updated $Z_*$ has score at least $M-t/2$. Its ancestor
+ had $s<s_0$ by the average-segment rule. Since $P_0s_0=t^2<t/4$,
+ the truncation is inactive on that line. Equation~\eqref{eq:groupdrop}
+ forces a decline of at least $1/(2dtn)$. Allowing one exceptional step
+-per segment gives time at most $2dt(5C+t/4)+N_*/n$.
++per segment gives time at most $2dt(5C_{\mathrm{sm}}+t/4)+N_*/n$.
+ The three bounds imply~\eqref{eq:pause}.
++\ifshortpaper\else
++In fact, summing the three limiting contributions gives at most
++\begin{align*}
++ &120C_{\mathrm{sm}}^3t+840C_{\mathrm{sm}}^3t^{47}
++                 +12C_{\mathrm{sm}}^2 t\\
++ &\hspace{25mm}\le 972C_{\mathrm{sm}}^3 t <1000C_{\mathrm{sm}}^3 t .
++\end{align*}
++The losses allowed for the last step of a reference or a segment
++vanish for fixed $A,t,K$. The drop of $Z_*$ is charged only once
++over the entire play. Reinitializing it at each segment would
++introduce a factor of order $t^{-60}$.
++\fi
++\end{proof}
+ 
+ \subsection{Renewing the matching}
+ Combine~\eqref{eq:selection} with~\eqref{eq:segmententropy} and put
+ \ifcompact
+ \[
+ \begin{gathered}
+- b_{\rm seg}=60C^2tu+(1+\log m)n^{-1}\sum(1-p)\\
++ b_{\rm seg}=60C_{\mathrm{sm}}^2tu+(1+\log m)n^{-1}\sum(1-p)\\
+  +L(1+\log K)/n+e_{\rm seg}.
+ \end{gathered}
+ \]
+ \else
+ \[
+- b_{\rm seg}=60C^2tu+(1+\log m)n^{-1}\sum(1-p)
++ b_{\rm seg}=60C_{\mathrm{sm}}^2tu+(1+\log m)n^{-1}\sum(1-p)
+                     +L(1+\log K)/n+e_{\rm seg}.
+ \]
+ \fi
+@@ -134,13 +165,29 @@
+ One cannot bound $b$ by $Lu$ on the smoothed table. If
+ $b>\Delta+(L+\log m)u$, the displayed bound is nonpositive by
+ $\psi'\ge1$, $-c\le Lu$ and $\Delta Z\le u\log m$. Otherwise
+-$|\Delta-b|\le D_1=(J_0+2C)u+\epsilon_n$. The price mismatch
++$|\Delta-b|\le D_1=(J_0+2C_{\mathrm{sm}})u+\epsilon_n$. The price mismatch
+ and Taylor estimate bound the increase by
+ \[
+  b_{\rm seg}+\epsilon_n+t^{62}D_1+\tfrac12 t^{-18}D_1^2
+- \le b_{\rm seg}+300C^2tu+o(1),
++ \le b_{\rm seg}+300C_{\mathrm{sm}}^2tu+o(1),
+ \]
+ since $u^2\le t^{60}u$. This holds simultaneously for all descendants.
++\ifshortpaper\else
++
++To check the cancellation, the linear term from $\psi$ gives
++\begin{align*}
++ v+q(\Delta-b)-c+\Delta Z
++ &=(v-qb+\Delta Z)+(q\Delta-c)\\
++ &\le (B_q+b_{\rm seg})+(-B_q+\epsilon_n).
++\end{align*}
++For the remaining terms, $J_0+2C_{\mathrm{sm}}\le
++22C_{\mathrm{sm}}t^{-9}$ and $D_1\le22C_{\mathrm{sm}}t^{-9}u+\epsilon_n$.
++Thus the derivative mismatch contributes at most
++$22C_{\mathrm{sm}}t^{53}u+o(1)$, and the quadratic term at most
++$242C_{\mathrm{sm}}^2t^{24}u+o(1)$. The power $24$ is
++$60-18-2\cdot9$. In particular the large possible per-step cost
++$L_A$ has disappeared from the deterministic segment remainder.
++\fi
+ 
+ An average group uses $v-Pb\le n^{-1}\sum l$, and the new average
+ dominates the old average plus its movement. Original rank singletons
+@@ -156,37 +203,64 @@
+ 
+ Take the maximum over active positions and add $Pw$ for rebinning.
+ This applies also to the last segment and the segment first crossing
+-$10C$. Summing to the stopping boundary $\tau$ gives
++$10C_{\mathrm{sm}}$. Summing to the stopping boundary $\tau$ gives
+ \begin{equation}\label{eq:stopclock}
+  \Ee[D_{0,\tau}+Z_\tau]\le
+- 2t+4t^{12}+360C^2t+(1+\log m)\Ee U+o(1).
++ 2t+4t^{12}+360C_{\mathrm{sm}}^2t+(1+\log m)\Ee U+o(1).
+ \end{equation}
+ The number of segments is bounded for fixed parameters, so all vanishing
+ terms still vanish after summation.
+ 
+ \subsection{Completing the real block}
+-Order a nonnegative likelihood vector $p$ by decreasing mass.
+-Its tail is $G_0(p)=\sum_i p_i-\max_i p_i$. Pair the first two
+-indices, then the next two, and so on. The smaller members sum to
+-at least $G_0(p)/2$ since each dominates the next term if present. Give each pair a common
+-possible output of its two current rows. Some column receives smaller
+-members of total mass at least $G_0(p)/(2m)$. On that output at least
+-one term of each assigned pair enters the updated tail. Consequently
++\begin{lemma}[One real padding step]\label{lem:padding}
++Let $r=1$ and $G_0(p)=\sum_i p_i-\max_i p_i$ for a nonnegative
++likelihood vector $p$. For any current input assignment $(a_i)_i$,
+ \begin{equation}\label{eq:padding}
+  \exists y:\quad G_0((p_i W_{a_i}(y))_i)\ge[w_* /(2m)]G_0(p).
+ \end{equation}
+-Use these outputs for padding, at log cost $L'=L+\log(2m)$ per use.
+-
+-On normal completion pad $nU$ real uses. With $g_{\rm v}$ the virtual
+-terminal score and $g_{\rm r}$ the final normalized log tail, we have
++\end{lemma}
++\begin{proof}
++Order the entries by decreasing mass and pair successive indices.
++The even entries sum to at least $G_0(p)/2$, since each dominates
++the following odd entry if present. Assign each pair a possible
++output common to its two rows. Some column receives pairs whose
++smaller entries sum to at least $G_0(p)/(2m)$. Both entries in
++each such pair retain at least $w_*$ times the smaller initial mass.
++At most one entry in total is removed in forming the new tail.
++\end{proof}
++
++Use \lemref{lem:padding} at log cost at most $L'=L+\log(2m)$ per use.
++
++Write $g_{\rm v}$ for the virtual terminal score. On the real
++output string $y^n$ we use the final score
++\[
++ g_{\rm r}=n^{-1}\log G_0((W_i(y^n))_i).
++\]
++The tail inside the logarithm has no factor $1/M_n$.
++
++\topic{Normal completion}
++Pad $nU$ real uses. We have
+ $g_{\rm v}-g_{\rm r}\le D_{0,\tau}+8t+L'U+o(1)$. Indeed the rank
+ and average bounds used in \secref{sec:converse} apply on live scores,
+ and distinct direct matches cover the second largest singleton.
+-If $D_{0,\tau}\ge10C$, pad all remaining real uses. At least two real
+-messages stay live by~\eqref{eq:padding}, so $g_{\rm r}\ge-L$.
+-Continue the game legally with optimal maximizing responses. Its final
+-score is at most $R$, and unaccounted entropy is at most $\log m$.
+-The stopping cost already covers this entire discrepancy.
++\topic{Early completion}
++Suppose $D_{0,\tau}\ge10C_{\mathrm{sm}}$ after $j$ real uses. At least two
++messages are live at the stopping boundary. Their likelihoods are
++each at least $w_*^j$, so the unnormalized tail there is at least
++$w_*^j$. Iterating~\eqref{eq:padding} for the remaining uses gives
++\[
++ g_{\rm r}\ge -\frac{j}{n}L-\frac{n-j}{n}L'\ge-L'.
++\]
++The last bound is the one used in the R1 formal comparison. In fact, the final
++tail is positive, so at least two messages have positive final likelihood.
++Each such likelihood is a product of $n$ positive channel entries,
++hence at least $w_*^n$. Removing the largest leaves at least one
++such term, giving the stronger absolute bound $g_{\rm r}\ge-L$.
++
++Continue the virtual game with optimal maximizing responses.
++Its terminal score is at most $R$, and its uncounted entropy is at
++most $\log m$. Even the weaker estimate suffices since
++$R+\log m+L'\le5C_{\mathrm{sm}}<10C_{\mathrm{sm}}\le D_{0,\tau}$.
+ 
+ Under the resulting auxiliary output law $\mathbb P$, each virtual
+ play guarantees its initial value. The entropy chain bound yields
+@@ -207,7 +281,7 @@
+ If $B(y^n)$ is the unnormalized error tail of the original tree,
+ $\Ee\log B(Y^n)+H(\mathbb P)\le\log\sum_{y^n}B(y^n)$ by log-sum.
+ The auxiliary law is supported on positive tails. Applying
+-\eqref{eq:pause} and~\eqref{eq:stopclock}, minimizing over real trees
++\lemref{lem:pauses} and~\eqref{eq:stopclock}, minimizing over real trees
+ and taking the time limit proves~\eqref{eq:clocks}.
+ 
+ \begin{proof}[Completion of \thmref{thm:smooth}]
+@@ -218,7 +292,7 @@
+ so $\Eg(W^A,R)$ increases with $A$ and is bounded above by
+ $\liminf_n\Ea(W,M_n)$. This is finite by~\eqref{eq:padding} applied to
+ initial unit likelihoods. Equations~\eqref{eq:chooseK} and~\eqref{eq:clocks}
+-bound the limsup by $\Eg(W^A,R)+400/A+10^5C^4t$. Let $t=A^{-1/240}$
++bound the limsup by $\Eg(W^A,R)+400/A+10^5C_{\mathrm{sm}}^4t$. Let $t=A^{-1/240}$
+ and then $A\to\infty$. The same argument for $2M_n$ and expurgation
+ prove the maximum-error assertion. The finite bounds give~\eqref{eq:smootherror}.
+ \end{proof}
+--- a/source/sections/15-close.tex
++++ b/source/sections/15-close.tex
+@@ -87,14 +87,23 @@
+ if $r=\kappa$.
+ \end{corollary}
+ \begin{proof}
+-For a list and suffix wait $\ell_n$ extra symbols before sending the
+-position. This costs vanishing rate and preserves~\eqref{eq:listlower}.
+-For zero error interleave $\ell_n$ independent codes on residue classes
+-of times modulo $\ell_n$. A previous output of each component has
+-returned before its next use. The component lengths are at least
+-$\floor{n/\ell_n}\to\infty$. By~\eqref{eq:alpha} their product count
+-has log at least $n\Rs+\ell_n\log\alpha$. Restricting gives the claim
+-below $\Rs$ and the product itself attains the rate value at $\Rs$.
++Above $\Rs$, shorten the list-code prefix by $\ell_n$ uses and
++fill those slots with a fixed input. All prefix outputs are then
++available before transmitting the list position. The prefix still
++has length $n-o(n)$, so~\eqref{eq:listlower} is unchanged.
++
++For zero error, interleave codes on the $\ell_n$ residue classes of
++time indices. Each component sees its preceding output before its next
++use. Their lengths $q_i$ are at least $\floor{n/\ell_n}\to\infty$ and
++sum to $n$. Since $A_j/\kappa^j\downarrow\alpha$, the product count
++$M_n^{\rm prod}=\prod_{i=1}^{\ell_n} A_{q_i}$ satisfies
++\[
++ n\Rs+\ell_n\log\alpha\le\log M_n^{\rm prod}\le n\Rs .
++\]
++Thus its rate tends to $\Rs$. For $0<R<\Rs$ it eventually contains
++$\ceil{e^{nR}}$ messages. At rate zero restrict to
++$\min\{M_n^{\rm prod},\ceil{\exp(\sqrt n)}\}$, which diverges with
++vanishing rate. The literal zero-rate count is one.
+ If $r=\kappa$, use disjoint rows without feedback. The converse in
+ each case follows by inclusion of strategies.
+ \end{proof}
+--- a/source/sections/16-cycle.tex
++++ b/source/sections/16-cycle.tex
+@@ -10,8 +10,11 @@
+ $r=(d_0-1)/2<\kappa$.
+ 
+ \begin{theorem}\label{thm:odd}
+-At the exact count $\ceil{\kappa^n}$ the common exponent is $D$.
+-The right limit and the smoothing limit at $\Rs$ equal $D/\kappa$.
++For the copied cycle on any odd $d_0\ge5$ vertices with
++$0<\epsilon<1$, put $\kappa=d_0/2$, $\Rs=\log\kappa$ and
++$D=-\log\epsilon$. At $M_n=\ceil{\kappa^n}$ both optimal exponents
++converge to $D$. The right limit of $\Eex(W,R)$ at $\Rs$ and the
++smoothing limit $\Esm(W,\Rs)$ both equal $D/\kappa$.
+ For $R>\Rs$ the exact value is
+ \ifcompact
+ \[
+--- a/source/sections/17-discussion.tex
++++ b/source/sections/17-discussion.tex
+@@ -1,15 +1,13 @@
+ \section{Formal evidence, scope and open questions}\label{sec:discussion}
+ 
+ \subsection{What was checked}
+-The companion Lean development~\cite{singletaps2026dmc} starts from
+-finite causal encoding and terminal decoding functions. It contains
+-the classification, convergence and approximation theorems. The reviewed revision covers the single message at zero rate.
+-It states both hypotheses for the growing-multiple limit.
+-The formal entry point is \code{FeedbackDMC/Main.lean}.
+-The companion checks also restate the code in terms of bare functions,
+-verify the five-cycle separation, and check invariance under removal of
+-unused output columns. Such removal preserves operational quantities.
+-It need not preserve the uniformly smoothed table at a finite $A$.
++The companion formalization~\cite{singletaps2026dmc} begins with
++causal encoders and terminal decoders. The reviewed revision includes
++the one-message case and both hypotheses in \thmref{thm:multiple}.
++Its main entry point is \code{FeedbackDMC/Main.lean}.
++Separate tests restate the model, verify the five-cycle separation
++and check invariance under deletion of unused columns. This deletion
++need not preserve a smoothed table at finite $A$.
+ 
+ The review used Lean 4.36.0 with a pinned Mathlib revision.
+ Local replay and rechecking an export with \code{leanchecker} use Lean's
+--- a/source/sections/a-estimates.tex
++++ b/source/sections/a-estimates.tex
+@@ -1,12 +1,9 @@
+ \section{Checking the main statements against the formal model}\label{app:estimates}
+ 
+-Here are the entry points needed to compare the main text with the
+-companion development. Names are given relative to the project namespace.
+-The formal index starts at zero, so the history at index $i$ has length
+-$i$. Shifting by one gives the encoder convention in \secref{sec:model}.
+-The operational exponent takes values in the extended nonnegative reals.
+-A real-valued log expression is used in finite branches after positivity
+-has been established.
++Names below omit the project namespace. Lean index $i$ has history
++length $i$ and corresponds to use $i+1$ in \secref{sec:model}.
++The operational exponent is extended nonnegative. Real logarithms
++are used for errors only after establishing positivity.
+ 
+ \ifcompact
+ \begin{center}\footnotesize
+@@ -47,18 +44,14 @@
+ \fi
+ 
+ \topic{Order of approximation}
+-For clarity, take any sequence of rational precisions $e_j\downarrow0$
+-and any admissible parameter choices at each precision. The two real
+-numbers on the outside of~\eqref{eq:sandwich} are within $14e_j$ of
+-each other. The middle quantities depend only on the channel and count
+-sequence. Their equality follows before taking a limit of the rational
+-targets. In particular, the resulting $P_{e_j}$ converge for arbitrary
+-admissible choices. This implication is important if a formal definition
+-first names a limsup of operational exponents.
++For any rational $e_j\downarrow0$, the outer bounds
++in~\eqref{eq:sandwich} differ by $14e_j$. The two inner limits
++are independent of $j$, so they agree. Their common value then
++forces $P_{e_j}$ to converge for every admissible choice of grids.
+ 
+ For the game choose $\eta$ first, then $K\ge K_0$, then $D$ satisfying
+ \eqref{eq:uppergame}. Equations~\eqref{eq:lowergame} and~\eqref{eq:uppergame}
+-give interval width $L/D+200C^2\eta$ before numerical discretization.
++give interval width $L/D+200C_{\mathrm{rec}}^2\eta$ before numerical discretization.
+ With zeros and $r=1$, choose $t$ and $A$ first by~\eqref{eq:smootherror}
+ and use the positive-table constants at that $A$. The cost of smoothing
+ is one-sided. The same procedure at a disjoint-support critical point
+--- a/source/sections/b-layers.tex
++++ b/source/sections/b-layers.tex
+@@ -162,8 +162,8 @@
+ Then $E^{[M+1]}(R)\le U(R)$. If $B_M\ge\sup_\rho G(\rho)$ this follows
+ from~\eqref{eq:twolayers}. Otherwise $G$ is continuous nondecreasing
+ by~\eqref{eq:F} and the monotonicity of the log means. Choose $q_*\ge1$
+-with $G(q_*-1)=B_M$. After elapsed time $s$ and remaining count $r'$ put
+-$z=(1-s)R-r'$ and
++with $G(q_*-1)=B_M$. After elapsed time $\tau$ and remaining count $r'$ put
++$z=(1-\tau)R-r'$ and
+ $P_\gamma(z)=\max_{1\le q\le q_*}\{qz-\gamma q^2/2\}$.
+ While $r'\ge hL$ keep a group and use the Gibbs and supporting response
+ at $q=P_\gamma'(z)$. Then
+@@ -171,10 +171,10 @@
+  H(Q)+F\ge qb-G(q-1)\ge R-U(R)+q(b-R).
+ \]
+ Since $P_\gamma'$ is $1/\gamma$-Lipschitz, the score plus entropy
+-is at least $s(R-U(R))+P_\gamma(z)-P_\gamma(0)-(L+R)^2h/(2\gamma)$.
++is at least $\tau(R-U(R))+P_\gamma(z)-P_\gamma(0)-(L+R)^2h/(2\gamma)$.
+ At the end use $q=1$ in the potential and add $r'$. If $r'<hL$ first
+ occurs earlier, test the potential at $q_*$ and extract $M$ singletons.
+-The remaining fixed game guarantees $-(1-s)B_M-O_{W,M}(\sqrt h)$ by
++The remaining fixed game guarantees $-(1-\tau)B_M-O_{W,M}(\sqrt h)$ by
+ \eqref{eq:fixedgame} after time scaling. Since
+ $U(R)+(q_*-1)R\ge B_M$, taking $\gamma=\sqrt h$ gives the desired bound.
+ 
+--- a/source/sections/c-depth.tex
++++ b/source/sections/c-depth.tex
+@@ -62,8 +62,15 @@
+ $z_i=\sum h[\KL{Q'}{W_i}-H_j]$. The mean $j^{-1}\sum_i z_i$ is
+ nonpositive by the definition of $H_j$. At the first boundary where
+ $z_i\le-(1-p)us$ for some $i$, with $u$ the remaining time, switch
+-strategy. This happens by $u=0$. The overshoot is $O_W(h)$, so by
+-the mean bound some $k\ne i$ has $z_k\le pus+O_W(h)$.
++strategy. This happens by $u=0$. At the preceding boundary this
++coordinate exceeded $-(1-p)(u+h)s$. Each one-step change in $z_i$
++is at most $h(L+H_j)$ in magnitude, so
++$z_i\ge-(1-p)us-O_W(h)$. The nonpositive mean now gives
++\[
++ \min_{k\ne i} z_k\le \frac{-z_i}{j-1}
++ \le \frac{1-p}{j-1}us+O_W(h)=pus+O_W(h),
++\]
++because $(1-p)/(j-1)=1/j=p$. Choose such a $k$.
+ 
+ For each remaining action choose an output with divergences to rows
+ $i,k$ at most $H_j+(1-p)s$ and $H_j-ps$, respectively. Otherwise a
+--- a/source/sections/d-copies.tex
++++ b/source/sections/d-copies.tex
+@@ -79,7 +79,7 @@
+ negative. Combine equal labels by linearity and take the supremum over
+ $b$. This proves~\eqref{eq:realprojection} without assuming attainment.
+ 
+-Two channels with the same $\kappa,a$ can use common $C,S,a_0,\omega,u$,
++Two channels with the same $\kappa,a$ can use common $C_{\mathrm{crit}},S,a_0,\omega,u$,
+ $J,H,\nu,a_+$ and $\delta_0=1$, by using only originals for $U^0$.
+ The other data may differ. Along $e\downarrow0$, the common real tests
+ and~\eqref{eq:realprojection} give equality of normalized values at
+--- a/source/sections/e-gain.tex
++++ b/source/sections/e-gain.tex
+@@ -41,30 +41,30 @@
+ \begin{equation}\label{eq:restart}
+  \langle p\phi(u)\rangle\le a/(\kappa g)=b_0-q .
+ \end{equation}
+-Let $s=-\log(1-v)/a$, using primes for $s$ derivatives, and put
++Let $\tau=-\log(1-v)/a$, using primes for $\tau$ derivatives, and put
+ $F_0(u)=u-q\log u$. Since $p=u-u'/a$ and $F_0'=\phi$,
+ \begin{equation}\label{eq:twospeeds}
+  \langle p\phi(u)\rangle=\langle u\rangle-q-
+-                 a^{-1}\frac{d}{ds}\langle F_0(u)\rangle.
++                 a^{-1}\frac{d}{d\tau}\langle F_0(u)\rangle.
+ \end{equation}
+ We construct two paths which start together above $b_0$ and meet again
+-at $b_0$ when $s=1$. Thereafter set both $p=u=b_0$.
++at $b_0$ when $\tau=1$. Thereafter set both $p=u=b_0$.
+ 
+ \topic{Choosing and bounding the paths}
+ Use the stated $d_1,R_1,K_1$ for the general assertion. For the sharper
+ case $q=1/k$, $a=2q$ use instead
+ $d_1=aq/2=q^2$, $R_1=d_1/4$, $K_1=1/(5q)$.
+-For $0\le s\le1$ put
++For $0\le \tau\le1$ put
+ \[
+- r_1(s)=d_1s(1-s),\quad
+- z(s)=\frac{K_1}{6}\int_s^1 r_1(v)^2\,dv,\quad
+- w(s)=(1+s+s^2)z(s).
++ r_1(\tau)=d_1\tau(1-\tau),\quad
++ z(\tau)=\frac{K_1}{6}\int_{\tau}^1 r_1(v)^2\,dv,\quad
++ w(\tau)=(1+\tau+\tau^2)z(\tau).
+ \]
+ Here $0\le w\le K_1R_1^2/2$, $|w'|\le K_1R_1^2/2$ and
+-$w'\ge w-K_1r_1^2/2$, by differentiation and $1+2s\ge1+s+s^2$.
+-Choose $m_1(s)\in[b_0-R_1,b_0+2R_1]$ by
++$w'\ge w-K_1r_1^2/2$, by differentiation and $1+2\tau\ge1+\tau+\tau^2$.
++Choose $m_1(\tau)\in[b_0-R_1,b_0+2R_1]$ by
+ \begin{equation}\label{eq:twocurves}
+- \tfrac12[F_0(m_1+r_1)+F_0(m_1-r_1)]=F_0(b_0)+w(s),
++ \tfrac12[F_0(m_1+r_1)+F_0(m_1-r_1)]=F_0(b_0)+w(\tau),
+  \qquad u_\pm=m_1\pm r_1 .
+ \end{equation}
+ 
+@@ -85,7 +85,7 @@
+ $2q/3$ in the sharper case. This makes $p_\pm$ positive. Their upper
+ bounds are respectively
+ $b_0+(3aq/8+2q/3)(1-b_0)<1$ and
+-$b_0+3R_1+2q/3<1$. The speeds can have a jump at $s=1$.
++$b_0+3R_1+2q/3<1$. The speeds can have a jump at $\tau=1$.
+ Taylor's lower bound about $b_0$ gives
+ \[
+  w\ge a(m_1-b_0)+\tfrac12 K_1[(m_1-b_0)^2+r_1^2].
+--- a/source/sections/g-certificates.tex
++++ b/source/sections/g-certificates.tex
+@@ -98,3 +98,21 @@
+ \eqref{eq:sandwich}. A declaration merely naming the operational
+ limsup cannot by itself identify the value with a rational optimization.
+ 
++
++\subsection{An independent check of the terminal likelihood bound}
++The constant $L+\log(2m)$ in \lemref{lem:padding} controls the
++\emph{relative} loss of the entire tail in a single extra use. A separate
++R2 client, \code{PaddingBoundR2.lean}, checks the \emph{absolute}
++lower bound for any positive final tail. It imports the R1 coupling
++and introduces three theorems in the namespace \code{Paper1R2}.
++The first, \code{positive\_tail\_floor}, removes a maximizing index,
++finds a positive summand in the rest and bounds it below by $w_*^n$.
++The second, \code{positive\_tail\_log}, takes logarithms for $n>0$.
++Finally \code{coupled\_tail\_log} applies this result to each path
++of the coupled process, using positivity from the original library.
++
++These three declarations are separate from the R1 counts above.
++The original proof of the early branch uses only the weaker bound
++$-L-\log(2m)$, which already suffices for the comparison. The R2
++client verifies the sharper observation without changing the
++classification or any approximation constant.

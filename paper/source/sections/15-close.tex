@@ -1,0 +1,114 @@
+\section{Completing the classification}\label{sec:close}
+
+\begin{proof}[Proof of \thmref{thm:exact}]
+For $r=1$, apply \thmref{thm:smooth} to the exact sequence, which
+diverges when $R>0$. When $r\ge2$, \eqref{eq:packing}--\eqref{eq:alpha}
+give the zero-error branches and \eqref{eq:listlower} with
+\lemref{lem:interior} gives the strict upper-rate branch. At equality
+with $r<\kappa$ apply \thmref{thm:critical}, since
+$\ceil{\exp(n\Rs)}=\ceil{\kappa^n}$. At zero the literal count is one.
+\end{proof}
+
+\subsection{Smoothing when two rows are disjoint}
+For $r\ge2$ and every $R\ge0$ we claim
+\begin{equation}\label{eq:smoothdisjoint}
+ \Esm(W,R)=\Esp(W,R).
+\end{equation}
+The upper bound is automatic for $R<\Rs$. Otherwise $R\ge\log2$.
+For the positive table $W^A$ the support threshold is zero, so
+\lemref{lem:interior} bounds its exponent by $\Esp(W^A,R)$.
+Output randomization cannot increase $G$. Indeed for $0<s<1$ the
+map $v\mapsto(\sum_x U_x v_x^s)^{1/s}$ is homogeneous and superadditive
+on nonnegative vectors. Normalize two vectors by their values and
+apply concavity of the $s$ power, using continuity at zero. Apply this
+columnwise to the output stochastic matrix and sum before minimizing.
+
+For the reverse bound fix $\rho>0$, $k\ge\max(2,\rho)$ integral,
+$l=\ceil{\log_2 k}$ and $0<\gamma<1$. Use \lemref{lem:list} on $W^A$
+for the first $\sim(1-\gamma)n$ symbols with a diverging message count
+of rate tending to $R$. Use the remaining symbols to repeat each of
+the $l$ position bits $b=\floor{\gamma n/l}$ times on two originally
+disjoint rows. An original-support decision errs with probability at
+most $e^{-A}$ per use. A majority error costs at most $2^b e^{-Ab/2}$.
+Thus
+\ifcompact
+\[
+ \Eg(W^A,R)\ge\min\left\{\begin{array}{l}
+(1-\gamma)G_{W^A}(\rho)-\rho R,\\
+(\gamma/l)(A/2-\log2)
+\end{array}\right\}.
+\]
+\else
+\[
+ \Eg(W^A,R)\ge\min\{(1-\gamma)G_{W^A}(\rho)-\rho R,\
+                                  (\gamma/l)(A/2-\log2)\}.
+\]
+\fi
+First let $A\to\infty$, using finite-price continuity, then let
+$\gamma\downarrow0$ and optimize over $\rho$. This proves
+\eqref{eq:smoothdisjoint}, including infinite limits.
+
+\begin{proof}[Proof of \thmref{thm:rate}]
+If $r=1$, restrict any admissible count to
+$\min(M_n,\ceil{\exp(nR)})$ for $R>0$, or to
+$\min(M_n,\ceil{\exp(\sqrt n)})$ at zero. Keep the best conditional
+errors and redirect outside decisions. The new count diverges and
+has rate tending to $R$. Apply \thmref{thm:smooth} for the converse
+and use the corresponding unrestricted ceiling sequence for attainment.
+For $r\ge2$ above $\Rs$, use \lemref{lem:interior} and~\eqref{eq:listlower}.
+At $\Rs$ choose $A_n$, and below it use the prescribed count at positive
+rates or $\ceil{\exp(\sqrt n)}$ at zero. Equation~\eqref{eq:alpha}
+ensures eventual zero error. The smoothing assertion follows from
+\thmref{thm:smooth} and~\eqref{eq:smoothdisjoint}.
+\end{proof}
+
+\subsection{Stability and delay}
+\begin{corollary}\label{cor:continuous}
+For fixed alphabet sizes and $R\ge0$, the rate value is continuous in
+the channel at every $W$ with $r(W)=1$.
+\end{corollary}
+\begin{proof}
+If $\Delta=\max_{x,y}|U_x(y)-W_x(y)|<w_*$, all original intersections
+persist. The pointwise bound $U\ge(1-\Delta/w_*)W$ multiplies along
+each path, so $\Ert(U,R)\le\Ert(W,R)-\log(1-\Delta/w_*)$.
+Simulation also gives the reverse estimate
+$\Ert(U,R)\ge\Eg(U^A,R)$.
+For fixed $A$ the latter is continuous by two-sided likelihood comparison
+between positive tables. Send $U\to W$ and then $A\to\infty$.
+\end{proof}
+
+\begin{corollary}\label{cor:delay}
+Suppose $r\ge2$. Write $\pa(n,M;\ell_n)$ for the minimum average
+error and $\pmx(n,M;\ell_n)$ for the minimum maximal error when
+the input at time $i$ can use only
+the message and outputs through
+$\max(0,i-\ell_n)$ with $1\le\ell_n=o(n)$. The rate value is unchanged.
+For exact counts the same holds below and above $\Rs$, and at equality
+if $r=\kappa$.
+\end{corollary}
+\begin{proof}
+Above $\Rs$, shorten the list-code prefix by $\ell_n$ uses and
+fill those slots with a fixed input. All prefix outputs are then
+available before transmitting the list position. The prefix still
+has length $n-o(n)$, so~\eqref{eq:listlower} is unchanged.
+
+For zero error, interleave codes on the $\ell_n$ residue classes of
+time indices. Each component sees its preceding output before its next
+use. Their lengths $q_i$ are at least $\floor{n/\ell_n}\to\infty$ and
+sum to $n$. Since $A_j/\kappa^j\downarrow\alpha$, the product count
+$M_n^{\rm prod}=\prod_{i=1}^{\ell_n} A_{q_i}$ satisfies
+\[
+ n\Rs+\ell_n\log\alpha\le\log M_n^{\rm prod}\le n\Rs .
+\]
+Thus its rate tends to $\Rs$. For $0<R<\Rs$ it eventually contains
+$\ceil{e^{nR}}$ messages. At rate zero restrict to
+$\min\{M_n^{\rm prod},\ceil{\exp(\sqrt n)}\}$, which diverges with
+vanishing rate. The literal zero-rate count is one.
+If $r=\kappa$, use disjoint rows without feedback. The converse in
+each case follows by inclusion of strategies.
+\end{proof}
+
+This argument leaves open the delayed exact count at $2\le r<\kappa$,
+$R=\Rs$. In particular, a loss of $o(n)$ in log count cannot simply
+be discarded there.
+

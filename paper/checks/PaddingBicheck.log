@@ -1,0 +1,61 @@
+Paper 1 R2 | Positive unnormalized likelihood tails
+Client SHA-256: 3944e5dacd2f06987abd521ad25ce85d562922564523c19a7b7f7f31d972572e
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+nanoda_bin 0.4.17
+'Paper1R2.positive_tail_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper1R2.positive_tail_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper1R2.coupled_tail_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+Export SHA-256: f8f56ae99bd2c0ad468fabc5bb6c804c8412df7a636fe15335438c64c73dab69
+Exported declarations: 28354 (21557 theorems)
+All 3 named flagship roots found. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+theorem Paper1R2.positive_tail_floor.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.PaddingBoundR2.1240068779._hygCtx._hyg.4 : Fintype X]
+    [inst._@.PaddingBoundR2.1240068779._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.PaddingBoundR2.1240068779._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {n M : Nat} (enc : FeedbackDMC.FeedbackEncoder X Y n M) (y : Fin n → Y),
+  LT.lt (OfNat.ofNat 0) (FeedbackDMC.mlTail W enc y) → LE.le
+    (HPow.hPow (FeedbackDMC.DMC.minPos W) n) (FeedbackDMC.mlTail W enc y) :=
+  _
+
+theorem Paper1R2.positive_tail_log.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2} [inst._@.PaddingBoundR2.898666969._hygCtx._hyg.4 : Fintype X]
+    [inst._@.PaddingBoundR2.898666969._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.PaddingBoundR2.898666969._hygCtx._hyg.10 : Fintype Y] (W : FeedbackDMC.DMC X Y)
+    {n M : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (enc : FeedbackDMC.FeedbackEncoder X Y n M)
+    (y : Fin n → Y),
+  LT.lt (OfNat.ofNat 0) (FeedbackDMC.mlTail W enc y) → LE.le (Neg.neg (FeedbackDMC.DMC.L W))
+    (HDiv.hDiv (Real.log (FeedbackDMC.mlTail W enc y)) (Nat.cast n)) :=
+  _
+
+theorem Paper1R2.coupled_tail_log.{u_1 u_2} :
+  forall {X : Type u_1} {Y : Type u_2}
+    [inst._@.PaddingBoundR2.2841476481._hygCtx._hyg.4 : Fintype X]
+    [inst._@.PaddingBoundR2.2841476481._hygCtx._hyg.7 : Nonempty X]
+    [inst._@.PaddingBoundR2.2841476481._hygCtx._hyg.10 : Fintype Y]
+    [inst._@.PaddingBoundR2.2841476481._hygCtx._hyg.13 : DecidableEq X]
+    [inst._@.PaddingBoundR2.2841476481._hygCtx._hyg.16 : Nonempty Y]
+    [inst._@.PaddingBoundR2.2841476481._hygCtx._hyg.19 : DecidableEq Y]
+    (ctx : FeedbackDMC.TrackB.CoupledCtx X Y)
+    («ω» : FeedbackDMC.TrackB.CoupledSpace X Y (FeedbackDMC.TrackB.CoupledCtx.n ctx)),
+  LE.le (Neg.neg (FeedbackDMC.DMC.L (FeedbackDMC.TrackB.CoupledCtx.W ctx)))
+    (HDiv.hDiv
+      (Real.log
+        (FeedbackDMC.mlTail (FeedbackDMC.TrackB.CoupledCtx.W ctx)
+          (FeedbackDMC.TrackB.CoupledCtx.enc ctx) (FeedbackDMC.TrackB.realOutSeq ctx «ω»)))
+      (Nat.cast (FeedbackDMC.TrackB.CoupledCtx.n ctx))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 30702 declarations with no errors
+nanoda_bin PASS
+Lean default kernel accepts the solution
+leanchecker --from-export PASS
+All three R2 roots passed both checks.

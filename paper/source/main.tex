@@ -1,0 +1,131 @@
+% Complete preprint. Compile with Tectonic or pdflatex + bibtex.
+% \shortpapertrue selects the self-contained core article.
+\newif\ifshortpaper
+\shortpaperfalse
+\ifdefined\CoreVersion\shortpapertrue\fi
+\newif\ifjournalreview
+\newif\ifcompact
+\ifdefined\TwoColumns\compacttrue\fi
+\ifdefined\ReviewVersion\journalreviewtrue\fi
+\ifjournalreview
+\RequirePackage[T1]{fontenc}
+\ifcompact
+\documentclass[10pt,journal,twocolumn]{IEEEtran}
+\else
+\documentclass[11pt,journal,onecolumn,draftclsnofoot]{IEEEtran}
+\fi
+\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,50,76}
+\definecolor{sea}{RGB}{0,91,99}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Fixed-Length Feedback Reliability of Finite Discrete Memoryless Channels},
+pdfauthor={singletaps}}
+\setlength{\emergencystretch}{2em}
+\ifjournalreview\else
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt}
+\fi
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Ps}{\Pi_*}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Rat}{\mathbb Q}
+\newcommand{\Rs}{R_{\mathrm{s}}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\Eex}{E_{\ex}}
+\newcommand{\Ert}{E_{\mathrm{rate}}}
+\newcommand{\Esm}{E^{+}}
+\newcommand{\Esp}{E_{\mathrm{sp}}}
+\newcommand{\Eg}{E_{\mathrm{g}}}
+\newcommand{\Ec}{E_{\mathrm{c}}}
+\newcommand{\Ea}{E_n^{\av}}
+\newcommand{\Em}{E_n^{\max}}
+\newcommand{\pa}{P_{\av}^{*}}
+\newcommand{\pmx}{P_{\max}^{*}}
+\newcommand{\D}{D_{\mathrm{KL}}}
+\newcommand{\unif}{\mathrm{Unif}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\KL}[2]{D\bigl(#1\Vert #2\bigr)}
+\newcommand{\Del}{\Delta}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\propref}[1]{Proposition~\ref{#1}}
+\newcommand{\appref}[1]{Appendix~\ref{#1}}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sfrac}[2]{\tfrac{#1}{#2}}
+\ifjournalreview\else
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Fixed-length feedback reliability}\hfill\textcolor{sea}{\ifshortpaper Core article\else Full preprint\fi}\hspace{2em}}
+\fi
+\begin{document}
+\ifjournalreview
+\title{Fixed-Length Feedback Reliability of Finite Discrete Memoryless Channels}
+\author{singletaps}
+\maketitle
+\else
+\thispagestyle{plain}
+\fi
+\input{sections/01-introduction}
+\input{sections/02-model}
+\input{sections/03-support}
+\input{sections/04-multiple}
+\input{sections/05-plan}
+\input{sections/06-extraction}
+\input{sections/07-integers}
+\input{sections/08-information}
+\input{sections/09-recovery}
+\input{sections/10-records}
+\input{sections/11-achieve}
+\input{sections/12-converse}
+\input{sections/13-smoothing}
+\input{sections/14-clocks}
+\input{sections/15-close}
+\input{sections/16-cycle}
+\input{sections/17-discussion}
+\ifjournalreview\appendices\else\appendix\fi
+\input{sections/a-estimates}
+\ifshortpaper\else
+\input{sections/b-layers}
+\input{sections/c-depth}
+\input{sections/d-copies}
+\input{sections/e-gain}
+\input{sections/f-explicit}
+\input{sections/g-certificates}
+\fi
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

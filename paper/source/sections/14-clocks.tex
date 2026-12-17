@@ -1,0 +1,298 @@
+\section{Controlling lost time and returning to the original tree}\label{sec:clocks}
+
+The number of virtual records may grow as fast as $A^{20}$.
+A bound that charges every pause once per record would be too large.
+We instead charge a shared rank reference, a shrinking set of direct
+matches, or the leading group across all average segments.
+
+\subsection{Three bounds on pauses}
+\begin{lemma}[Total paused time]\label{lem:pauses}
+For the coupling of \secref{sec:smoothing} let $U$ be the number
+of pauses divided by $n$ up to stopping. Then
+\begin{equation}\label{eq:pause}
+ \limsup_n\sup_{\text{paths and trees}}U\le1000C_{\mathrm{sm}}^3t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Ordinary segments, rank references.}
+On a pause choose a forbidden $y$ with $Q_I(y)>t^{12}/m$. If a rank
+reference forbids it, charge one such reference. For a descendant group
+the price-one bound gives
+\[
+ F^A-b\le\sum_o Q_I(o)\log\sum_a\pi_a W^A_a(o)
+                 \le-At^{12}/m .
+\]
+New singletons from this reference and original rank singletons also
+use retained rows, so the same bound applies to their score movement.
+The maximum descendant score plus remaining log count (zero count
+coordinate for a singleton) cannot increase even at extraction.
+It starts at most $R$, and remains at least $-5C_{\mathrm{sm}}$ while active.
+Allow the last update to remove the reference. The time charged per
+reference per segment is at most $6C_{\mathrm{sm}}m/(At^{12})+1/n$.
+Summing over the squares and the rank-singleton reference, and then
+over segments, gives limiting time at most
+$120C_{\mathrm{sm}}^4t^{-232}/A\le120C_{\mathrm{sm}}^3t$.
+
+\topic{Ordinary segments, direct singletons}
+Otherwise some real direct input forbids $y$. For $k_0\ge2d/t$
+the reassignment ensures each input occurs at least $tk_0/(2d)$
+times, and for smaller $k_0$ at least one unmodified row forbids $y$.
+The mean score decrease over these singletons is at least
+$At^{13}/(2dmn)$. Order the initial $k$ direct singletons by departure
+time, breaking ties arbitrarily. The $j$th has always been charged with
+denominator at least $k-j+1$. Its total loss is at most
+$5C_{\mathrm{sm}}+(A+\log m)/n$, including its last overshoot. Hence the sum of
+mean decreases in a segment is at most
+$[5C_{\mathrm{sm}}+(A+\log m)/n](1+\log K)$. The total limiting time charged is at most
+\[
+ 40C_{\mathrm{sm}}dm\,t^{-73}(1+\log K)/A\le840C_{\mathrm{sm}}^3t^{47},
+\]
+using $1+20\log A\le21\sqrt A$.
+\ifshortpaper\else
+To see why the dependence is logarithmic, write $\Delta_i(s)$ for
+the score loss of direct singleton $i$ at virtual step $s$,
+and $k_0(s)$ for the size of this pool before updating. Number the
+singletons by their order of departure. Then
+\[
+ \sum_{s:k_0(s)>0}\frac{\sum_{i\ {\rm present}}\Delta_i(s)}{k_0(s)}
+ \le\sum_{j=1}^k \frac{\sum_{s:\,j\ {\rm present}}\Delta_j(s)}{k-j+1}.
+\]
+This bound uses nonnegativity of the losses. It also explains why
+singletons newly extracted inside the segment cannot be placed in
+the same pool. The denominator estimate uses the absence of arrivals.
+\fi Also, selection counts of survivors
+differ by at most one since only the least selected are incremented.
+A selection step increases the mean by at most $t$, and a deletion
+from $k$ to $k'>0$ raises it by at most $(k-k')/k\le\log(k/k')$.
+Thus a surviving direct singleton satisfies
+\begin{equation}\label{eq:selection}
+ n^{-1}\sum\chi\le tu+(1+\log K)/n .
+\end{equation}
+
+\topic{Average segments}
+On every noncommon column some row has probability zero. The uniform
+input component and $A/P_0\ge\log2$ give
+$\ell^A_{\pi,P_0}(y)\le P_0\log(1-t/(2d))$ there. Every group successor
+on a pause therefore satisfies
+\begin{equation}\label{eq:groupdrop}
+ F^A-P_0 b\le-P_0t^3/(2d)=-1/(2dt).
+\end{equation}
+Use a single quantity across the entire comparison,
+\ifcompact
+\[
+ Z_*=\max\left\{-5C_{\mathrm{sm}},\ \max_{(x,s)\ {\rm active\ group}}
+   [x+\min(P_0s,t/4)]\right\}.
+\]
+\else
+\[
+ Z_*=\max\left(\{-5C_{\mathrm{sm}}\}\cup
+  \{x+\min(P_0s,t/4):(x,s)\text{ an active group}\}\right).
+\]
+\fi
+With no active group take $Z_*=-5C_{\mathrm{sm}}$. It starts at most $t/4$ and never increases, even under reorganization.
+Unless the update triggers an early segment ending, some group remains
+at score at least $M-t/4$, where $M$ is the initial peak. Thus a group
+attaining the updated $Z_*$ has score at least $M-t/2$. Its ancestor
+had $s<s_0$ by the average-segment rule. Since $P_0s_0=t^2<t/4$,
+the truncation is inactive on that line. Equation~\eqref{eq:groupdrop}
+forces a decline of at least $1/(2dtn)$. Allowing one exceptional step
+per segment gives time at most $2dt(5C_{\mathrm{sm}}+t/4)+N_*/n$.
+The three bounds imply~\eqref{eq:pause}.
+\ifshortpaper\else
+In fact, summing the three limiting contributions gives at most
+\begin{align*}
+ &120C_{\mathrm{sm}}^3t+840C_{\mathrm{sm}}^3t^{47}
+                 +12C_{\mathrm{sm}}^2 t\\
+ &\hspace{25mm}\le 972C_{\mathrm{sm}}^3 t <1000C_{\mathrm{sm}}^3 t .
+\end{align*}
+The losses allowed for the last step of a reference or a segment
+vanish for fixed $A,t,K$. The drop of $Z_*$ is charged only once
+over the entire play. Reinitializing it at each segment would
+introduce a factor of order $t^{-60}$.
+\fi
+\end{proof}
+
+\subsection{Renewing the matching}
+Combine~\eqref{eq:selection} with~\eqref{eq:segmententropy} and put
+\ifcompact
+\[
+\begin{gathered}
+ b_{\rm seg}=60C_{\mathrm{sm}}^2tu+(1+\log m)n^{-1}\sum(1-p)\\
+ +L(1+\log K)/n+e_{\rm seg}.
+\end{gathered}
+\]
+\else
+\[
+ b_{\rm seg}=60C_{\mathrm{sm}}^2tu+(1+\log m)n^{-1}\sum(1-p)
+                    +L(1+\log K)/n+e_{\rm seg}.
+\]
+\fi
+Then $n^{-1}\sum l+\Delta Z\le B_q+b_{\rm seg}$ for every reference
+still needed. As in~\eqref{eq:bins}, bin only the \emph{surviving}
+members of the initial $k$ by $\floor{n\zeta_i}$. Dead members contribute
+zero to the exponential sum. For the best bin of minimum move $c$
+and log count $r''$,
+\ifcompact
+\[
+\begin{gathered}
+ c-q\Delta\ge B_q-\epsilon_n,\quad \Delta=r'-r''\ge0,\\
+ \epsilon_n=(1+P\log(\ceil{nL}+3))/n .
+\end{gathered}
+\]
+\else
+\[
+ c-q\Delta\ge B_q-\epsilon_n,\quad
+ \Delta=r'-r''\ge0,\qquad
+ \epsilon_n=(1+P\log(\ceil{nL}+3))/n .
+\]
+\fi
+Here $B_q\ge-J_0u$ and $q\Delta\le J_0u+\epsilon_n<\sigma/4$ for large
+$n$. Thus $r''\ge3\sigma/4$, and the new rank score is at least
+$Y_{(k)}+c$. Keep it when $r''\ge\sigma$. Otherwise convert groups
+to averages using $Ps'-3P\sigma\le\psi(s'-r'')$ and convert rank
+singletons to free direct matches among the new first $2K$. The bin
+contains at least $T$ and $2K$ members. An old average with surviving
+descendants has retained its original $T$ members on common outputs.
+Direct matches that persist keep their indices.
+
+For a rank group ending as a group write $v=x'-x\le0$ and
+$b=s-s'\ge0$ for total changes along the lineage. Then
+$v-qb\le n^{-1}\sum l$. Since $a$ cannot increase, the cost change
+plus entropy difference is at most
+\[
+ v+\psi(s-r'+\Delta-b)-\psi(s-r')-c+\Delta Z .
+\]
+One cannot bound $b$ by $Lu$ on the smoothed table. If
+$b>\Delta+(L+\log m)u$, the displayed bound is nonpositive by
+$\psi'\ge1$, $-c\le Lu$ and $\Delta Z\le u\log m$. Otherwise
+$|\Delta-b|\le D_1=(J_0+2C_{\mathrm{sm}})u+\epsilon_n$. The price mismatch
+and Taylor estimate bound the increase by
+\[
+ b_{\rm seg}+\epsilon_n+t^{62}D_1+\tfrac12 t^{-18}D_1^2
+ \le b_{\rm seg}+300C_{\mathrm{sm}}^2tu+o(1),
+\]
+since $u^2\le t^{60}u$. This holds simultaneously for all descendants.
+\ifshortpaper\else
+
+To check the cancellation, the linear term from $\psi$ gives
+\begin{align*}
+ v+q(\Delta-b)-c+\Delta Z
+ &=(v-qb+\Delta Z)+(q\Delta-c)\\
+ &\le (B_q+b_{\rm seg})+(-B_q+\epsilon_n).
+\end{align*}
+For the remaining terms, $J_0+2C_{\mathrm{sm}}\le
+22C_{\mathrm{sm}}t^{-9}$ and $D_1\le22C_{\mathrm{sm}}t^{-9}u+\epsilon_n$.
+Thus the derivative mismatch contributes at most
+$22C_{\mathrm{sm}}t^{53}u+o(1)$, and the quadratic term at most
+$242C_{\mathrm{sm}}^2t^{24}u+o(1)$. The power $24$ is
+$60-18-2\cdot9$. In particular the large possible per-step cost
+$L_A$ has disappeared from the deterministic segment remainder.
+\fi
+
+An average group uses $v-Pb\le n^{-1}\sum l$, and the new average
+dominates the old average plus its movement. Original rank singletons
+use the bin estimate at price one. Original direct singletons use
+\eqref{eq:segmententropy}. These cases cost at most $b_{\rm seg}+\epsilon_n$.
+A singleton born from a rank group inherits the renewed rank or a
+direct match. By nonincrease and $\psi(s-r')\ge-r'$ its cost increase
+including entropy is at most $-6t+\Delta+(L+\log m)u<0$.
+One born from an average group takes a free direct match in the first
+$2K$. Those scores are at least the new top-$T$ average minus $2KL/T$,
+so its increase is at most $-6t+3P\sigma+(L+\log m)u+2KL/T<0$.
+All direct matches can be assigned together since at most $K$ are needed.
+
+Take the maximum over active positions and add $Pw$ for rebinning.
+This applies also to the last segment and the segment first crossing
+$10C_{\mathrm{sm}}$. Summing to the stopping boundary $\tau$ gives
+\begin{equation}\label{eq:stopclock}
+ \Ee[D_{0,\tau}+Z_\tau]\le
+ 2t+4t^{12}+360C_{\mathrm{sm}}^2t+(1+\log m)\Ee U+o(1).
+\end{equation}
+The number of segments is bounded for fixed parameters, so all vanishing
+terms still vanish after summation.
+
+\subsection{Completing the real block}
+\begin{lemma}[One real padding step]\label{lem:padding}
+Let $r=1$ and $G_0(p)=\sum_i p_i-\max_i p_i$ for a nonnegative
+likelihood vector $p$. For any current input assignment $(a_i)_i$,
+\begin{equation}\label{eq:padding}
+ \exists y:\quad G_0((p_i W_{a_i}(y))_i)\ge[w_* /(2m)]G_0(p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Order the entries by decreasing mass and pair successive indices.
+The even entries sum to at least $G_0(p)/2$, since each dominates
+the following odd entry if present. Assign each pair a possible
+output common to its two rows. Some column receives pairs whose
+smaller entries sum to at least $G_0(p)/(2m)$. Both entries in
+each such pair retain at least $w_*$ times the smaller initial mass.
+At most one entry in total is removed in forming the new tail.
+\end{proof}
+
+Use \lemref{lem:padding} at log cost at most $L'=L+\log(2m)$ per use.
+
+Write $g_{\rm v}$ for the virtual terminal score. On the real
+output string $y^n$ we use the final score
+\[
+ g_{\rm r}=n^{-1}\log G_0((W_i(y^n))_i).
+\]
+The tail inside the logarithm has no factor $1/M_n$.
+
+\topic{Normal completion}
+Pad $nU$ real uses. We have
+$g_{\rm v}-g_{\rm r}\le D_{0,\tau}+8t+L'U+o(1)$. Indeed the rank
+and average bounds used in \secref{sec:converse} apply on live scores,
+and distinct direct matches cover the second largest singleton.
+\topic{Early completion}
+Suppose $D_{0,\tau}\ge10C_{\mathrm{sm}}$ after $j$ real uses. At least two
+messages are live at the stopping boundary. Their likelihoods are
+each at least $w_*^j$, so the unnormalized tail there is at least
+$w_*^j$. Iterating~\eqref{eq:padding} for the remaining uses gives
+\[
+ g_{\rm r}\ge -\frac{j}{n}L-\frac{n-j}{n}L'\ge-L'.
+\]
+The last bound is the one used in the R1 formal comparison. In fact, the final
+tail is positive, so at least two messages have positive final likelihood.
+Each such likelihood is a product of $n$ positive channel entries,
+hence at least $w_*^n$. Removing the largest leaves at least one
+such term, giving the stronger absolute bound $g_{\rm r}\ge-L$.
+
+Continue the virtual game with optimal maximizing responses.
+Its terminal score is at most $R$, and its uncounted entropy is at
+most $\log m$. Even the weaker estimate suffices since
+$R+\log m+L'\le5C_{\mathrm{sm}}<10C_{\mathrm{sm}}\le D_{0,\tau}$.
+
+Under the resulting auxiliary output law $\mathbb P$, each virtual
+play guarantees its initial value. The entropy chain bound yields
+\ifcompact
+\[
+\begin{gathered}
+ V_{K,n}(W^A,R)\le \Ee g_{\rm r}+H(\mathbb P)/n+\Ee[D_{0,\tau}+Z_\tau]\\
+ +8t+L'\Ee U+o(1).
+\end{gathered}
+\]
+\else
+\[
+ V_{K,n}(W^A,R)\le
+ \Ee g_{\rm r}+H(\mathbb P)/n+\Ee[D_{0,\tau}+Z_\tau]
+                    +8t+L'\Ee U+o(1).
+\]
+\fi
+If $B(y^n)$ is the unnormalized error tail of the original tree,
+$\Ee\log B(Y^n)+H(\mathbb P)\le\log\sum_{y^n}B(y^n)$ by log-sum.
+The auxiliary law is supported on positive tails. Applying
+\lemref{lem:pauses} and~\eqref{eq:stopclock}, minimizing over real trees
+and taking the time limit proves~\eqref{eq:clocks}.
+
+\begin{proof}[Completion of \thmref{thm:smooth}]
+The parties may simulate $W^A$ on $W$ by agreed independent replacements
+of outputs with uniform draws. The encoder can reconstruct the past
+replacements from feedback. Fix a seed with average error no larger
+than the randomized average. Successive uniform replacements compose,
+so $\Eg(W^A,R)$ increases with $A$ and is bounded above by
+$\liminf_n\Ea(W,M_n)$. This is finite by~\eqref{eq:padding} applied to
+initial unit likelihoods. Equations~\eqref{eq:chooseK} and~\eqref{eq:clocks}
+bound the limsup by $\Eg(W^A,R)+400/A+10^5C_{\mathrm{sm}}^4t$. Let $t=A^{-1/240}$
+and then $A\to\infty$. The same argument for $2M_n$ and expurgation
+prove the maximum-error assertion. The finite bounds give~\eqref{eq:smootherror}.
+\end{proof}

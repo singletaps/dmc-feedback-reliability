@@ -1,0 +1,132 @@
+\section{A strict gain from two rates of progress}\label{app:gain}
+
+Continue with \appref{app:copies}. Suppose $a<1-q$ and write
+$g=1-a$, $b_0=q/g$. The static split below attains $b_0$. We prove
+a strict improvement for the normalized exponent $B'=(\Ec(W)-C_b)/D$.
+
+\begin{proposition}\label{prop:gain}
+Set $d_1=aq(1-b_0)/2$, $R_1=d_1/4$ and $K_1=q/(b_0+3R_1)^2$. Then
+\[
+ B'>b_0+\frac{K_1d_1^2}{200a}.
+\]
+If $\kappa=k\ge4$ and $a=2/k$, then
+$B'>1/(k-2)+1/(2000k^2)$.
+\end{proposition}
+
+\begin{proof}
+It suffices to construct a real tree as in \appref{app:copies}
+using remaining allowance $q$, since $t\ge q$. When $t\ge1$, the
+claimed bounds also follow from $B'=t$ and the strict upper bound
+one on the constructed target below.
+
+\topic{A restart rule}
+For mass $s$ and desired speed $q<u<1$, put $\phi(u)=1-q/u$.
+Leave $s\phi(u)$ idle and assign proportion $p=u$ to the remaining
+$sq/u$. Without jumps this latter mass moves at the prescribed speed.
+At a jump the idle part disappears and the moving part yields mass
+$\kappa u\,sq/u=s$. Restart the same split. Each jump loses at most
+one segment's progress. Several batches can use this rule together
+provided $\sum_i s_i\phi(u_i)\le a$. At $u=b_0$, $\phi(u)=a$, giving
+the static split at the root, up to the vanishing loss $Jh$.
+
+\topic{Before the first jump}
+Keep mass $a$ idle and divide the rest into two equal parts of size
+$g/2$. In continuous time $0\le v<1$ choose speeds $p_\pm(v)$ with
+common target $b$ and remaining requirements
+\[
+ u_\pm(v)=\frac{b-\int_0^v p_\pm(w)\,dw}{1-v}.
+\]
+Use brackets for the mean of the two values. A first jump at $v$
+would leave masses $\kappa g p_\pm(v)/2$. Restart is possible if
+\begin{equation}\label{eq:restart}
+ \langle p\phi(u)\rangle\le a/(\kappa g)=b_0-q .
+\end{equation}
+Let $\tau=-\log(1-v)/a$, using primes for $\tau$ derivatives, and put
+$F_0(u)=u-q\log u$. Since $p=u-u'/a$ and $F_0'=\phi$,
+\begin{equation}\label{eq:twospeeds}
+ \langle p\phi(u)\rangle=\langle u\rangle-q-
+                 a^{-1}\frac{d}{d\tau}\langle F_0(u)\rangle.
+\end{equation}
+We construct two paths which start together above $b_0$ and meet again
+at $b_0$ when $\tau=1$. Thereafter set both $p=u=b_0$.
+
+\topic{Choosing and bounding the paths}
+Use the stated $d_1,R_1,K_1$ for the general assertion. For the sharper
+case $q=1/k$, $a=2q$ use instead
+$d_1=aq/2=q^2$, $R_1=d_1/4$, $K_1=1/(5q)$.
+For $0\le \tau\le1$ put
+\[
+ r_1(\tau)=d_1\tau(1-\tau),\quad
+ z(\tau)=\frac{K_1}{6}\int_{\tau}^1 r_1(v)^2\,dv,\quad
+ w(\tau)=(1+\tau+\tau^2)z(\tau).
+\]
+Here $0\le w\le K_1R_1^2/2$, $|w'|\le K_1R_1^2/2$ and
+$w'\ge w-K_1r_1^2/2$, by differentiation and $1+2\tau\ge1+\tau+\tau^2$.
+Choose $m_1(\tau)\in[b_0-R_1,b_0+2R_1]$ by
+\begin{equation}\label{eq:twocurves}
+ \tfrac12[F_0(m_1+r_1)+F_0(m_1-r_1)]=F_0(b_0)+w(\tau),
+ \qquad u_\pm=m_1\pm r_1 .
+\end{equation}
+
+Both arguments lie in $[b_0-2R_1,b_0+3R_1]\subset(q,1)$.
+Indeed $b_0-2R_1\ge q/(1-a/2)$ since $d_1\le aq/2$.
+For the upper endpoint use the factor $1-b_0$ in the general case,
+and $b_0\le2q$, $q\le1/4$ in the sharper case. On this interval
+$\phi\ge a/2$ and $F_0''=q/u^2\ge K_1$, using
+$b_0+3R_1\le(2+3/16)q$ in the sharper case.
+The left side of~\eqref{eq:twocurves} increases strictly in $m_1$.
+It is at most $F_0(b_0)$ at the lower endpoint and at least
+$F_0(b_0)+aR_1$ at the upper one. Since $K_1\le1/q$ and
+$K_1R_1^2/a\le d_1/32$, the solution exists uniquely and is differentiable.
+
+The estimate $|\phi(u_+)-\phi(u_-)|\le2R_1/q\le a/4$ gives
+$|m_1'|\le K_1R_1^2/a+d_1/4\le d_1/3$.
+Thus $|u_\pm'|/a\le2q(1-b_0)/3$ in the general case, and at most
+$2q/3$ in the sharper case. This makes $p_\pm$ positive. Their upper
+bounds are respectively
+$b_0+(3aq/8+2q/3)(1-b_0)<1$ and
+$b_0+3R_1+2q/3<1$. The speeds can have a jump at $\tau=1$.
+Taylor's lower bound about $b_0$ gives
+\[
+ w\ge a(m_1-b_0)+\tfrac12 K_1[(m_1-b_0)^2+r_1^2].
+\]
+It follows that $w'\ge a(m_1-b_0)$, which gives~\eqref{eq:restart}
+by~\eqref{eq:twospeeds}. At the start $b=m_1(0)$ satisfies
+$F_0(b)-F_0(b_0)=K_1d_1^2/180$ since
+$\int_0^1v^2(1-v)^2\,dv=1/30$. For $\Delta=K_1d_1^2/(200a)$
+we have $\Delta/(aq)\le1/800$ and
+\[
+ F_0(b_0+\Delta)-F_0(b_0)\le(a+\Delta/q)\Delta<K_1d_1^2/180 .
+\]
+Thus $b>b_0+\Delta$. In the sharper case $\Delta=1/(2000k^2)$.
+
+\topic{Passing to a finite tree}
+Use target $b-(J+1)h$. Before the first jump use the segment means
+of $p_+$ and $p_-$. Ordinary progress is exactly the integral.
+If the first jump is in $[v_0,v_1]$, take the integral mean of the vector
+\[
+ (p_+,p_-,p_+\phi(u_+),p_-\phi(u_-)).
+\]
+Its range with both one-sided limits is compact. By the convex hull
+theorem in $\R^4$ the mean is a mixture of at most five sample vectors
+at $v_i$ with weights $\lambda_i$. Split the two jump masses into
+$\kappa g\lambda_i p_\pm(v_i)/2$. The first two coordinates reproduce
+the predicted masses exactly. The last two and~\eqref{eq:restart}
+permit restart at speeds $u_\pm(v_i)$. No actual jump time has to be
+known in advance. The first lost segment costs at most $h$ since
+\[
+ \int_0^{v_0}p_\pm(v)\,dv+(1-v_1)u_\pm(v_i)
+ =b-\int_{v_0}^{v_i}p_\pm(v)\,dv-(v_1-v_i)u_\pm(v_i)\ge b-h .
+\]
+Later jumps cost at most $Jh$. Without a jump, integration to the
+end gives $b$ and only the initial idle mass remains. With jumps,
+the restart rule leaves at most $a$ unfinished unless the jump cap
+is reached first, when no terminal constraint is imposed. Earlier
+exits can be deleted. Total mass never exceeds $\kappa$, so choose
+$S\ge\kappa$. Let $e\downarrow0$ in~\eqref{eq:realprojection}, using
+$(J+1)h\to0$. This gives $B'\ge b$ and proves the strict inequalities.
+\end{proof}
+
+The comparison is with the specified static split. If $t$ is already
+large, this estimate alone gives no strict improvement over sphere packing.
+

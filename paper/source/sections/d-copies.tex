@@ -1,0 +1,130 @@
+\section{Common copies of a possibly asymmetric channel}\label{app:copies}
+
+Start with a base channel $W^0$ satisfying $2\le r<\kappa$ and having
+an optimal support reference positive on every base output. Keep
+all rows and add a copy of each, running that row with probability
+$\epsilon\in(0,1)$ and otherwise emitting the same new symbol $z$.
+Let $W$ be the enlarged table. With the base optimal sets and cost
+indicated by a superscript or subscript zero, put
+\[
+ q=1/\kappa,\quad a=\alpha,\quad D=-\log\epsilon,\quad
+ C_b=\max_{\pi\in\Pi^0}\min_{Q\in\Q^0}d_0(\pi,Q),\quad
+ t=\frac{\Esp(W,\Rs)-C_b}{D}.
+\]
+
+\begin{theorem}[Comparison of common copies]\label{thm:universal}
+One has $t\ge q$. For $t\ge1$, $\Ec(W)=\Esp(W,\Rs)$.
+For $q\le t\le1$ the exact critical exponent has the form
+\begin{equation}\label{eq:universal}
+ \Ec(W)=C_b+D\,\mathcal F(\kappa,a,t),\qquad
+ t\le\mathcal F(\kappa,a,t)\le1 .
+\end{equation}
+For fixed $\kappa,a$ this function is nondecreasing and 1-Lipschitz
+on realizable values of $t$. At $t=1$ its value is one. For $t<1$,
+\begin{equation}\label{eq:saturation}
+ \mathcal F(\kappa,a,t)=1\quad\Longleftrightarrow\quad a\ge1-q .
+\end{equation}
+\end{theorem}
+
+\subsection{Reduction to two successors}
+A copy contains its original support, so replacing any copy by its
+original can only ease zero-error packing. Thus $r,A_j,\alpha$ are
+unchanged. The base optimal input extended by zero and the base optimal
+output extended by zero witness unchanged $\kappa$. Every optimal output
+has zero mass at $z$, since positive mass there would give, after
+renormalization, a strictly better base guarantee on the original rows.
+Consequently $Y_*$ consists of all base columns.
+
+For $U\in\Ps$ merge originals and copies into $\pi\in\Pi^0$ and let $p$
+be the total copy proportion. Then
+\[
+ d(U,Q)=d_0(\pi,Q)+Dp,\qquad \kappa\lambda_z(U)=\kappa p .
+\]
+Every pair $\pi\in\Pi^0$, $0\le p\le1$ is realized by proportional
+splitting. Membership in $\Pi$ adds only $p\le q$.
+Thus $B_{\Y}=C_b+Dq\le B$ and $B_*=C_b+D$.
+By~\eqref{eq:listlower}, \eqref{eq:Pupper} and~\eqref{eq:sandwich},
+$B\le\Ec(W)\le\max(B,B_*)$. This proves the range assertions.
+
+Fix $S,H,J,a_+$ of \secref{sec:parameters}. Define a real allocation
+tree with initial mass one at progress $x=0$. Remove any label satisfying
+$x+(1-jh)t\ge b$. Impose the same post-exit mass bound $S$, jump cap
+$J$ and terminal test $a_+$, in that order. Each label may split into
+finitely many portions, each assigned $p\in[0,1]$. The ordinary child
+keeps its mass and adds $hp$ to progress. The jump child multiplies the
+mass by $\kappa p$ and leaves progress unchanged. Both advance one step.
+Let $T(t)$ be the supremum of feasible $b\in[0,1]$. Increasing $t$ can
+only accelerate exits. Reducing the target by the increase of $t$
+also allows the reverse simulation by deleting earlier exits and their
+descendants. Hence $T$ is nondecreasing and 1-Lipschitz.
+
+For $t\le1$ the following bounds compare this tree with~\eqref{eq:Pe}.
+\begin{equation}\label{eq:realprojection}
+ C_b+DT(t)-\nu-C_bJh-2e\le P_e\le C_b+DT(t)+4\nu .
+\end{equation}
+For the right inequality use a net point approximating a minimizer
+of $\max_{\pi\in\Pi^0}d_0(\pi,Q)$. Keep both successors and set $p$
+on each portion to its copy proportion. Then $v\le C_b+Dp+4\nu$
+and $c\le jhC_b+Dx+4\nu$. At every planned exit,
+$P_e\le C_b+D[x+(1-jh)t]+4\nu$. Thus target $(P_e-C_b-4\nu)/D$,
+or zero if negative, exits no later. It is at most one by~\eqref{eq:Pupper}.
+
+For the other inequality fix a base input guaranteeing $d_0\ge C_b$
+against all optimal references. For every requested net point split
+this input proportionally at the real portion's $p$. Choose $v$ within
+$\nu$ of $d$, satisfying~\eqref{eq:assign}. On all branches
+$c\ge jhC_b+Dx-\nu-C_bJh$, with the last subtraction allowing the lost
+base cost on jumps. Thus every exit at $b$ permits a planned exit at
+$C_b+Db-\nu-C_bJh-e$ rounded down to a multiple of $e$, or zero if
+negative. Combine equal labels by linearity and take the supremum over
+$b$. This proves~\eqref{eq:realprojection} without assuming attainment.
+
+Two channels with the same $\kappa,a$ can use common $C_{\mathrm{crit}},S,a_0,\omega,u$,
+$J,H,\nu,a_+$ and $\delta_0=1$, by using only originals for $U^0$.
+The other data may differ. Along $e\downarrow0$, the common real tests
+and~\eqref{eq:realprojection} give equality of normalized values at
+equal $t$, and the stated comparison at different $t$.
+This establishes that $\mathcal F$ in~\eqref{eq:universal} is well defined.
+
+\subsection{The saturation criterion}
+If $a\ge1-q$, hold fraction $1-q$ of the mass at $p=0$ and assign
+$p=1$ to the rest. Until the first jump keep these assignments.
+A jump removes the idle fraction and restores exactly unit mass.
+Restart the split on each jump. On paths with fewer than $J$ jumps
+the active fraction attains target $1-Jh$, leaving at most $1-q$
+for protection. Exits taken earlier only reduce the required mass.
+Now apply~\eqref{eq:realprojection}.
+
+For necessity suppose $a<1-q$, $t<1$, and $\Ec(W)=A=C_b+D>B$.
+Choose fixed $\delta>0$ and $0<\tau<1/2$ so
+$B+\delta+\tau(L+\Rs)<A$. Use the constant $S_0>1$ of
+\thmref{thm:multiple} at tolerance $\delta$. In optimal codes at large
+$n$ every prefix of length $i\le\tau n$ has fewer than $S_0\kappa^{n-i}$
+compatible messages. Otherwise they have prior mass at least
+$\kappa^{-i}/2$, the prefix probability for each is at least $e^{-Li}$,
+and the residual error averaged over them is at least
+$e^{-(n-i)(B+\delta)}$. This contradicts the limiting exponent.
+
+Use the extraction of \secref{sec:extraction} at target
+$e\floor{(A-9e)/e}$ for small $e$. Applying~\eqref{eq:massref} and
+the preceding count bound prefix by prefix strengthens the early mass
+bound to $S_0$ whenever $jh\le\tau$. Project to the real tree as above.
+The resulting targets $\tilde b$ tend to one with the same fixed early
+bound, even though $S$ may grow.
+
+Choose $\gamma,\xi>0$ so $c=1-(1+\gamma)q/(1-\xi)>a$ and fix an
+integer $m_0$ with $(1+\gamma)^{m_0}>S_0$. In the first $\tau H$ steps
+make at most $m_0$ attempts of at most $\floor{\tau H/m_0}$ steps each.
+We may take $J>m_0$ as $e\downarrow0$. There are no early exits since
+$\tau+(1-\tau)t<\tilde b$. Starting with mass $s\ge1$, follow the
+ordinary branch until a jump would give at least $(1+\gamma)s$, then
+take that jump and begin the next attempt. All attempts cannot succeed.
+In a full failed interval every step has integrated copy proportion
+less than $(1+\gamma)qs$. Ordinary mass is conserved, so by averaging,
+mass at least $cs$ has mean progress rate at most $1-\xi$ during that
+interval. Follow only ordinary branches afterwards. Even granting
+unit speed over all other times, this mass cannot exceed
+$1-\xi\tau/(2m_0)$ in progress plus remaining allowance for large $H$.
+It therefore never exits for small $e$. Terminal mass at least $c>a_+$
+contradicts the test, proving~\eqref{eq:saturation}.
+

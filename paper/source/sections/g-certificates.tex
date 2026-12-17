@@ -1,0 +1,118 @@
+\section{Formal statements and reproducibility}\label{app:certificates}
+
+The software record is \cite{singletaps2026dmc}, DOI
+\href{https://doi.org/10.5281/zenodo.25298406}{10.5281/zenodo.25298406}.
+We identify the reviewed source by the checks below. The published
+software reference and a local audit log serve different purposes.
+The numerical counts in this appendix refer specifically to revision R1
+of the audit. They need not apply to other releases.
+
+\subsection{Where to check the hard steps}
+The paths below are relative to \code{Lean/FeedbackDMC}.
+The declarations in the right column are relative to their track
+namespace. See also \appref{app:estimates} for the unified interface.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Text & Directory & Selected declaration\\
+\midrule
+\eqref{eq:CV} & TrackA & \texttt{achievability\_CV}\\
+\eqref{eq:CW} & TrackA & \texttt{converse\_CW}\\
+\eqref{eq:lowergame} & TrackA & \texttt{E\_game\_ge\_sub\_V\_KD\_CT}\\
+\eqref{eq:uppergame} & TrackA & \texttt{E\_game\_le\_sub\_V\_KD\_CT}\\
+\eqref{eq:grid} & TrackA & \texttt{grid\_approx\_error\_CX}\\
+\eqref{eq:fixedreal} & TrackA & \texttt{fixed\_message\_error\_bound}\\
+\eqref{eq:layerzero} & TrackA & \texttt{E\_layer\_zero\_eq\_B\_msg}\\
+\thmref{thm:depth} & TrackA & \texttt{binary\_arbitrary\_depth\_CZ}\\
+\eqref{eq:clocks} & TrackB & \texttt{dh\_dual\_clock\_comparison}\\
+\eqref{eq:smootherror} & TrackB & \texttt{E\_smooth\_quantitative\_DD}\\
+Corollary~\ref{cor:continuous} & TrackB & \texttt{E\_smooth\_continuous\_in\_channel\_DI5}\\
+\lemref{lem:interior} & TrackC & \texttt{converse\_lemma\_R\_part2}\\
+\eqref{eq:smoothdisjoint} & TrackC & \texttt{disjoint\_smoothing\_eq\_spherePacking}\\
+Corollary~\ref{cor:delay} & TrackC & \texttt{delayed\_zero\_error\_rate\_limit}\\
+\thmref{thm:odd} & TrackC & \texttt{oddCycleDMC\_critical\_jump}\\
+\eqref{eq:multiple} & TrackD & \texttt{DM\_converse}\\
+\secref{sec:parameters} & TrackD & \texttt{exists\_DQParams\_unconditional}\\
+\secref{sec:extraction} & TrackD & \texttt{extract\_DR\_converse}\\
+\lemref{lem:integer} & TrackD & \texttt{ds\_integer\_block}\\
+\eqref{eq:badexit} & TrackD & \texttt{dt\_pathwise\_bound}\\
+\secref{sec:recovery} & TrackD & \texttt{restore\_DU\_achievability}\\
+\eqref{eq:sandwich} & TrackD & \texttt{critical\_sandwich\_sharp\_DP}\\
+Rational feasibility & TrackD & \texttt{DQFeasible\_rat\_iff\_real}\\
+\eqref{eq:universal} & TrackD & \texttt{commonCopyDMC\_criticalExp\_eq\_universalF}\\
+\eqref{eq:saturation} & TrackD & \texttt{universalF\_eq\_one\_iff}\\
+\propref{prop:gain} & TrackD & \texttt{commonCopyDMC\_strict\_gain\_DY}\\
+Sharper gain & TrackD & \texttt{commonCopyDMC\_strict\_gain\_DX}\\
+\thmref{thm:explicit} & TrackD & \texttt{asymmetric47DMC\_exact\_limits}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table locates proof components. Some displayed statements combine
+several declarations, specialize a more general estimate, or follow by
+a short argument in the text. In particular the opening table combines
+a packing limit, an exact-count theorem and a growing-multiple theorem.
+
+\subsection{Reproduction boundary}
+In the reviewed source run \code{bash Lean/verify\_all.sh} from the
+repository root using its toolchain and dependency lock. The recorded
+run used Lean 4.36.0 and Mathlib revision
+\code{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Check the source
+manifest before interpreting counts. The audit tested named roots,
+replayed local declarations and checked an export using NanoDa and
+Lean's default kernel.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Recorded R1 check & Count\\
+\midrule
+FeedbackDMC modules & 40\\
+FeedbackDMC source lines & 94,649\\
+Named project axiom checks & 79\\
+Separate review-client axiom checks & 21\\
+Local replay declarations & 10,306\\
+Local replay theorem entries & 7,740\\
+Dependency closure for axiom inspection & 45,778\\
+Exported declarations & 40,723\\
+Theorem entries in the export & 31,404\\
+Objects checked by NanoDa & 43,458\\
+\bottomrule
+\end{tabular}
+\end{center}
+The SHA-256 digest of the recorded FeedbackDMC export is
+\begin{center}\small\ttfamily
+e10838e22fb423268176d9ae5aa5e88c6a38ede72c538723a33601c422acaa56
+\end{center}
+Local replay excludes 22 generated auxiliary entries. The separate
+\code{RateChecks} library has 75 modules and 513 named audit roots.
+Its counts are excluded from the table. Export checking covers the
+selected roots and their transitive dependencies. It does not imply
+that every local theorem entry was checked by an independent kernel.
+
+For a semantic audit, start with \code{IndependentReview.lean} and
+compare its bare-function expression for the likelihood and decision
+rule with \secref{sec:model}. Check the one-message case before
+converting any real logarithm to an extended exponent. For the critical
+branch, inspect the target test and both directions of
+\eqref{eq:sandwich}. A declaration merely naming the operational
+limsup cannot by itself identify the value with a rational optimization.
+
+
+\subsection{An independent check of the terminal likelihood bound}
+The constant $L+\log(2m)$ in \lemref{lem:padding} controls the
+\emph{relative} loss of the entire tail in a single extra use. A separate
+R2 client, \code{PaddingBoundR2.lean}, checks the \emph{absolute}
+lower bound for any positive final tail. It imports the R1 coupling
+and introduces three theorems in the namespace \code{Paper1R2}.
+The first, \code{positive\_tail\_floor}, removes a maximizing index,
+finds a positive summand in the rest and bounds it below by $w_*^n$.
+The second, \code{positive\_tail\_log}, takes logarithms for $n>0$.
+Finally \code{coupled\_tail\_log} applies this result to each path
+of the coupled process, using positivity from the original library.
+
+These three declarations are separate from the R1 counts above.
+The original proof of the early branch uses only the weaker bound
+$-L-\log(2m)$, which already suffices for the comparison. The R2
+client verifies the sharper observation without changing the
+classification or any approximation constant.

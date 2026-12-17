@@ -1,0 +1,308 @@
+\section{From records to a real encoder}\label{sec:achieve}
+
+Fix the parameters of~\eqref{eq:recordpars} and $K\ge K_0$. Here $D=n$
+and $h=1/n$. We prove
+\begin{equation}\label{eq:CV}
+ \limsup_n[U_n-V_{K,n}(R)]\le100C_{\mathrm{rec}}^2\eta .
+\end{equation}
+The comparison is between arbitrary reachable states at the same time.
+They need not arise from a common output sequence.
+
+\subsection{A matching with a controlled number of positions}
+Partition the real indices into individuals $I$ and at most $J$ nonempty
+groups. Match each individual to a distinct existing singleton on the
+game side or a newly extracted singleton from any group. Match each
+real group $G$ to any game group $(y_G,r_G)$, allowing reuse. Temporarily
+place no bound on extractions. For a probability vector $p$ on messages,
+let $s_i=-h\log p_i$, $\lambda_G=p(G)$, and set
+\[
+ f_i(s)=\begin{cases}
+ -y_i-6\eta,&i\in I\text{ matched to score }y_i,\\
+ \psi(s-r_G)-y_G,&i\in G,\ r_G\ge\sigma,\\
+ Ps-3\eta-y_G,&i\in G,\ r_G<\sigma.
+ \end{cases}
+\]
+Call the latter two types large and small, respectively, referring to
+the matched log count. With $\omega$ the largest within-group spread
+of $X$ (zero if no groups), define
+\begin{align}
+ B_{\mathcal A}(p)&=\sum_i p_i[X_i+f_i(s_i)]
+           -\mu\sum_G\lambda_G^2-\mu\sum_i p_i^2,\notag\\
+ \Phi(X,Y)&=\min_{\mathcal A}
+       \left\{\eta\omega+\beta|I|+\max_p B_{\mathcal A}(p)\right\}.
+ \label{eq:Phi}
+\end{align}
+Products at zero use continuous extension. The outer choices are finite.
+\ifshortpaper\else
+
+The order of the two optimizations in~\eqref{eq:Phi} has a purpose.
+The matching must work for every reweighting of the real messages,
+including the one induced by the next output. The spread charge
+controls variation within a group, and the individual charge limits
+how many positions must be extracted. The two negative squares will
+absorb changes in group masses and individual masses separately.
+No part of this matching is an extra observation made by the encoder.
+\fi
+For group coordinates $D_i(u)=u f_i(-h\log u)$,
+\begin{equation}\label{eq:Dderiv}
+ D_i'=f_i-hf_i',\qquad -uD_i''/h=f_i'-hf_i''\ge1/2
+\end{equation}
+for large $n$, using $f_i''\le P^2/\sigma$ on smooth pieces.
+First derivatives match at the breakpoints. The maximum is unique by
+the quadratic penalty and positive on grouped coordinates by the
+infinite derivative at zero.
+
+At the root use a single group. By concavity the inner maximum is
+attained at uniform $p$, so $\Phi\le o(1)$ from $\psi(R_n-R)$ or
+$PR_n-3\eta$. At the end remove the index matched to a highest existing
+singleton, or an arbitrary index if the chosen highest singleton is
+unmatched or none exists. Remaining individuals have partner score at
+most $g(Y)$. For grouped indices $f_i(s)\ge s-g(Y)-3\eta$.
+Use weights proportional to $e^{nX_i}$ on the remaining indices.
+For individual coordinates the missing entropy is at most
+$h\log(\max(1,|I|))+h$ by the entropy bound for a subprobability,
+which is absorbed by $\beta|I|$ for large $n$ when $I$ is nonempty.
+Removing a largest term minimizes the tail. Thus
+\begin{equation}\label{eq:Phiend}
+ g_n(X)-g(Y)\le\Phi(X,Y)+6\eta+2\mu.
+\end{equation}
+\ifshortpaper\else
+For the entropy step, let $\mathcal R$ be the retained set and
+$p_i=e^{nX_i}/\sum_{k\in\mathcal R}e^{nX_k}$ on $\mathcal R$. With $u=p(I)$ the
+contribution omitted from the individual positions is bounded by
+\[
+ \sum_{i\in I}p_i s_i
+ \le h u\log(|I|/u)
+ \le h\log |I|+h/e \qquad (u>0),
+\]
+where $e$ here is the base of natural logarithms. When $u=0$ the
+contribution is zero. The normalized log sum on $\mathcal R$ equals
+$\sum_i p_i(X_i+s_i)$, so the entropy bound and the two penalties give
+\begin{align*}
+ g_n(X)-g(Y)
+ &\le \sum_i p_i(X_i+s_i)-g(Y)\\
+ &\le B_{\mathcal A}(p)+6\eta+2\mu+\beta|I|.
+\end{align*}
+This holds for each matching, even when the removed index was not
+the most likely real message. Maximizing in $p$ and adding the
+nonnegative spread charge permit minimization over matchings.
+\fi
+
+In a backward comparison we need only states with $\Phi<2C_{\mathrm{rec}}$.
+Otherwise the real remaining value is at most $R_n$ and the game
+value at least $-L$. On reachable states $X_i\ge-L$, every partner
+score is nonpositive and $r_G\le R$. Since $\psi(-r_G)=-r_G$,
+testing a point mass in any of the three cases gives
+$\max_p B_{\mathcal A}\ge-L-R-6\eta-2\mu$, whence $|I|\le4C_{\mathrm{rec}}/\beta$.
+The game can realize the optimal matching, keeping one group per matched
+group and one extra if needed. This uses at most $K_0$ positions.
+
+\subsection{Three properties of an optimal matching}
+\begin{lemma}[Spread and individual weights]\label{lem:weights}
+For large $n$ an optimal matching has $\omega\le\eta^3/4$.
+In each large group all prices are within a factor $e^\eta$ of their
+minimum $q_G$. If $q_G>1$ then $p_i\le e^{-n\sigma}$ there.
+In every small group $p_i<\eta$.
+\end{lemma}
+\begin{proof}
+\emph{Spread.} Keep the individuals fixed and bin the
+other scores in intervals of width $\mu$. In each bin use the partner
+of the largest intersection with an old group. There are at most $J$
+bins. For any new trial probability redistribute each bin mass $u$
+uniformly over this intersection of size $m'\ge m_b/J$ for bin size $m_b$.
+Concavity bounds the new $f$ contribution by
+$u f(\log(m_b/u)/n)$, and the redistributed old contribution is
+$u f(\log(m'/u)/n)$. The difference is at most $uPh\log J$.
+The score loss is at most $\mu$ in total and the penalties cost at most
+$2\mu$. Optimality yields $\eta(\omega-\mu)\le3\mu+Ph\log J\le4\mu$,
+as asserted.
+
+\emph{Large groups.} In a large group, stationarity and~\eqref{eq:Dderiv} give
+\[
+ |\psi(s_i-r_G)-\psi(s_j-r_G)|
+ \le\omega+Ph+2\mu\le\eta\sigma .
+\]
+With $q_G=\min_{i\in G}\psi'(s_i-r_G)$ the derivatives thus lie between
+$q_G$ and $e^\eta q_G$ by~\eqref{eq:pricechange}. If $q_G>1$ every
+$p_i\le e^{-n\sigma}$.
+\ifshortpaper\else
+To make the cancellation explicit, the first variation along
+$\delta_i-\delta_j$ vanishes for $i,j$ in the same group because
+both coordinates are positive. Writing $q_i=\psi'(s_i-r_G)$,
+the two stationarity equations have difference
+\[
+ \psi(s_i-r_G)-\psi(s_j-r_G)
+  =X_j-X_i+h(q_i-q_j)+2\mu(p_i-p_j).
+\]
+The common partner score and the group penalty cancel. This is why
+a bound on the spread of the real scores controls the ratio of
+prices, even if the individual probabilities have very different sizes.
+\fi
+
+\emph{Small groups.} Suppose instead that $p_i\ge\eta$ in such a group. Match
+that index individually to an extraction from its partner. Spread
+does not increase. At any trial $v$ the total increase is bounded by
+$\beta+(2\mu-3\eta)v_i$. The old objective at $v$ is below its maximum
+by at least $\mu(v_i-p_i)^2$ by concavity and the negative squares.
+For $v_i\ge\eta/2$ the first bound is strictly negative, and otherwise
+$\beta-\mu\eta^2/4<0$ bounds the net change relative to the maximum.
+This contradicts optimality. The temporary freedom to extract arbitrarily
+many singletons in~\eqref{eq:Phi} is useful here.
+\end{proof}
+
+\subsection{A uniform one-step estimate}
+Write $hl_i$ for the actual score moves. After the prescribed
+reorganization, take any game assignment and output law $Q$. For an
+individual set $B_i=\sum_y Q_y\log W_{a_i}(y)$ using its game row.
+For a small group use $b=0$, $B_G=f_{\pi_G,Q}(\infty)$.
+For a large group choose $b=b_{q_G}$ in~\eqref{eq:price}, feasible since
+$hb\le hL\le\sigma$. Then $B_G=F-q_G b=f_{\pi_G,Q}(q_G)$.
+Write $B_i=B_G$ on groups. Continue the old matching. When the updated
+$r'<\sigma$ crosses the cutoff, keep the large-group expression as an
+upper bound, since $Ps-3\eta\le\psi(s-r')$.
+
+Use a superscript $+$ for the resulting updated functions. Write
+$d_i(z,p_i)=D_i^+(p_i)+(D_i^+)'(p_i)(z-p_i)-D_i^+(z)$, zero for
+individuals. For any new trial vector $v$, $\lambda'_G=v(G)$,
+the change of the inner objective from its old maximum is at most
+\ifcompact
+\begin{align}
+ &\sum_i\{hv_i(l_i-B_i)-d_i(v_i,p_i)\}\notag\\
+ &\quad-\mu\sum_G(\lambda'_G-\lambda_G)^2-\mu\sum_i(v_i-p_i)^2\notag\\
+ &\quad+2L\eta h+O_{\eta,L}(h^2).\label{eq:variation}
+\end{align}
+\else
+\begin{align}
+ &\sum_i\{hv_i(l_i-B_i)-d_i(v_i,p_i)\}
+   -\mu\sum_G(\lambda'_G-\lambda_G)^2-\mu\sum_i(v_i-p_i)^2\notag\\
+ &\hspace{35mm}{}+2L\eta h+O_{\eta,L}(h^2).\label{eq:variation}
+\end{align}
+\fi
+Indeed expand the updated functions at $p$, use the old first-order
+inequality, and retain the exact quadratic remainders. For large groups
+the change of $f_i$ at $s_i$ is
+$-hB_G+hb(\psi'(s_i-r_G)-q_G)+O_{\eta,L}(h^2)$.
+The middle term is at most $(e^\eta-1)Lh$, since $q_Gb\le L$.
+The change of $hf_i'$ is at most $P^2Lh^2/\sigma$, multiplied by
+$|v_i-p_i|$ whose sum is at most two. Other changes are linear.
+\ifshortpaper\else
+
+For details, denote the inner objective by $B$ and its updated version,
+with the cutoff upper bound, by $B^+$. For $v$ in the simplex,
+$\nabla B(p)\cdot(v-p)\le0$ with one-sided derivatives on zero
+individual coordinates. Holding the old matching fixed, write
+$\delta f_i=f_i^+(s_i)-f_i(s_i)$ and similarly $\delta f_i'$.
+For an individual these mean a constant displacement and zero derivative
+change, including at $p_i=0$. The contribution of coordinate $i$ from
+the two tangents, after removing the old first variation, is exactly
+\[
+ h v_i l_i + p_i\delta f_i+
+   (\delta f_i-h\delta f_i')(v_i-p_i)-d_i(v_i,p_i).
+\]
+The two terms containing $\delta f_i$ combine to $v_i\delta f_i$.
+Expanding the negative squares gives the exact remaining terms
+$-\mu\sum_G(\lambda'_G-\lambda_G)^2-\mu\sum_i(v_i-p_i)^2$.
+The linear estimate thus holds uniformly in the new trial vector,
+as required to take the new maximum.
+\fi
+
+Set $\widehat q_G=q_G-\eta$ on large groups and $P$ on small ones.
+Define
+\[
+ A_G=\widehat q_G\log\sum_{i\in G}(p_i/\lambda_G)e^{l_i/\widehat q_G}.
+\]
+\begin{lemma}[A group log mean]\label{lem:logmean}
+For every trial vector $v$, each group satisfies
+\begin{equation}\label{eq:localentropy}
+ \sum_{i\in G}\{hv_i l_i-d_i(v_i,p_i)\}\le h\lambda'_G A_G.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $a=l_i-A_G$ maximize $hza-d_i(z,p_i)$ on $[0,1]$.
+By integrating~\eqref{eq:Dderiv}, its maximizer satisfies
+$|\log(z/p_i)|\le2|a|\le2L$, also at the upper endpoint.
+Along the intervening interval $s$ moves by at most $2Lh$ and $r_G$
+by at most $Lh$. The updated curvature in~\eqref{eq:Dderiv} is therefore
+at least $q_G-(P^2/\sigma)(3L+1)h\ge\widehat q_G$ for large groups,
+and equals $P$ for small ones. Integration gives a lower bound
+$h\widehat q_G(z\log(z/p_i)-z+p_i)$ on $d_i$ at the maximizer.
+The supremum is thus at most $h\widehat q_G p_i(e^{a/\widehat q_G}-1)$.
+Summing cancels the exponential terms against the constants, proving
+\eqref{eq:localentropy}.
+\end{proof}
+\ifshortpaper\else
+
+The cancellation in \lemref{lem:logmean} can also be read directly
+from the definition of the log mean. At each positive group mass,
+\[
+ \sum_{i\in G}p_i\left(e^{(l_i-A_G)/\widehat q_G}-1\right)
+ =e^{-A_G/\widehat q_G}\sum_{i\in G}p_i e^{l_i/\widehat q_G}
+    -\lambda_G=0 .
+\]
+The curvature bound was needed only up to the maximizing scalar
+coordinate. Extending that stronger bound to the whole simplex
+would require control of prices far from the old optimizer.
+\fi
+
+Apply \lemref{lem:logmean} to~\eqref{eq:variation}.
+Use $hL|t|-\mu t^2\le h^2L^2/(4\mu)$ at the at most $K_0$ positions
+to restore the old group masses and individual weights in~\eqref{eq:variation}.
+Spread costs at most $\eta hL$ more. With
+$A=\sum_{i\in I}p_i l_i+\sum_G\lambda_G A_G$ and $B'=\sum_i p_i B_i$,
+\begin{equation}\label{eq:Phiupdate}
+ \Phi(X+hl,Y')-\Phi(X,Y)\le h(A-B')+3\eta Lh+O_{\eta,C_{\mathrm{rec}}}(h^2).
+\end{equation}
+
+\subsection{Rounding the real input}
+We now use the two weight bounds from \lemref{lem:weights}.
+Minimize~\eqref{eq:Hstar} with prices one on individuals, $q_G$ on large
+groups, infinity on small groups. At price one use the selected pure
+row for each individual and also for \emph{every member} of a large
+group with $q_G=1$. In such a group $l_i$ is constant across members,
+so $A_G$ equals that constant at any positive price. No small-atom
+bound is needed. When $q_G>1$, cut cumulative $p_i$ masses at the
+target proportions, assigning whole indices consistently at cuts.
+The error per row in unnormalized mass is at most $2e^{-n\sigma}$.
+The log power mean for prices in $[1/2,P]$ is $2Pe^{2L}$-Lipschitz
+in input $\ell^1$ distance. After weighting by group masses the total
+rounding error is $o(1)$. Changing price to $\widehat q_G$ costs at most
+$2L\eta$ by the log-price bound.
+
+For small groups the target at infinity depends only on their pooled
+row masses $\sum_G\lambda_G\pi_G$. Round \emph{once} across these
+groups. Since $p_i<\eta$, each row loses at most $2\eta$ in absolute
+mass, at total log cost at most $2dL\eta$. In each actual group the
+price-$P$ log mean exceeds the linear log average by at most $L^2/(2P)$.
+Thus a single real assignment gives
+$\log\sum_y\exp A(y)\le H_*+5C_{\mathrm{rec}}^2\eta+o(1)$.
+For every game assignment the maximizer can choose $Q$ with
+$H(Q)+B'\ge H_*$ by~\eqref{eq:Hstar}, and take the successors above.
+
+If the next value difference is bounded by $c+\Phi$, insert
+\eqref{eq:Phiupdate} and sum over real outputs as in~\eqref{eq:finite}.
+The bound at the current step is $c+\Phi+h(8C_{\mathrm{rec}}^2\eta+o(1))$, uniformly
+on reachable states. The real test assignment was fixed before the game
+inputs and $Q$. Iteration using~\eqref{eq:Phiend} and the root bound
+proves~\eqref{eq:CV}.
+\ifshortpaper\else
+
+To clarify the order of moves in this last comparison, fix the real
+assignment constructed above and call its output-specific scores
+$A(y)$. For any subsequent game assignment choose the response with
+$H(Q)+B'\ge H_*$. Using this single game successor $Y'$ for all real
+outputs in the inductive bound gives
+\begin{align*}
+ (T_n U)(X)
+ &\le V(Y')+c+\Phi(X,Y)-hB'
+       +h\log\sum_y e^{A(y)}+3\eta Lh+O_{\eta,C_{\mathrm{rec}}}(h^2)\\
+ &\le V(Y')+hH(Q)+c+\Phi(X,Y)
+       +h(8C_{\mathrm{rec}}^2\eta+o(1)).
+\end{align*}
+Here $U,V$ are the continuation values of the next step. The
+maximizer may improve on the exhibited response. The inequality
+continues to hold after minimizing over the game assignment and
+maximizing over reorganizations, since the chosen reorganization
+is legal. This avoids any need for a correspondence between the
+real and virtual output histories.
+\fi
+

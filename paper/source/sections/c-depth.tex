@@ -1,0 +1,92 @@
+\section{Binary channels can require arbitrarily many records}\label{app:depth}
+
+\begin{theorem}\label{thm:depth}
+For each $K\ge3$ there is a positive binary-input binary-output
+channel with $E^{[K]}(R)>E^{[K+1]}(R)$ on an interval of positive length.
+Specifically put $m_0=K-1$, $j=m_0+1$, $N=100m_0^2$, $A=m_0-1/2$ and take
+\[
+ P=(2^{-NA},1-2^{-NA}),\qquad Q=(1-2^{-N},2^{-N}).
+\]
+With $L=NA\log2$ and $\Delta=[N/(m_0(2m_0+1))-2]\log2$, the gap is
+at least $\Delta/2$ for $0\le R\le\min(\Delta/4,\Delta^2/(32L^2))$.
+\end{theorem}
+\begin{proof}
+Put $c(t)=-\log\sum_y P_y^t Q_y^{1-t}$, $C(t)=\max(c(t),c(1-t))$
+and $g(t)=\min(At,1-t)$. Each large row entry is between $1/2$ and
+one. Estimating the two-term sum by its larger term gives
+$|c(t)-N(\log2)g(t)|\le\log2$. The peak of $g$ is at
+$a_0=1/(m_0+1/2)$. Outside $(1/j,1/m_0)$ the loss is at least
+$1/[m_0(2m_0+1)]$ by evaluating both endpoints. Thus the unique
+maximizer $a$ of $c$ lies inside, by strict concavity for distinct rows.
+Writing $B=c(a)$ gives
+\[
+ H_j=\max_{0\le i\le j}c(i/j)\le B-\Delta .
+\]
+
+We need $C(t)=c(t)$ on $[0,1/2]$. Put $u=\log(Q_1/P_1)$,
+$v=\log(P_2/Q_2)$, $p_1=\sqrt{P_1Q_1}$, $p_2=\sqrt{P_2Q_2}$.
+Here $u>v>0$ since $P_1<Q_2<1/2$. The geometric sum at $1/2-s$
+minus that at $1/2+s$ equals
+$2[p_1\sinh(us)-p_2\sinh(vs)]$. It vanishes at $s=1/2$.
+The ratio $\sinh(us)/\sinh(vs)$ increases for $s>0$, since
+$x\coth x$ increases by $\sinh(2x)>2x$. The difference is nonpositive
+on this interval, proving the assertion.
+
+\topic{The $m_0$-message value}
+In the fixed game, preserve two positions by choosing a common output
+law whose divergences to their rows are both at most $B$. For unequal
+rows use the normalized geometric mean at the optimal Chernoff parameter,
+where the derivative equalizes both divergences. For identical rows
+use that row. This gives $B_{m_0}\le B$.
+
+For the other direction use the upper envelope of the second score
+\[
+ U(z)=\min_{i,v\ge0}\left\{av+\gamma\log\sum_k
+                  \exp[(z_k-v\ind_{\{k=i\}})/\gamma]\right\},
+\]
+where $i$ ranges over indices and $v$ over nonnegative reals. At a
+zero optimal deduction, every softmax mass would be at most $a$ by
+the one-sided derivatives, contradicting $m_0 a<1$. At a positive
+optimum the deducted position has gradient mass $a$. Assign $P$ there
+and $Q$ elsewhere. Keep this same deduction as a trial at the next step.
+The linear change plus entropy is at most $-hB$ by log-sum, and the
+second-order error is at most $h^2L^2/(2\gamma)$. Since
+$U(0)\le\gamma\log m_0$, taking $\gamma=\sqrt h$ gives $B_{m_0}\ge B$.
+
+\topic{The $j$-message value}
+Put $p=1/j$ and $s=c'(p)>0$. Concavity up to $a$ gives
+$C(t)\le H_j+s(t-p)$ there, and the line already dominates the global
+peak at $a$, so this holds throughout $[0,1]$.
+Given the current assigned rows $W_i$, first use their normalized
+equal-weight geometric mean $Q'$ as the response. Keep
+$z_i=\sum h[\KL{Q'}{W_i}-H_j]$. The mean $j^{-1}\sum_i z_i$ is
+nonpositive by the definition of $H_j$. At the first boundary where
+$z_i\le-(1-p)us$ for some $i$, with $u$ the remaining time, switch
+strategy. This happens by $u=0$. At the preceding boundary this
+coordinate exceeded $-(1-p)(u+h)s$. Each one-step change in $z_i$
+is at most $h(L+H_j)$ in magnitude, so
+$z_i\ge-(1-p)us-O_W(h)$. The nonpositive mean now gives
+\[
+ \min_{k\ne i} z_k\le \frac{-z_i}{j-1}
+ \le \frac{1-p}{j-1}us+O_W(h)=pus+O_W(h),
+\]
+because $(1-p)/(j-1)=1/j=p$. Choose such a $k$.
+
+For each remaining action choose an output with divergences to rows
+$i,k$ at most $H_j+(1-p)s$ and $H_j-ps$, respectively. Otherwise a
+nonnegative normal separating that point from the closed convex upper
+set of achievable divergence pairs gives a weight $t$ for which the
+minimum weighted divergence exceeds $H_j+(t-p)s$. By log-sum the
+minimum is the negative log geometric sum, at most $C(t)$, a
+contradiction. Both final divergences accumulated over the block are
+at most $H_j+O_W(h)$. Score plus entropy is negative accumulated
+divergence, giving $B_j\le H_j$.
+
+By~\eqref{eq:layerzero}, $v_K(0)=-B_{m_0}$ and $v_{K+1}(0)=-B_j$.
+For positive $R$ in the stated interval use~\eqref{eq:ratecontinuity}
+at $T=L/\sqrt{2R}\ge1$. The layer gap is at least
+$\Delta-R-L\sqrt{2R}\ge\Delta/2$.
+\end{proof}
+The example changes with $K$. It leaves open whether a single fixed
+positive table can exhibit infinitely many strict drops.
+

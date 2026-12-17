@@ -1,0 +1,158 @@
+\section{Choosing the input before the output law is known}\label{sec:information}
+
+A feasible tree contains a different answer to each $Q'\in\mathcal N$.
+At a segment boundary the code knows only past outputs. We give a rule
+that keeps several continuations alive and controls their aggregate cost
+deficit. The number of continuations depends on the test alone.
+
+Maintain a convex mixture of test nodes at depth $j$, allowing empty
+nodes. Apply the exit rule first. Each remaining label $i$ has mass $w_i$
+including its node weight, planned cost $c_i$, and a second account $g_i$,
+initially zero. Thus $\sum_i w_i\le S$. Write $p_{iv}(Q')$ for the
+conditional fractions in~\eqref{eq:assign} and $U_{iv}(Q')$ for their
+input proportions. Null fractions can use any member of $\Ps$. Put
+\ifcompact
+\[
+\begin{gathered}
+ P_i(Q')=\sum_v p_{iv}(Q')U_{iv}(Q'),\\
+ a_i(Q')=\sum_v p_{iv}(Q')v,\\
+ z_i=(c_i-g_i)_+,\qquad F=\sum_i w_i z_i^2.
+\end{gathered}
+\]
+\else
+\[
+ P_i(Q')=\sum_v p_{iv}(Q')U_{iv}(Q'),\qquad
+ a_i(Q')=\sum_v p_{iv}(Q')v,\quad
+ z_i=(c_i-g_i)_+,\qquad F=\sum_i w_i z_i^2.
+\]
+\fi
+Labels with no actual messages may retain their planned weights.
+
+\subsection{One mixture for all labels}
+A large deficit $z_i$ makes one unit of additional cost more valuable
+to label $i$. Weighting by $w_i z_i$ lets one control the first-order
+change of the total squared deficit without imposing a separate
+constraint on every label.
+
+\begin{lemma}[A simultaneous choice]\label{lem:mixture}
+There is a common probability vector $\gamma$ on $\mathcal N$,
+chosen before the segment, whose averages $P_i,a_i$ of $P_i(Q'),a_i(Q')$
+satisfy
+\begin{equation}\label{eq:approach}
+ \sum_i w_i z_i[a_i-d(P_i,Q)]\le4\nu\sum_i w_i z_i
+ \qquad\text{for every }Q\in\Q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each fixed $Q$, a point mass at a nearest net point in the cost
+criterion suffices by the $3\nu$ flow error and $\nu$ net error.
+For a simultaneous choice, form the vector indexed by $Q'$ of the
+left minus right sides for pure choices. Each coordinate is concave
+in $Q$. Its image plus the nonpositive orthant is closed, convex and
+disjoint from the open positive orthant. A separating normal is
+nonnegative and can be normalized to give $\gamma$. This is where
+convexity in the \emph{output} law is needed.
+\ifshortpaper\else
+
+For clarity, the coordinate at a fixed $Q'$ is
+\[
+ b_{Q'}(Q)=\sum_i w_i z_i
+      [a_i(Q')-d(P_i(Q'),Q)-4\nu].
+\]
+For every $Q$ at least one coordinate is nonpositive. This suffices
+for separation from the open positive orthant, even if no single
+coordinate works on all of $\Q$. Adding the nonpositive orthant
+forces a separating normal to have nonnegative entries. Its value
+on the open positive orthant has infimum zero. After normalization,
+$\sum_{Q'}\gamma_{Q'}b_{Q'}(Q)\le0$ simultaneously for every $Q$.
+Affinity in $P_i$ then gives precisely~\eqref{eq:approach}.
+\fi
+\end{proof}
+
+The input target actually used in \lemref{lem:integer} is
+$\bar P_i=(1-\theta)P_i+\theta U^0$. The small change in divergence
+will be charged separately. For an ordinary segment, keep the ordinary
+successor at every $Q'$ with mixture weight multiplied by $\gamma_{Q'}$.
+Split each old label by its $p_{iv}(Q')$ and assign
+\[
+ c'=c_i+hv,\qquad g'=g_i+h d(P_i,Q^\circ).
+\]
+The same $Q^\circ$ works for all batches because the observed output
+type is common. The inequality
+$(x+y)_+^2\le x_+^2+2x_+y+y^2$ and~\eqref{eq:approach} give,
+before exits,
+\begin{equation}\label{eq:Fordinary}
+ F'\le F+8C_{\mathrm{crit}}Sh\nu+C_{\mathrm{crit}}^2Sh^2 .
+\end{equation}
+\ifshortpaper\else
+Here the mixed term involves the deficit at the \emph{start}
+of the segment. Write $d_i=d(P_i,Q^\circ)$ and
+$\sigma_{ivQ'}=w_i\gamma_{Q'}p_{iv}(Q')$. Then
+\begin{align*}
+ F'&=\sum_{i,v,Q'}\sigma_{ivQ'}
+           [c_i-g_i+h(v-d_i)]_+^2\\
+ &\le F+2h\sum_i w_i z_i(a_i-d_i)
+       +h^2\sum_{i,v,Q'}\sigma_{ivQ'}(v-d_i)^2\\
+ &\le F+8\nu h\sum_i w_i z_i+C_{\mathrm{crit}}^2 h^2\sum_iw_i .
+\end{align*}
+Now $0\le z_i\le c_i\le C_{\mathrm{crit}}$ and $\sum_iw_i\le S$.
+This estimate allows individual promises to be missed, provided the
+total weight of the large misses is small at exit.
+\fi
+
+\subsection{A jump can follow an ordinary continuation}
+For a first noncore output $z$ in the segment, split each node weight
+times $\gamma_{Q'}$ again. Send fraction $(1-\theta)/\lambda$ to its
+$z$ successor and fraction $\theta(1-\delta_0)/\lambda$ to its ordinary
+successor. These sum to one. Use each successor's planned costs, and set
+$g'=g_i+hC_{\mathrm{crit}}$ for both. This credit will be fully deducted in the real
+cost calculation. Thus $z'\le z_i$ for each child deficit and $F'\le\kappa F$.
+For the set $\mathcal I(i)$ of children of a label, before exits,
+\begin{equation}\label{eq:jumpweight}
+ \lambda\sum_{j\in\mathcal I(i)}w'_j
+ =w_i[(1-\theta)\kappa\lambda_z(P_i)+\theta(1-\delta_0)]
+ \ge w_i\kappa\lambda_z(\bar P_i).
+\end{equation}
+The ordinary successor takes care of messages surviving under the
+$U^0$ part of the input. On the ordinary experiment the child masses
+sum to $w_i$. A planned path makes at most as many jumps as the observed
+path, so continuations exist until the $J$th observed jump.
+\ifshortpaper\else
+
+Discarding the ordinary continuation at an observed jump would
+generally leave too little capacity. The required mass per unit
+of the parent is
+\[
+ \kappa\lambda_z(\bar P_i)
+   =(1-\theta)\kappa\lambda_z(P_i)+
+       \theta\kappa\lambda_z(U^0).
+\]
+The first term is supplied by the jump continuation. The second can
+be positive even though $U^0$ has strict slack. It is bounded by the
+ordinary allocation's contribution $\theta(1-\delta_0)$, exactly
+the extra term in~\eqref{eq:jumpweight}.
+\fi
+
+\subsection{Charging exits once}
+\begin{lemma}[Total deficit at exit]\label{lem:exitdeficit}
+Along any history stopped on or before its $J$th jump, the rule
+of \lemref{lem:mixture} gives
+\begin{equation}\label{eq:badexit}
+ \sum_{\text{exits }i} w_i(c_i-g_i)_+^2
+ \le\kappa^J S(8C_{\mathrm{crit}}\nu+C_{\mathrm{crit}}^2h)\le ue^2 .
+\end{equation}
+In particular the total weight leaving with deficit greater than $e$
+is at most $u$.
+\end{lemma}
+\begin{proof}
+Add to $F$ the accumulated squares already removed at exit. An exit
+leaves this sum unchanged. Each ordinary step adds at most the
+increment in~\eqref{eq:Fordinary}. Each jump multiplies the sum by
+at most $\kappa$, since the removed contributions are nonnegative.
+There are at most $H$ ordinary steps, $Hh=1$, and the initial deficit
+is zero. This gives~\eqref{eq:badexit} by~\eqref{eq:params}. A label
+with deficit greater than $e$ contributes more than $w_i e^2$.
+\end{proof}
+The mixture describes how to
+assign disjoint parts of a batch and requires no shared random seed.
+

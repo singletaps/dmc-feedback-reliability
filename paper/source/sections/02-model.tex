@@ -1,0 +1,128 @@
+\section{Model and rate conventions}\label{sec:model}
+
+A channel $W$ is a nonnegative matrix with row sums one. We allow
+duplicate rows, asymmetry and zero entries, including unused columns.
+For integers $n,M\ge1$ let $[M]=\{1,\ldots,M\}$. A code consists of
+functions
+\[
+ f_i:[M]\times\Y^{i-1}\longrightarrow\X\quad(1\le i\le n),
+ \qquad \varphi:\Y^n\longrightarrow[M].
+\]
+Its likelihood and conditional error for message $j$ are
+\[
+ W_j(y^n)=\prod_{i=1}^n W_{f_i(j,y^{i-1})}(y_i),\qquad
+ p_j=\sum_{y^n:\varphi(y^n)\ne j}W_j(y^n).
+\]
+Context distinguishes the path likelihood $W_j(y^n)$ from a channel
+row $W_x(y)$. The most recent observation available at time $i$ is
+$y_{i-1}$. There is no stopping rule. Define
+\ifcompact
+\[
+\begin{gathered}
+ \pa(n,M)=\min_{f,\varphi}M^{-1}\sum_j p_j,\\
+ \pmx(n,M)=\min_{f,\varphi}\max_j p_j .
+\end{gathered}
+\]
+\else
+\[
+ \pa(n,M)=\min_{f,\varphi}M^{-1}\sum_j p_j,\qquad
+ \pmx(n,M)=\min_{f,\varphi}\max_j p_j .
+\]
+\fi
+Both minima exist by finiteness. Write $\Ea(W,M)$ and $\Em(W,M)$
+for their normalized negative logarithms, with $-\log0=+\infty$.
+We suppress $W$ when fixed. Always $\Em\le\Ea$.
+Reducing the message count can only improve each optimized error
+probability, by retaining the best conditional errors. We make no
+finite-length equality claim. Random choices used below to establish
+existence are eliminated when the code is fixed.
+
+For a criterion $a\in\{\av,\max\}$ define the rate value by
+\ifcompact
+\begin{equation}\label{eq:ratevalue}
+\begin{gathered}
+ \Ert^a(W,R)=\sup_{\substack{M_n\to\infty\\ \liminf_n n^{-1}\log M_n\ge R}} \liminf_n E_n^a(W,M_n),\\
+ R\ge0 .
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:ratevalue}
+ \Ert^a(W,R)=\sup_{\substack{M_n\to\infty\\
+                    \liminf_n n^{-1}\log M_n\ge R}}
+                   \liminf_n E_n^a(W,M_n),\qquad R\ge0 .
+\end{equation}
+\fi
+The divergence requirement matters at zero. Define $\Eg$ on strictly
+positive tables by the game in~\eqref{eq:recordvalue}, and use
+\[
+ \Esm(W,R)=\lim_{A\to\infty}\Eg((1-e^{-A})W+e^{-A}\unif(\Y),R),
+\]
+where the uniform law is added to every row.
+
+\begin{theorem}[Rate and smoothing limits]\label{thm:rate}
+The smoothing limit exists in $[0,+\infty]$. Both criteria
+in~\eqref{eq:ratevalue} have the common value
+\[
+ \Ert(W,R)=
+ \begin{cases}
+ \Esm(W,R),&r=1,\\
+ +\infty,&r\ge2,\ R\le\Rs,\\
+ \Esp(W,R),&r\ge2,\ R>\Rs .
+ \end{cases}
+\]
+For $r\ge2$ one has $\Esm(W,R)=\Esp(W,R)$ at every $R\ge0$.
+There exists one diverging sequence with rate tending to $R$ attaining
+both rate values as ordinary limits. For every sequence admissible
+in~\eqref{eq:ratevalue} the limsup of each exponent is at most that value.
+\end{theorem}
+
+In particular, replacing the rate constraint by convergence to $R$ or
+the inner liminf by limsup gives the same supremum. For $r=1$ the
+stronger sequencewise convergence holds whenever the rate converges
+and the count diverges. At $r\ge2$, $R=\Rs$ the supremum alone says
+little about a specified count, as our opening example shows.
+
+\topic{A guide to the formulas}
+The following dependencies can be used to check each branch independently.
+The constants in approximation results are sufficient bounds. They are
+large even for small alphabets.
+\begin{center}
+\ifcompact\footnotesize\setlength{\tabcolsep}{3pt}\fi
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}%
+>{\raggedright\arraybackslash}p{.32\linewidth}%
+>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+Question & Finite object & Limit argument\\
+\midrule
+Can all errors vanish? & Integer count $A_j$ in~\eqref{eq:packing}
+ & Normalized count in~\eqref{eq:alpha}\\
+What if the rate exceeds $\Rs$ and $r\ge2$? & List and final position code
+ & \lemref{lem:interior} and~\eqref{eq:listlower}\\
+What if $M_n=\ceil{\kappa^n}$ and $2\le r<\kappa$? & Rational target test~\eqref{eq:Pe}
+ & \thmref{thm:critical}, both inequalities in~\eqref{eq:sandwich}\\
+What if $W$ is positive? & Table of at most $K$ records, $D$ steps
+ & \thmref{thm:positive}, first $D$, then $K$\\
+What if $r=1$ with zeros? & Positive perturbation $W^A$
+ & \thmref{thm:smooth}, last $A\to\infty$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A necessary rate hypothesis}
+The factor $M_n/\kappa^n\to\infty$ by itself does not imply convergence
+to $\Esp(W,\Rs)$. For the five-cycle, $M_n=2\cdot6^n$ has this
+property. At most $6^n$ messages can be decoded correctly on even one
+output string, so both optimal errors are at least $1/2$. Both
+exponents tend to zero. This explains the second hypothesis in
+\thmref{thm:multiple}.
+
+All asymptotic statements are pointwise in the specified channel and
+rate. In what follows $\KL{P}{Q}$ denotes divergence, with a zero term
+when $P$ vanishes and value $+\infty$ if $P$ charges a $Q$-null event.
+The constants $C_{\mathrm{crit}}$, $C_{\mathrm{rec}}$ and
+$C_{\mathrm{sm}}$ occur in the critical allocation, the record game
+and the smoothing comparison, respectively. In particular the record
+bound for a perturbed channel uses the minimum entry of that perturbed
+table. The smoothing bound uses the original minimum \emph{positive}
+entry.
+

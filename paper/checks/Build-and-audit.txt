@@ -1,0 +1,49 @@
+Paper 1 R2 | Local manuscript checks | 2026-12-17
+Tectonic 0.17.0+20260731, BibTeX 0.99d and IEEEtran.bst 1.14.
+IEEE versions use IEEEtran.cls 1.8b. The other versions use article.
+This report covers the manuscript, named references and examples. For the three new Lean proofs see PaddingBicheck.log.
+
+Paper-1-R2-Full.pdf | 54 pages | 78 outline entries
+133 unique labels, 266 internal reference calls, 22 cited bibliography keys.
+No unresolved destinations, missing bibliography entries, duplicated labels, or unfinished-text markers detected.
+No TeX warnings, overfull or underfull boxes, missing characters, or BibTeX warnings in the final logs.
+SHA-256 453f9e773829b811841fadd529cdba2a74178629ff5950a9d4c0a3ea6e350189
+
+Paper-1-R2-Core.pdf | 37 pages | 62 outline entries
+110 unique labels, 183 internal reference calls, 22 cited bibliography keys.
+No unresolved destinations, missing bibliography entries, duplicated labels, or unfinished-text markers detected.
+No TeX warnings, overfull or underfull boxes, missing characters, or BibTeX warnings in the final logs.
+SHA-256 ed9776c11b05bd62ae0752e9cec959a9c293aba89e24553bbf9b68934cbe8624
+
+Paper-1-R2-IEEE-Review.pdf | 49 pages | 63 outline entries
+110 unique labels, 183 internal reference calls, 22 cited bibliography keys.
+No unresolved destinations, missing bibliography entries, duplicated labels, or unfinished-text markers detected.
+No TeX warnings, overfull or underfull boxes, missing characters, or BibTeX warnings in the final logs.
+SHA-256 3571f98244529097d3260949dee1cc5bdbe343f6e17fb6f5e12de5bb548f0d1c
+
+Paper-1-R2-IEEE-Two-Column.pdf | 22 pages | 63 outline entries
+110 unique labels, 183 internal reference calls, 22 cited bibliography keys.
+No unresolved destinations, missing bibliography entries, duplicated labels, or unfinished-text markers detected.
+No TeX warnings, overfull or underfull boxes, missing characters, or BibTeX warnings in the final logs.
+SHA-256 5ea4c27f295273aabaabca80f1999b09e95d9e3df81aa6d4e4ced9e9afd98543
+
+All 72 labeled core theorems and equations keep their numbers across the four outputs.
+The Windows process also emitted a Fontconfig configuration notice. PDF font resources were inspected separately.
+
+Theorem locator cross-check against the local DMC-Review-R1 tree
+37 uniquely located declarations. 34 occur in the separate list of 79 named audit roots.
+Location by name is a navigation aid. It does not verify the surrounding English arguments.
+R1 source manifest SHA-256 e5378b3299e50a6b06bb761169b684ff66a63a30b29bb29151b6d8790d532b9b
+
+Exact arithmetic checks
+The displayed 16 by 13 integer matrix equals 94 times the supplied rational JSON table in all 208 entries.
+All row sums, copy identities, and the four row and three column products of the base table agree.
+The five-cycle lower prefactor is 1/20 after factoring out 32^{-n}.
+The packing and switch inequalities were also tested at every odd cycle size 5 through 79 for lengths up to 150.
+These finite tests supplement the general proofs. They do not establish asymptotic results on their own.
+
+Clean build of the delivery source with cached TeX packages and no network requests
+main.tex | 54 pages | 31 embedded font resources | identical text and rendered pixels at 72 dpi.
+core.tex | 37 pages | 30 embedded font resources | identical text and rendered pixels at 72 dpi.
+review.tex | 49 pages | 25 embedded font resources | identical text and rendered pixels at 72 dpi.
+twocolumn.tex | 22 pages | 32 embedded font resources | identical text and rendered pixels at 72 dpi.

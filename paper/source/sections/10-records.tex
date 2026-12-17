@@ -1,0 +1,216 @@
+\section{A record game for positive channels}\label{sec:game}
+
+We now turn to the other side of the classification. Until
+\secref{sec:smoothing}, assume $W_x(y)>0$ everywhere. Suppose
+$M_n\to\infty$ and $R_n=n^{-1}\log M_n\to R\ge0$.
+At a common prefix let $X_i$ be its log likelihood under message $i$,
+divided by $n$. Maximum likelihood removes one largest term from the
+error sum. With $l_i(a,y)=\log W_{a_i}(y)$ this gives the exact recursion
+\begin{align}
+ g_n(X)&=n^{-1}\log\left(\sum_i e^{nX_i}-\max_i e^{nX_i}\right),\notag\\
+ T_n U(X)&=\min_{a\in\X^{M_n}}n^{-1}\log
+       \sum_y\exp\{nU(X+l(a,y)/n)\},\label{eq:finite}\\
+ U_n&=(T_n^n g_n)(0)=R_n-\Ea(M_n).\notag
+\end{align}
+Indeed each child can optimize its own continuation. The initial
+normalizing factor $1/M_n$ accounts for $R_n$. Our aim is to replace
+the exponentially many coordinates by boundedly many records for a
+prescribed accuracy. A lone exceptional score and a collection of
+moderate scores affect the tail differently. The game keeps individual
+scores for the first possibility and a score together with a count
+for the second. Its response variable $b$ measures how much log count
+a group gives up to follow a better-scoring subcollection.
+
+\subsection{State and order of play}
+A group $(x,r')$ stores a score and a nonnegative log count, both on the
+scale of $n$. A group with $r'=0$ can still describe a diverging
+subexponential count. A singleton $(x)$ stores the score of one distinct
+competitor. Throughout, a table contains at most $K$ records and at
+least one group. Initially it is the group $(0,R)$. The game takes
+$D$ steps of size $h=1/D$, accumulating rewards starting from zero.
+\begin{enumerate}
+\item The maximizer reorganizes the table. Records may be discarded.
+Each singleton may be kept once. Each group may supply copies of itself
+and new singletons at its score.
+\item The minimizer assigns a pure input to each singleton and an input
+law $\pi$ to each group independently.
+\item The maximizer chooses one common output law $Q$ and earns $hH(Q)$,
+where $H(Q)=-\sum_yQ_y\log Q_y$. A singleton assigned row $a$ moves to
+$x+h\sum_yQ_y\log W_a(y)$. A group may have several successors, each
+given by
+\[
+ (x+hF(\pi,Q,b),r'-hb),\qquad 0\le b\le\min(L,r'/h).
+\]
+Records may be omitted, but no singleton is copied. The size and group
+requirements hold after reorganization and after updating.
+\end{enumerate}
+At the end add
+\begin{equation}\label{eq:terminalgame}
+ g(Y)=\max\{\max_{\text{groups}}(x+r'),\
+                     \text{second largest singleton score}\},
+\end{equation}
+omitting the second term if fewer than two singletons remain.
+One leading singleton can be decoded correctly. A group represents a
+tail which persists after removing a single message. Denote the value
+under the stated order of play by $V_{K,D}(R)$.
+
+\subsection{The cost of reducing a group}
+For $1\le q<\infty$ put
+\ifcompact
+\begin{align}
+ \ell_{\pi,q}(y)&=q\log\sum_a\pi_a W_a(y)^{1/q},\notag\\
+ \ell_{\pi,\infty}(y)&=\sum_a\pi_a\log W_a(y),\notag\\
+ f_{\pi,Q}(q)&=\sum_y Q_y\ell_{\pi,q}(y),\notag\\
+ F(\pi,Q,b)&=\min\{0,\inf_{q\ge1}(f_{\pi,Q}(q)+qb)\}.
+ \label{eq:F}
+\end{align}
+\else
+\begin{align}
+ \ell_{\pi,q}(y)&=q\log\sum_a\pi_a W_a(y)^{1/q},&
+ \ell_{\pi,\infty}(y)&=\sum_a\pi_a\log W_a(y),\notag\\
+ f_{\pi,Q}(q)&=\sum_y Q_y\ell_{\pi,q}(y),&
+ F(\pi,Q,b)&=\min\{0,\inf_{q\ge1}(f_{\pi,Q}(q)+qb)\}.
+ \label{eq:F}
+\end{align}
+\fi
+The variable $q$ prices a decrease in log count. Write $f=f_{\pi,Q}$.
+With $Z_y(t)=\log\sum_a\pi_a W_a(y)^t$, the derivatives of $Z_y$ are
+a tilted mean and variance of $\log W_a(y)$, respectively in $[-L,0]$
+and $[0,L^2]$. Thus
+\ifcompact
+\[
+\begin{gathered}
+ \ell'_{\pi,q}=Z_y(1/q)-Z_y'(1/q)/q,\\
+ \ell''_{\pi,q}=Z_y''(1/q)/q^3,\quad -L\le q\ell'_{\pi,q}\le0 .
+\end{gathered}
+\]
+\else
+\[
+ \ell'_{\pi,q}=Z_y(1/q)-Z_y'(1/q)/q,\quad
+ \ell''_{\pi,q}=Z_y''(1/q)/q^3,\quad -L\le q\ell'_{\pi,q}\le0 .
+\]
+\fi
+In particular $0\le f(q)-f(\infty)\le L^2/(2q)$ and
+$|\ell_{\pi,q}-\ell_{\pi,q'}|\le L|\log(q/q')|$ for finite prices.
+These estimates hold for all positive prices. The function $F$ takes
+values in $[-L,0]$, is concave jointly in $(Q,b)$, is nondecreasing in
+$b$, and equals $f(\infty)$ at $b=0$. Moreover
+\begin{equation}\label{eq:price}
+ \max_{0\le b\le L}\{F(\pi,Q,b)-qb\}=f(q).
+\end{equation}
+Indeed $b_q=-f'(q)\in[0,L/q]$ supports the convex function $f$, and
+$f(q)+qb_q=\sum_yQ_y Z_y'(1/q)\le0$, so truncating at zero preserves
+equality. Use the right derivative at one, and only $b=0$ at infinity.
+Restricting the infimum to $q\le T$ raises $F$ by at most $L^2/(2T)$,
+by replacing larger prices by $T$. This proves continuity. For a fixed
+number of steps, parameterize $b$ as a fraction of $\min(L,r'/h)$.
+There are finitely many table operations and all other choices are compact.
+Backward induction gives attained extrema and continuity for fixed record
+types and strictly positive step lengths.
+
+\begin{theorem}[Positive-channel formula]\label{thm:positive}
+Let $W$ be a strictly positive finite channel. If $M_n\to\infty$
+and $n^{-1}\log M_n\to R\ge0$, both optimal exponents converge to
+\ifcompact
+\begin{equation}\label{eq:recordvalue}
+\begin{gathered}
+ \Eg(W,R)=R-\sup_{K\ge1}v_K(R),\\
+ v_K(R)=\lim_{D\to\infty}V_{K,D}(R)\\
+ =\inf_{D\ge1}\{V_{K,D}(R)+L/D\}.
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:recordvalue}
+ \Eg(W,R)=R-\sup_{K\ge1}v_K(R),\qquad
+ v_K(R)=\lim_{D\to\infty}V_{K,D}(R)
+       =\inf_{D\ge1}\{V_{K,D}(R)+L/D\}.
+\end{equation}
+\fi
+The $v_K$ are nondecreasing. For $0<\eta\le1/16$ set
+\begin{gather}
+ C_{\mathrm{rec}}=2+L+R+d+m,\quad \mu=\eta^4/64,\quad\beta=\mu\eta^2/16,\notag\\
+ J=\ceil{(1+L)/\mu},\qquad K_0=1+J+\ceil{4C_{\mathrm{rec}}/\beta}.\label{eq:recordpars}
+\end{gather}
+Then
+\ifcompact
+\begin{align}
+ \Eg(W,R)&\ge R-V_{K,D}(R)-L/D-100C_{\mathrm{rec}}^2\eta\label{eq:lowergame}\\
+ &\hspace{22mm}\text{for }K\ge K_0,\notag\\
+ \Eg(W,R)&\le R-V_{K,D}(R)+100C_{\mathrm{rec}}^2\eta\label{eq:uppergame}\\
+ &\hspace{7mm}\text{for }D\ge64C_{\mathrm{rec}}^2\eta^{-6}\log(2KD).\notag
+\end{align}
+\else
+\begin{align}
+ \Eg(W,R)&\ge R-V_{K,D}(R)-L/D-100C_{\mathrm{rec}}^2\eta &&(K\ge K_0),\label{eq:lowergame}\\
+ \Eg(W,R)&\le R-V_{K,D}(R)+100C_{\mathrm{rec}}^2\eta
+ &&(D\ge64C_{\mathrm{rec}}^2\eta^{-6}\log(2KD)).\label{eq:uppergame}
+\end{align}
+\fi
+\end{theorem}
+
+\subsection{Refinement costs at most one extraction}
+For a partition $\mathcal P$ of $[0,1]$ into positive lengths, use
+its step lengths in the same rules and denote the value by $V(\mathcal P)$.
+If $\mathcal P'$ refines it, then
+\begin{equation}\label{eq:refine}
+ V(\mathcal P')\le V(\mathcal P)+L|\mathcal P|,
+\end{equation}
+where $|\mathcal P|$ is the mesh. Simulate a coarse minimizing strategy.
+At a coarse boundary, match records just after the first fine
+reorganization by one coarse reorganization. Fine group scores and
+counts are bounded above by their partners. A fine singleton may exceed
+its partner by at most $L|\mathcal P|$.
+
+Repeat the coarse assignment on every group descendant that remains
+a group, and on every old singleton. Use arbitrary inputs for singletons
+newly extracted inside this interval. At its end take the coarse output
+law $Q=\sum_j h_j Q_j/h$ for interval length $h=\sum_jh_j$.
+Concavity gives at least the fine entropy reward. For each final group
+trace its ancestors and take $b=\sum_j h_j b_j/h$. This is feasible
+and $\sum_j h_jF(\pi,Q_j,b_j)\le hF(\pi,Q,b)$. An old singleton has
+identical increments on both sides. For a newly extracted singleton
+keep a coarse group, using the ancestral $b_j$ up to extraction and
+zero thereafter. The extraction can be made at the next reorganization.
+Its score loss is at most $Lh$ because the fine score can only decrease
+and the coarse move after extraction costs at most $Lh$.
+
+Each fine final record consumes only one coarse slot. A singleton
+ancestor has at most one descendant. At least one group persists.
+At the terminal boundary an unextracted partner contributes at least
+its score through $x+r'$. An ancestral line becomes a singleton at most
+once, so losses do not accumulate. This proves~\eqref{eq:refine} using
+only completed fine intervals to choose coarse successors. Grouping
+$n$ equal steps at indices $\floor{jn/D}$ and using continuity now gives
+$\limsup_n V_{K,n}\le V_{K,D}+L/D$. Taking the infimum over $D$ proves
+the time limit in~\eqref{eq:recordvalue}. More records only enlarge
+the maximizing choices.
+
+\subsection{Two tools for comparing the recursions}\label{sec:prices}
+Write $P=1/\eta$, $\sigma=\eta^2$, $t_0=\sigma(1-1/P)$ and put
+\[
+ \psi(t)=\begin{cases}
+ t,&t\le0,\\
+ -\sigma\log(1-t/\sigma),&0\le t\le t_0,\\
+ \sigma\log P+P(t-t_0),&t\ge t_0 .
+ \end{cases}
+\]
+Then $q(t)=\psi'(t)\in[1,P]$ is Lipschitz with constant $P^2/\sigma$,
+$\psi(t)\ge\max(t,Pt-P\sigma)$, and
+\begin{equation}\label{eq:pricechange}
+ |\log q(u)-\log q(v)|\le|\psi(u)-\psi(v)|/\sigma\le P|u-v|/\sigma .
+\end{equation}
+Indeed $\log q$ is $\psi/\sigma$ clipped to $[0,\log P]$.
+
+For positions of weights $\lambda_j\ge0$ summing to one and prices
+$q_j\in[1,\infty]$, define
+\begin{equation}\label{eq:Hstar}
+ H_*=\min_{\pi_j}\log\sum_y
+          \exp\left(\sum_j\lambda_j\ell_{\pi_j,q_j}(y)\right).
+\end{equation}
+Price-one positions admit pure minimizing rows. Holding other choices
+fixed, the sum inside the logarithm is concave in that input law.
+For fixed inputs the log sum equals the maximum over $Q$ of
+$H(Q)+\sum_j\lambda_j f_{\pi_j,Q}(q_j)$, by nonnegativity of divergence
+to the normalized exponential. This identity will be used in both
+directions with the order of moves unchanged.
+

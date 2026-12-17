@@ -1,0 +1,60 @@
+\section{Formal evidence, scope and open questions}\label{sec:discussion}
+
+\subsection{What was checked}
+The companion formalization~\cite{singletaps2026dmc} begins with
+causal encoders and terminal decoders. The reviewed revision includes
+the one-message case and both hypotheses in \thmref{thm:multiple}.
+Its main entry point is \code{FeedbackDMC/Main.lean}.
+Separate tests restate the model, verify the five-cycle separation
+and check invariance under deletion of unused columns. This deletion
+need not preserve a smoothed table at finite $A$.
+
+The review used Lean 4.36.0 with a pinned Mathlib revision.
+Local replay and rechecking an export with \code{leanchecker} use Lean's
+default kernel. NanoDa supplies a distinct implementation for the
+exported dependency closure. The recorded axiom dependencies were
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The kernel checks formal terms against formal statements. The translation
+of the information-theoretic model, the exposition, the historical
+attributions and the match between prose and code remain matters for
+review. \ifshortpaper The main entry points are collected in
+\appref{app:estimates}.\else A declaration index and the scope of the
+checks appear in \appref{app:certificates}.\fi
+
+\subsection{What the formulas determine}
+The rate convention decides which quantity one is computing. On the
+five-cycle the sphere-packing value at the support threshold describes
+both a right limit and a limit of positive channels. It also describes
+a growing multiplicative excess at that limiting rate. The exact integer
+count gives a larger finite value, while allowing a smaller sequence
+of the same limiting rate permits zero error. This separation explains
+why the real count, the rate and the perturbation parameter must be
+kept distinct in a proof.
+
+The record and allocation formulas give approximation statements with
+specified input data. Questions of computability depend on the
+representation of a real channel and on the coding model, as emphasized
+in related work on reliability functions~\cite{bochedeppe2025computability}.
+We assume the support is given when it is used. We claim neither a
+practical complexity bound nor a uniform decision procedure for equality
+of arbitrary real channel entries to zero.
+
+\subsection{Questions suggested by the result}
+For $2\le r<\kappa$, what happens for a prescribed
+$M_n/\kappa^n\to c$ with $0<c<\infty$ other than the exact ceiling
+convention? Near $c=\alpha$, the integer residual count may matter.
+Does sublinear feedback delay preserve the exact critical exponent
+in this regime? For a fixed positive channel, can one determine when
+the record sequence stabilizes after finitely many layers? Finally,
+can the approximation bounds be reduced enough to give useful
+numerical certificates on small asymmetric channels?
+
+\subsection*{Disclosure of AI assistance}
+OpenAI GPT models assisted in developing the mathematical arguments.
+Google Gemini was used to produce the initial Lean formalization and
+manuscript outline. OpenAI Codex assisted with review, revisions to
+the formalization, checking the examples and drafting the English
+manuscript. Automated proof checking concerns the
+formal development. It does not certify the manuscript or establish
+priority.
+

@@ -1,0 +1,196 @@
+\section{Extracting an allocation from an arbitrary code}\label{sec:extraction}
+
+Suppose that infinitely often a code with $\ceil{\kappa^n}$ messages has
+average error at most $\exp[-n(b+8e)]$. We show feasibility at $b$.
+Set $k=\ceil{\sqrt n}$ and $t_j=\floor{j(n-k)/H}$.
+The finite test is fixed as $n$ increases. Each history of the test
+specifies a separate experiment. Masses of different experiments are
+never added.
+
+The difficulty is to extract one allocation from histories belonging
+to different messages. We first count the messages with small
+conditional error at a common prefix. We can then discard exceptional
+histories under an auxiliary output law without losing appreciable
+mass under the message-dependent laws.
+
+\subsection{Two comparisons for surviving mass}
+At depth $j$ let $q=n-t_j$. An auxiliary history $a$ records the output
+prefix and the locations of all forced outputs, to be specified below.
+Write $P(a)$ for its reference probability and $\pi(a)$ for the product
+of the uniform location probabilities alone. Each pair $(i,a)$ of a
+message and a history has a nonnegative weight $\mu_i(a)$ and, when
+positive, a unique assigned cost $c$. With $W_i(y^t)$ denoting the real
+prefix probability, maintain at arrival
+\begin{align}
+ \mu_i(a)&\le \kappa^{-q}P(a),\label{eq:massref}\\
+ \mu_i(a)&\le\frac{\pi(a)}{M_n}W_i(y^{t_j})
+   \exp\{n[c+4jh\nu+lhC_{\mathrm{crit}}+o(1)]\}.\label{eq:massreal}
+\end{align}
+Both hold with mass $1/M_n$ at the root. During an extension one may
+use the old cost and add $hC_{\mathrm{crit}}+o(1)$ inside the brackets.
+
+\begin{lemma}[Transferring small sets]\label{lem:mass}
+Under~\eqref{eq:massref}--\eqref{eq:massreal}, after exits and up to
+the next cost update, a history event $F$ carries active mass at most
+$SP(F)+o(1)$. A set of pairs selected using both $i$ and $a$ has
+mass at most $S\tau+o(1)$ if each selected weight is at most
+$\tau\kappa^{-q}P(a)$, where $0\le\tau\le1$.
+\end{lemma}
+\begin{proof}
+After the exit test, an old cost satisfies, throughout the next segment
+with $q$ now the current residual length,
+\[
+ c+4jh\nu+(l+1)hC_{\mathrm{crit}}+(q/n)(B+e)\le b+4e+o(1)
+\]
+by~\eqref{eq:params} and $B+e-B_-\le2e$. Write $p_i(y^{n-q})$ for
+the true conditional error of the residual code. Pairs with
+$p_i\ge\exp[-q(B+e)]$ have total weight at most
+$\exp[-n(4e-o(1))]$. Indeed, multiply~\eqref{eq:massreal} by
+$\exp[q(B+e)]p_i$ and sum. For fixed forced locations, the real
+prefix sum is bounded by the original error. Averaging over locations
+introduces no factor for their number.
+\ifshortpaper\else
+
+For the calculation let $E_q$ be the set of pairs with large residual
+error and write $y$ for a prefix of length $n-q$. Conditional on a
+tuple $\mathbf t$ of forced positions, the labels of surviving pairs
+are determined by the message and the prefix. In particular no pair
+occurs twice within this one experiment. Writing $P_{\rm err}$ for the
+original uniform average error, we obtain
+\begin{align*}
+ \sum_{(i,a)\in E_q}\mu_i(a)
+ &\le e^{n(b+4e+o(1))}
+   \sum_{\mathbf t}\pi(\mathbf t)\frac1{M_n}
+       \sum_{i,y}W_i(y)p_i(y)\\
+ &=e^{n(b+4e+o(1))}P_{\rm err}
+ \le e^{-n(4e-o(1))}.
+\end{align*}
+The first line enlarges the nonnegative inner sum to all prefixes
+and messages, including those absent in the auxiliary experiment.
+This is why deleting exceptional pairs does not change the estimate.
+\fi
+
+At each prefix fewer than $(S-1)\kappa^q+1$ messages have smaller
+conditional error, by restricting the residual code to those messages
+and applying~\thmref{thm:multiple}. Here $q\ge k\to\infty$.
+Multiply this count by $\kappa^{-q}P(a)$ and sum over $a\in F$ for
+the first bound. For the second, multiply by $\tau\kappa^{-q}P(a)$
+and sum over all histories. Add back the negligible mass of pairs
+with larger conditional error in each case.
+\end{proof}
+In particular the total active mass is at most $S+o(1)$.
+
+\subsection{The ordinary experiment}
+Fix a requested $Q\in\mathcal N$ and let $N=t_{j+1}-t_j$.
+Generate reference outputs independently under $Q$. Extend each
+message using $V_{Q,x}$ at its actual input $x$, without deleting any
+paths during this segment. Since $V_{Q,x}\le\kappa Q$, the reference
+comparison persists. Each log likelihood increment relative to $W_x$
+is at most $L$, as required for the interim bound.
+
+Let $\widehat U$ and $\widehat P$ be the empirical input and joint laws.
+Except on pairs of total weight $o(1)$, uniformly,
+\ifcompact
+\begin{equation}\label{eq:empirical}
+\begin{gathered}
+ \widehat P_Y=Q+o(1),\\
+ \widehat P(x,y)=\widehat U_x V_{Q,x}(y)+o(1),\\
+ \sum_x\widehat U_x\log(\kappa Q(S_x))=o(1).
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:empirical}
+ \widehat P_Y=Q+o(1),\quad
+ \widehat P(x,y)=\widehat U_x V_{Q,x}(y)+o(1),\quad
+ \sum_x\widehat U_x\log(\kappa Q(S_x))=o(1).
+\end{equation}
+\fi
+For the first assertion use \lemref{lem:mass} and the law
+of large numbers. For the second, condition on the old pair. The
+differences of joint indicators from their conditional expectations
+are bounded martingale differences. A coordinate tolerance $N^{-1/4}$
+works in both assertions. For the third the sum is nonnegative.
+If larger than $N^{-1/4}$, the ratio in~\eqref{eq:massref} acquires
+a factor at most $\exp(-N^{3/4})$ because its successive multipliers
+are $1/(\kappa Q(S_x))$. Apply the pair bound.
+
+Every limit input law in~\eqref{eq:empirical} uses only rows with
+$Q(S_x)=1/\kappa$ and produces $Q$ under the auxiliary transitions.
+Since $Q$ is positive on $Y_*$, the law belongs to $\Ps$.
+\ifshortpaper\else
+In detail, write $U_\infty$ for a subsequential limit.
+The last relation of~\eqref{eq:empirical} integrates a nonnegative
+function to zero. Thus every row of positive $U_\infty$-mass is tight.
+The first two relations now give, for $y\in Y_*$,
+\[
+ Q_y=\sum_x U_{\infty,x} V_{Q,x}(y)
+     =\kappa Q_y\sum_{x:y\in S_x}U_{\infty,x}.
+\]
+Division by $Q_y$ is justified precisely because the net was chosen
+positive on the whole active set. If the distance to $\Ps$ did not
+tend to zero uniformly, a sequence of good paths at distance bounded
+away from zero would have a limit contradicting this equality.
+\fi
+Thus a nearest $U'\in\Ps$ differs from $\widehat U$ by $o(1)$ uniformly,
+by compactness. On these paths the mean log likelihood ratio of
+$V_{Q,x}$ to $W_x$ is $d(U',Q)+o(1)$, since the net is finite.
+Round this to a level $v$ within $\nu$ of $d(U',Q)$.
+Integrating $U'$ against the good mass at each $(c,v)$ gives
+$f_{c,v}$. The row and cost constraints in~\eqref{eq:assign} hold
+and the conservation equations hold within $o(1)$. Delete the
+exceptional pairs and replace $c$ by $c+hv$. This preserves
+\eqref{eq:massreal} since $N/n=h+o(1)$.
+
+\subsection{Why one flow serves every jump}
+Restart at the \emph{beginning} of the segment for each $z\in Z$.
+Choose a uniform location $T$ among its $N$ uses. At that location
+force reference output $z$ and multiply message weights by
+$\kappa\ind_{\{z\in S_x\}}$. Include the factor $1/N$ in both
+measures. Use ordinary transitions elsewhere. Comparison
+\eqref{eq:massref} still holds, and the total likelihood charge is at
+most $NL+\log\kappa$. Keep the old cost and charge one jump.
+
+Before the input at $T$, the actual encoder has received no signal
+about the forced location. Thus the input law there is precisely that
+of the undeleted ordinary experiment at the same time. Subsequent
+auxiliary rows sum to one. Averaging over $T$ gives jump mass at old
+cost $c$ equal to
+\[
+ \kappa\int_{\text{ordinary paths at }c}\lambda_z(\widehat U)\,d\mu
+ =\kappa\sum_v\sum_{x:z\in S_x} f_{c,v,x}+o(1).
+\]
+In particular the forced experiment need not reproduce the empirical
+type that would have followed an ordinary output.
+\ifshortpaper\else
+
+To see the order of averaging, denote the undeleted ordinary measure
+restricted to old cost $c$ by $\mu_c$. Let $X_s$ be the input on that
+path at the $s$th use of the segment. The forced contribution is
+\[
+ \frac{\kappa}{N}\sum_{s=1}^N\int\ind_{\{z\in S_{X_s}\}}\,d\mu_c
+ =\kappa\int\sum_x\widehat U_x\ind_{\{z\in S_x\}}\,d\mu_c.
+\]
+On the left only the input at a single time is probed. The full
+ordinary type appears only after the sum over $s$ has been taken.
+In particular one cannot first condition on a future ordinary cost
+level $v$ and then force an output using that conditional distribution.
+\fi
+
+\subsection{The terminal test}
+If $j=H$ and $l<J$, residual length is $k$ and surviving costs are
+below $b$. Nonzero conditional errors are at least $w_*^k$.
+By~\eqref{eq:massreal} their total weight is $o(1)$, as $k=o(n)$.
+At most $A_k$ messages have zero conditional error at any prefix.
+Equation~\eqref{eq:massref} now bounds surviving mass by
+$A_k/\kappa^k=\alpha+o(1)$. At the jump cap only the bound $S+o(1)$
+is needed. The history tree has fixed finite size. Take a single
+subsequence on which all bounded flows and masses converge. The exit
+tests use fixed labels, so all limiting constraints hold exactly.
+
+Finally $A_n<\kappa^n$ gives $\pa(n,M_n)\ge w_*^n/M_n$ and hence a
+limsup at most $L+\Rs<C_{\mathrm{crit}}$. If that limsup exceeded $P_e+10e$, then
+$b=P_e+e$ would lie on the target grid since $b<P_e+10e<C_{\mathrm{crit}}$.
+Infinitely often the exponent would exceed $b+8e=P_e+9e$.
+Feasibility at $b$ would contradict the definition of $P_e$,
+proving the right inequality of~\eqref{eq:sandwich}.
+

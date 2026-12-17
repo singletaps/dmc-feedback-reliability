@@ -1,0 +1,59 @@
+\section{Checking the main statements against the formal model}\label{app:estimates}
+
+Names below omit the project namespace. Lean index $i$ has history
+length $i$ and corresponds to use $i+1$ in \secref{sec:model}.
+The operational exponent is extended nonnegative. Real logarithms
+are used for errors only after establishing positivity.
+
+\ifcompact
+\begin{center}\footnotesize
+\begin{tabular}{@{}l@{}}
+\toprule
+Declarations in \texttt{Main.lean}\\
+\midrule
+\texttt{general\_finite\_dmc\_exact\_reliability}\\
+\texttt{general\_finite\_dmc\_exact\_classification}\\
+\texttt{exact\_zero\_rate}\\
+\texttt{general\_finite\_dmc\_exact\_reliability\_nonneg}\\
+\texttt{general\_finite\_dmc\_rateLimit\_DI2}\\
+\texttt{general\_finite\_dmc\_smoothing\_limit}\\
+\texttt{theorem\_CT\_strictly\_positive}\\
+\texttt{critical\_rational\_limit}\\
+\texttt{theorem\_CR\_odd\_cycle\_five\_jump}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\else
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration in \texttt{Main.lean}\\
+\midrule
+Exact counts at positive rates & \texttt{general\_finite\_dmc\_exact\_reliability}\\
+Case distinction & \texttt{general\_finite\_dmc\_exact\_classification}\\
+One message at zero & \texttt{exact\_zero\_rate}\\
+Nonnegative domain & \texttt{general\_finite\_dmc\_exact\_reliability\_nonneg}\\
+Rate convention & \texttt{general\_finite\_dmc\_rateLimit\_DI2}\\
+Positive perturbations & \texttt{general\_finite\_dmc\_smoothing\_limit}\\
+Game at positive tables & \texttt{theorem\_CT\_strictly\_positive}\\
+Rational critical limit & \texttt{critical\_rational\_limit}\\
+Five-cycle jump & \texttt{theorem\_CR\_odd\_cycle\_five\_jump}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fi
+
+\topic{Order of approximation}
+For any rational $e_j\downarrow0$, the outer bounds
+in~\eqref{eq:sandwich} differ by $14e_j$. The two inner limits
+are independent of $j$, so they agree. Their common value then
+forces $P_{e_j}$ to converge for every admissible choice of grids.
+
+For the game choose $\eta$ first, then $K\ge K_0$, then $D$ satisfying
+\eqref{eq:uppergame}. Equations~\eqref{eq:lowergame} and~\eqref{eq:uppergame}
+give interval width $L/D+200C_{\mathrm{rec}}^2\eta$ before numerical discretization.
+With zeros and $r=1$, choose $t$ and $A$ first by~\eqref{eq:smootherror}
+and use the positive-table constants at that $A$. The cost of smoothing
+is one-sided. The same procedure at a disjoint-support critical point
+would compute $\Esp(W,\Rs)$ by~\eqref{eq:smoothdisjoint}.
+

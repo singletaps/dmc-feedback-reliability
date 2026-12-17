@@ -1,0 +1,211 @@
+\section{How many excess messages force sphere packing?}\label{sec:multiple}
+
+We now assume $r\ge2$. An excess by a fixed factor has vanishing rate
+cost. A sufficiently large factor, depending only on the desired precision,
+nevertheless forces a useful lower bound on error. The uniformity in
+the remaining length will allow us to apply this assertion inside a tree.
+
+\subsection{The price at the support threshold}
+Let $Y_*=\bigcup_{Q\in\Q}\supp Q$, $Z=\Y\setminus Y_*$ and
+\[
+ \Ps=\{U\in\Delta(\X):\kappa\lambda_y(U)=1\ (y\in Y_*)\}.
+\]
+There is a $Q\in\Q$ positive on $Y_*$ by averaging finitely many witnesses.
+For $U\in\Pi$, the two evaluations of
+$\sum_yQ_y\lambda_y(U)=\sum_xU_xQ(S_x)$ show that $\Pi\subseteq\Ps$.
+For every $U\in\Ps$ and $Q\in\Q$, the same identity gives
+$Q(S_x)=1/\kappa$ on $\supp U$. Put $V_{Q,x}=Q(\cdot\mid S_x)$.
+On $\Ps\times\Q$ we have
+\begin{align}
+ d(U,Q)&=\sum_x U_x\KL{V_{Q,x}}{W_x}\notag\\
+ &=\sum_yQ_y\log(\kappa Q_y)
+   -\kappa\sum_y Q_y\sum_{x:y\in S_x}U_x\log W_x(y).
+ \label{eq:cost}
+\end{align}
+It lies in $[0,L]$, is affine in $U$, convex in $Q$ and continuous.
+We use the first line also for unrestricted $U$.
+For $\mathcal P=\Pi$ or $\Ps$ the max-min and min-max of $d$ coincide.
+Indeed the vector of costs at the finitely many vertices of $\mathcal P$,
+as $Q$ varies, plus the nonnegative orthant is closed and convex.
+Separate a constant vector strictly below the min-max from this set.
+The normal can be chosen nonnegative and normalized to sum one.
+It specifies a mixture of vertices guaranteeing that constant. Write
+$B_{\Y}$ and $B_*$ for the respective values.
+
+\begin{lemma}\label{lem:infiniteprice}
+One has $B_{\Y}\le B$. Moreover there are a rational $U^0\in\Pi$
+and a rational $\delta_0\in(0,1]$ with
+$\kappa\lambda_z(U^0)\le1-\delta_0$ for every $z\in Z$.
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:Qtilt}, $c_x\ge\kappa^{-1}\exp[\xi_\rho(\Rs-B)]$.
+Uniformly in $Q_\rho$, expand $c_x$ as
+\[
+ Q_\rho(S_x)+\xi_\rho\sum_{y\in S_x}Q_\rho(y)\log\frac{W_x(y)}{Q_\rho(y)}
+ +O(\xi_\rho^2).
+\]
+This holds even near zero since $v^{1/2}(1+\log^2 v)$ is bounded on
+$(0,1]$. Take a convergent subsequence as $\xi_\rho\downarrow0$. The limit
+$Q_0$ belongs to $\Q$. Average the expansion with any $U\in\Pi$.
+The constant term is at most $1/\kappa$, so the limiting linear term
+is at least $(\Rs-B)/\kappa$. Equation~\eqref{eq:cost} gives
+$d(U,Q_0)\le B$ simultaneously for all such $U$.
+
+If some $z\in Z$ were tight throughout $\Pi$, minimizing $\lambda_z$
+over $\Pi$ would have value $1/\kappa$. Finite linear programming duality
+would give $v_y\ge0$ with
+$\ind_{\{z\in S_x\}}+v(S_x)\ge(1+\sum_yv_y)/\kappa$ for every $x$.
+Normalizing $v+\delta_z$ gives an optimal output assigning positive
+mass to $z$, a contradiction. Average rational witnesses of slack and
+take their minimum slack. For $Z=\varnothing$ take $\delta_0=1$.
+\end{proof}
+
+\subsection{A constant-multiple converse}
+\begin{theorem}\label{thm:multiple}
+For a finite channel with $r\ge2$ put $B=\Esp(W,\Rs)$.
+For every $\eps>0$ there exist $S_0,N_0$ such that for all
+$n\ge N_0$ and $M\ge S_0\kappa^n$,
+\begin{equation}\label{eq:multiple}
+ \pa(n,M)\ge \exp[-n(B+\eps)].
+\end{equation}
+Consequently if $M_n/\kappa^n\to\infty$ and
+$n^{-1}\log M_n\to\Rs$, both exponents converge to $B$.
+\end{theorem}
+\begin{proof}
+Choose a positive $\delta$ smaller than both $1/2$ and $\eps/8$.
+For the reference $Q_0$ obtained in \lemref{lem:infiniteprice}, write
+$d_x(0)=\KL{V_{Q_0,x}}{W_x}$. The linear program maximizing
+$\sum_xU_xd_x(0)$ over $U\in\Pi$ has value at most $B$.
+By duality there are nonnegative $u_y$ with sum $u_\Sigma$ such that
+\[
+ d_x(0)\le B+\kappa u(S_x)-u_\Sigma .
+\]
+Put $Q_a=(1-au_\Sigma)Q_0+au$, $V_{a,x}=Q_a(\cdot\mid S_x)$ and
+$d_x(a)=\KL{V_{a,x}}{W_x}$. For some $a_0>0$ and all $0<a\le a_0$,
+\begin{equation}\label{eq:sloping}
+ \log[\kappa Q_a(S_x)]\ge a(d_x(a)-B-\delta).
+\end{equation}
+For tight rows use the derivative at zero and continuity of $d_x$.
+For all other rows there is strict slack at zero. Decrease $a_0$ so
+$1-a_0u_\Sigma\ge1/2$. The auxiliary log likelihood relative to $W_x$
+has uniformly bounded second moment by boundedness of $v\log^2v$.
+\ifshortpaper\else
+
+To see the direction of this perturbation, the primal constraints
+$\kappa\lambda_y(U)\le1$ have multipliers $u_y\ge0$, while the
+normalization $\sum_x U_x=1$ has a free multiplier $v$. The dual
+constraints are $v+\kappa u(S_x)\ge d_x(0)$ with objective $v+u_\Sigma$.
+We may increase $v$ to $B-u_\Sigma$ without losing feasibility.
+When $Q_0(S_x)=1/\kappa$,
+\[
+ \left.\frac{d}{da}\log[\kappa Q_a(S_x)]\right|_{a=0}
+ =\kappa u(S_x)-u_\Sigma\ge d_x(0)-B .
+\]
+The margin $\delta$ absorbs both the first-order remainder
+and the change in $d_x(a)$. Finiteness permits one choice of $a_0$
+for all rows.
+\fi
+
+
+\topic{Choosing predictable prices}
+Run an arbitrary encoder with uniform messages and rows $V_{a_i,X_i}$.
+The price may depend on the message and the preceding outputs. Write
+\[
+ Y_j=\sum_{i=1}^j(d_{X_i}(a_i)-B-2\delta),\qquad
+ T_j=\sum_{i=1}^j\log[\kappa Q_{a_i}(S_{X_i})].
+\]
+Stop at the first $Y_j\ge2\delta n$ (a trigger), or at $n$.
+Increments of $Y$ have magnitude at most $C_0=4+L+B$. We need a common
+reference that can afford to describe the prices without a growing
+overhead at a nontriggered endpoint.
+
+Let $T=\delta n$, choose a large constant $F$, put
+$g_*=\sqrt{FT/a_0}$ and use the convex function
+\[
+ f(y)=
+ \begin{cases}
+ FT/(T-y),&y\le T-g_*,\\
+ FT/g_*+a_0(y-T+g_*),&y\ge T-g_* .
+ \end{cases}
+\]
+Then $f(0)=F$ for large $n$. Choose $0<\theta<1/8$ with
+$8C_0\theta\le\delta/2$. At the start of a block choose $l\ge0$ so that
+\[
+ (1-\theta)g_l<\max(T-Y_j,g_*)\le g_l,\qquad
+ g_l=2C_0n(1-\theta)^l.
+\]
+Use price $a=FT/g_l^2$ for $b_l=\floor{\theta g_l/C_0}$ steps or
+until stopping. Since $g_l\ge g_*$, $b_l\ge\theta g_l/(2C_0)$ for large $n$.
+Throughout the block the denominator in $f'=FT/\max(T-y,g_*)^2$,
+before squaring, lies between $(1-2\theta)g_l$ and $(1+\theta)g_l$.
+Thus $|f'-a|\le8\theta a$. Summation of~\eqref{eq:sloping} gives
+\[
+ \Delta T_j\ge\Delta f(Y_j)+(\delta/2)a\,(\text{steps used}).
+\]
+\ifshortpaper\else
+Indeed let $b$ be the actual number of steps in this block.
+The excess of the predictable cost over $B+2\delta$ is $\Delta Y_j$.
+By~\eqref{eq:sloping} and the bound on $f'$,
+\begin{align*}
+ \Delta T_j&\ge a\Delta Y_j+\delta ab,\\
+ \Delta f(Y_j)&\le a\Delta Y_j+8\theta a|\Delta Y_j|
+              \le a\Delta Y_j+8\theta aC_0 b .
+\end{align*}
+Subtracting gives the claim, including for a truncated last block.
+The unused $\delta ab/2$ will cover the cost of identifying the block
+scale to a reference that cannot see the message.
+\fi
+
+\topic{A reference independent of the message}
+At each new block the reference draws $l$ with probability $2^{-l-1}$
+and uses $Q_a$ independently for $b_l$ steps. For unused tiny scales
+truncate $a$ above by $a_0$ and $b_l$ below by one. Write $\mathbb Q$
+for this output law. Specifying a block costs $c_l=(l+1)\log 2$.
+For a full block the gain $(\delta/2)ab_l$ is at least
+$F\delta^2\theta(1-\theta)^{-l}/(8C_0^2)$. At the end of the last
+possibly incomplete block, $f$ is at least
+$F\delta(1-\theta)^{-l}/[2C_0(1+\theta)]$.
+Choose $F$ so that these quantities exceed $c_l$ and $2c_l$, respectively,
+for every $l$. This is possible since $\sup_l(l+1)(1-\theta)^l<\infty$.
+At stopping, $T_j-\sum c_l\ge f(Y_j)/2-F$.
+For a stopped path of message $i$ its auxiliary prefix law $V_i$ therefore
+satisfies
+\begin{equation}\label{eq:pricecost}
+ V_i(y^j)\le\mathbb Q(y^j)\kappa^j
+ \begin{cases}
+ e^F,&\text{no trigger},\\
+ e^{-\gamma n},&\text{trigger},
+ \end{cases}
+ \qquad \gamma=a_0\delta/3 .
+\end{equation}
+Indeed the reference contains the specified price sequence and on that
+branch the auxiliary-to-reference likelihood ratio is $\kappa^j e^{-T_j}$.
+On triggering, $f(Y_j)\ge a_0\delta n$.
+
+\topic{Returning to the channel}
+The stopped centered log likelihood has variance $O(n)$, by orthogonality
+with all increments set to zero after stopping. As $Y_j\le2\delta n+C_0$,
+outside auxiliary probability $o(1)$ we have
+\begin{equation}\label{eq:return}
+ W_i(y^j)\ge V_i(y^j)e^{-jB-6\delta n}.
+\end{equation}
+Take $S_0\ge8e^F$. If nontriggered good paths have auxiliary mass at least
+$1/2$, their correct mass is at most $e^F\kappa^n/M\le1/8$ by
+\eqref{eq:pricecost}. Now use~\eqref{eq:return}.
+
+In the remaining case, good pairs at a trigger carry at least a third
+of the auxiliary mass for large $n$. Group them by length $j$ and prefix
+$y^j$. Discard each group of mass $\sum_i V_i(y^j)/M<\mathbb Q(y^j)/(6n)$.
+This costs at most $1/6$. In a retained group the largest normalized
+auxiliary atom is at most $6n e^{-\gamma n}\kappa^{-h}$, $h=n-j$.
+For large $n$ this is at most $1/\ceil{\exp(h(\Rs+\gamma/2))}$.
+By \lemref{lem:interior} the true continuation error under these weights
+is at least $\frac12e^{-h(B+\delta)}$. This includes bounded $h$, even
+zero, since at most $m^h$ times the largest atom can be correct.
+Use~\eqref{eq:return} on each prefix. At a fixed length the resulting
+contributions are disjoint in message and history. Summing over lengths
+can overcount a true error by at most $n$, since stopping used the message.
+We obtain $\pa(n,M)\ge (12n)^{-1}e^{-n(B+7\delta)}$.
+This proves~\eqref{eq:multiple}. The last assertion uses
+\eqref{eq:listlower} and $\Em\le\Ea$.
+\end{proof}

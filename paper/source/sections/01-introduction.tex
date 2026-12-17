@@ -1,0 +1,203 @@
+\ifjournalreview\else
+\begin{center}
+{\LARGE\bfseries\color{ink} Fixed-Length Feedback Reliability of\\[3pt]
+Finite Discrete Memoryless Channels\par}
+\vspace{6pt}
+{\large singletaps}\quad{\small\color{sea}17 December 2026\enspace $\cdot$\enspace
+\ifshortpaper Core article\else Full preprint\fi\enspace $\cdot$\enspace R2}
+\end{center}
+\fi
+\begin{abstract}
+We determine the reliability function of every finite discrete memoryless
+channel with fixed blocklength and noiseless causal output feedback.
+At each positive rate we prescribe the smallest integer message count
+meeting that rate at each length. The optimal uniform average and maximal
+conditional error exponents converge to the same limit. For positive channels a deterministic
+game tracks individual competitors and groups of messages. We bound the
+error of truncating this game and extend its formula by smoothing to
+all channels whose row supports intersect pairwise, even if no output
+is common to all rows. When two supports are disjoint, the exponent
+is infinite below the
+zero-error feedback capacity and equals the sphere-packing exponent
+above it. At capacity, zero error persists if the maximum number of
+disjoint rows equals the fractional packing number. Otherwise a sequence
+of finite rational linear feasibility tests determines the exponent
+with a vanishing error bound. The distinction is visible on a five-cycle
+channel. At the same limiting rate $\log(5/2)$, the largest zero-error count, the
+prescribed count and that count multiplied by the blocklength give
+exponents $+\infty$, $\log 32$ and $\log 4$, respectively.
+The main results have been formalized in Lean.
+\end{abstract}
+\ifjournalreview
+\begin{IEEEkeywords}
+Feedback coding, error exponents, zero-error capacity, reliability function.
+\end{IEEEkeywords}
+\else
+\noindent\textit{Keywords}\quad Feedback coding, error exponents, zero-error capacity, reliability function.
+\fi
+
+\section{Introduction}\label{sec:intro}
+How much does the number of messages matter once the limiting rate is
+fixed? Consider a channel with five vertices on a cycle. Each vertex
+supplies two inputs. An ordinary input outputs either incident edge with
+equal probability. Its copy does the same with probability $1/32$ and
+otherwise emits $z$ (dotted spokes below). The encoder sees past outputs
+without noise. After exactly $n$ uses the receiver makes one decision.
+
+Let $A_n$ be the largest count transmissible without error and put
+$b=5/2$. In each row below $n^{-1}\log M_n\to\log b$. The last column
+holds for either uniform average or maximal conditional error, optimized
+separately.
+\begin{center}
+\begin{minipage}[c]{\ifcompact\linewidth\else.27\linewidth\fi}
+\centering\input{figures/cycle}
+\end{minipage}\ifcompact\par\smallskip\else\hspace{.025\linewidth}\fi%
+\begin{minipage}[c]{\ifcompact\linewidth\else.68\linewidth\fi}
+\centering\small\ifcompact\setlength{\tabcolsep}{4pt}\fi
+\begin{tabular}{@{}lll@{}}
+\toprule
+Message count $M_n$ & Limit of $M_n/b^n$ & Limiting exponent\\
+\midrule
+$A_n$ & $\alpha\in(0,1)$ & $+\infty$\\
+$\ceil{b^n}$ & $1$ & $\log 32$\\
+$n\ceil{b^n}$ & $+\infty$ & $\log 4$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+Each message can produce two edges at the first use. After any edge at
+most $A_{n-1}$ messages can still be distinguished without error. Hence
+$2A_n\le5A_{n-1}$. Since $A_1=2$, we have $A_n\le(4/5)b^n$ for $n\ge1$.
+Rounding $b^n$ up takes us outside the zero-error region.
+
+How much error does this excess force? For $n\ge5$ and $M=\ceil{b^n}$
+we prove in \secref{sec:cycle} that
+\[
+ 32^{-n}/20\ \le\ \pa(n,M)\ \le\ \pmx(n,M)\ \le\ 32^{4-n}.
+\]
+The middle row follows at once. The last uses a converse for counts
+exceeding $b^n$ by a growing factor. Alternating the last two counts
+still gives rate $\log b$, but neither optimal exponent converges.
+
+\ifjournalreview\else\newpage\fi
+\subsection{The classification}
+Let $W$ have finite nonempty alphabets $\X,\Y$ and row supports
+$S_x=\{y:W_x(y)>0\}$. Let $r$ be the largest number of inputs with
+pairwise disjoint supports. With $\Delta$ denoting a probability simplex, set
+\begin{equation}\label{eq:kappa}
+ \frac1\kappa=\min_{U\in\Delta(\X)}\max_{y\in\Y}
+               \sum_{x:y\in S_x}U_x,\qquad \Rs=\log\kappa .
+\end{equation}
+When $r\ge2$, $\Rs$ is the zero-error feedback capacity
+\cite{shannon1956zero}. For $r=1$ that capacity is zero even when
+$\kappa>1$. All logarithms are natural. At time $i$ a deterministic
+encoder may use only the message and outputs through time $i-1$.
+Write $\pa$ and $\pmx$ for the separately minimized error probabilities
+with a unique terminal decision. A zero error gives exponent $+\infty$.
+
+\begin{theorem}[Exact message counts]\label{thm:exact}
+For every such $W$ and every fixed $R>0$, let $M_n=\ceil{e^{nR}}$.
+The limits of $-n^{-1}\log\pa(n,M_n)$ and $-n^{-1}\log\pmx(n,M_n)$
+exist in $[0,+\infty]$ and agree. Their common value is
+\begin{equation}\label{eq:exact}
+ \boxed{\displaystyle
+ \Eex(W,R)=
+ \begin{cases}
+   \Esm(W,R),&r=1,\\
+   +\infty,&r\ge2,\ R<\Rs,\\
+   \Esp(W,R),&r\ge2,\ R>\Rs,\\
+   +\infty,&2\le r=\kappa,\ R=\Rs,\\
+   \Ec(W),&2\le r<\kappa,\ R=\Rs .
+ \end{cases}}
+\end{equation}
+At $R=0$ the literal count is one and $\Eex(W,0)=+\infty$.
+\end{theorem}
+
+Here $\Esp$ is the sphere-packing exponent defined in~\eqref{eq:gallager}.
+For the first branch, mix each row with a small fraction of the uniform
+output law, evaluate a deterministic game on the positive table and take
+the limit as the fraction tends to zero. For positive channels one
+can use the game directly. In the last branch every rational accuracy
+$0<e<1/100$ admits a finite family of rational linear feasibility
+problems. For \emph{every} admissible parameter choice the largest feasible
+target in~\eqref{eq:Pe} differs from $\Ec(W)$ by at most $10e$.
+Both procedures eliminate optimization over feedback code trees from
+the limiting formula.
+
+\subsection{Why the boundary requires a separate argument}
+The feedback sphere-packing converse of Nakibo\u{g}lu
+\cite[Theorem~1]{nakiboglu2019feedback} treats rates in compact
+subintervals strictly between the order-zero R\'enyi capacity and Shannon
+capacity. At the lower endpoint the prescribed count satisfies
+\[
+ 0\le n^{-1}\log\ceil{\kappa^n}-\log\kappa\le\kappa^{-n}/n .
+\]
+No fixed positive rate margin remains. Even deleting half the messages,
+a standard step in passing from average to maximum error, can change the
+question at this scale. Our construction for this branch retains every
+message at the root. It allocates candidates after each output history
+and reserves a common zero-error suffix for the final decision.
+
+\subsection{Relation to prior work}
+Shannon's support formulation~\cite{shannon1956zero} explains which
+rates can be approached without error. Its integer recursion also
+gives the constant $\alpha$ in our example. Gallager's moment
+method~\cite{gallager1965simple} and the classical sphere-packing
+analysis~\cite{shannon1967lower,csiszar2011information} provide the
+natural comparison above the support threshold. Feedback converses
+include the work of Dobrushin~\cite{dobrushin1962asymptotic} and
+Haroutunian~\cite{haroutunian1977lower}. We distinguish the Augustin
+method for sphere packing~\cite{nakiboglu2019sphere} from its feedback
+application~\cite{nakiboglu2019feedback}. Section~\ref{sec:support}
+gives the interior argument in the form required for nonuniform residual
+priors. Our constant-multiple bound in \secref{sec:multiple} addresses
+the shrinking rate margin by controlling the count itself.
+
+For binary channels, noiseless-feedback block coding has a long history
+\cite{berlekamp1964block,zigangirov1970upper}. Bounds on the number
+of correctable errors~\cite{zigangirov1976number} have a different
+criterion from probabilities under a fixed law. Burnashev
+\cite{burnashev2022zero} addresses the binary symmetric channel at
+zero rate. A related online record~\cite{ait2026bsc} lists a binary
+symmetric channel formalization under the same contributor name as
+the general-channel software~\cite{singletaps2026dmc}. We cite the
+record for provenance. Our argument below does not depend on a
+binary-channel formula.
+
+A fixed number of competitors connects feedback coding with active
+simple hypothesis testing. Here a test action specifies one input
+for each hypothesis and the observation row depends on the true
+hypothesis. Recent work studies minimax algorithms and differential
+equation bounds for that problem~\cite{vijayan2025asht,vijayanmandal2026asht}.
+The action space in an $M_n$-message code grows with $M_n$. The record
+game keeps the log counts of large groups and the identities of a
+bounded number of individually significant competitors.
+\ifshortpaper\else
+Appendices~\ref{app:layers} and~\ref{app:depth} quantify the connection
+and show why even binary inputs and outputs do not give a universal
+bound on the required number of records.
+\fi
+
+Other feedback reliability questions change the stopping or decision
+rule. Burnashev's random transmission time~\cite{burnashev1976data},
+its cost-constrained extension~\cite{nakiboglu2008error}, and
+variable-length Markov-channel coding~\cite{como2009error} allow a
+random horizon. Errors-and-erasures decoding~\cite{nakiboglu2012errors}
+allows a separate terminal outcome. The lists used here are internal
+to a fixed-length code. A missed final decision always counts as error.
+Our asymptotic question also differs from determining the best count
+at a fixed nonvanishing error level~\cite{polyanskiy2010channel}.
+
+\subsection{How to read the proof}
+The two hard cases have separate proofs. For disjoint supports, read
+Sections~\ref{sec:support}--\ref{sec:recovery}. The threshold problem
+is a balance of how many messages remain possible and how unlikely
+their histories are. A reader interested in the jump alone can go
+from \secref{sec:support} directly to \secref{sec:cycle}.
+For pairwise intersection, start at \secref{sec:game}. The issue is
+how to compress likelihoods without losing the second competitor.
+Sections~\ref{sec:achieve} and~\ref{sec:converse} compare the two
+recursions in opposite directions. Sections~\ref{sec:smoothing}
+and~\ref{sec:clocks} restore zero entries. Section~\ref{sec:close}
+assembles the conclusions.
+
